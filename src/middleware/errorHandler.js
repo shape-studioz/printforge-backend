@@ -24,7 +24,7 @@ export function notFoundHandler(req, res) {
   });
 }
 
-// eslint-disable-next-line no-unused-vars -- express identifies error middleware by arity
+// The fourth parameter is how express identifies error middleware; it must stay.
 export function errorHandler(err, req, res, next) {
   let appError = err;
 

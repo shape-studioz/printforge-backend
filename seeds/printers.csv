@@ -1,0 +1,544 @@
+id,brand,model,tech,lifecycle,aliases
+ankermake-m5,AnkerMake,M5,FFF,legacy,m5|ankermake m5
+ankermake-m5-all-in-one,AnkerMake,M5 All-in-One,FFF,legacy,m5 all in one|m5allinone|ankermake m5 all in one|m5 all in
+ankermake-m5-pro,AnkerMake,M5 Pro,FFF,legacy,m5 pro|m5pro|ankermake m5 pro
+ankermake-m5c,AnkerMake,M5C,FFF,legacy,m5c|ankermake m5c
+anycubic-kobra,Anycubic,Kobra,FFF,legacy,kobra|anycubic kobra
+anycubic-kobra-2,Anycubic,Kobra 2,FFF,legacy,kobra 2|kobra2|anycubic kobra 2
+anycubic-kobra-2-max,Anycubic,Kobra 2 Max,FFF,legacy,kobra 2 max|kobra2max|anycubic kobra 2 max|kobra 2
+anycubic-kobra-2-neo,Anycubic,Kobra 2 Neo,FFF,legacy,kobra 2 neo|kobra2neo|anycubic kobra 2 neo|kobra 2
+anycubic-kobra-2-plus,Anycubic,Kobra 2 Plus,FFF,legacy,kobra 2 plus|kobra2plus|anycubic kobra 2 plus|kobra 2
+anycubic-kobra-2-pro,Anycubic,Kobra 2 Pro,FFF,legacy,kobra 2 pro|kobra2pro|anycubic kobra 2 pro|kobra 2
+anycubic-kobra-3,Anycubic,Kobra 3,FFF,current,kobra 3|kobra3|anycubic kobra 3
+anycubic-kobra-3-combo,Anycubic,Kobra 3 Combo,FFF,current,kobra 3 combo|kobra3combo|anycubic kobra 3 combo|kobra 3
+anycubic-kobra-3-max,Anycubic,Kobra 3 Max,FFF,current,kobra 3 max|kobra3max|anycubic kobra 3 max|kobra 3
+anycubic-kobra-3-max-v2,Anycubic,Kobra 3 Max V2,FFF,current,kobra 3 max v2|kobra3maxv2|anycubic kobra 3 max v2|kobra 3 max
+anycubic-kobra-3-v2,Anycubic,Kobra 3 V2,FFF,current,kobra 3 v2|kobra3v2|anycubic kobra 3 v2|kobra 3
+anycubic-kobra-4,Anycubic,Kobra 4,FFF,current,kobra 4|kobra4|anycubic kobra 4
+anycubic-kobra-go,Anycubic,Kobra Go,FFF,legacy,kobra go|kobrago|anycubic kobra go
+anycubic-kobra-max,Anycubic,Kobra Max,FFF,legacy,kobra max|kobramax|anycubic kobra max
+anycubic-kobra-neo,Anycubic,Kobra Neo,FFF,legacy,kobra neo|kobraneo|anycubic kobra neo
+anycubic-kobra-plus,Anycubic,Kobra Plus,FFF,legacy,kobra plus|kobraplus|anycubic kobra plus
+anycubic-kobra-s1,Anycubic,Kobra S1,FFF,current,kobra s1|kobras1|anycubic kobra s1
+anycubic-kobra-s1-combo,Anycubic,Kobra S1 Combo,FFF,current,kobra s1 combo|kobras1combo|anycubic kobra s1 combo|kobra s1
+anycubic-kobra-s1-max,Anycubic,Kobra S1 Max,FFF,current,kobra s1 max|kobras1max|anycubic kobra s1 max|kobra s1
+anycubic-kobra-x,Anycubic,Kobra X,FFF,current,kobra x|kobrax|anycubic kobra x
+anycubic-mega,Anycubic,Mega,FFF,legacy,mega|anycubic mega
+anycubic-mega-pro,Anycubic,Mega Pro,FFF,legacy,mega pro|megapro|anycubic mega pro
+anycubic-mega-s,Anycubic,Mega S,FFF,legacy,mega s|megas|anycubic mega s
+anycubic-mega-x,Anycubic,Mega X,FFF,legacy,mega x|megax|anycubic mega x
+anycubic-mega-zero,Anycubic,Mega Zero,FFF,legacy,mega zero|megazero|anycubic mega zero
+anycubic-mega-zero-2-0,Anycubic,Mega Zero 2.0,FFF,legacy,mega zero 2.0|megazero2.0|anycubic mega zero 2.0|mega zero
+anycubic-photon,Anycubic,Photon,Resin,legacy,photon|anycubic photon
+anycubic-photon-d2,Anycubic,Photon D2,Resin,legacy,photon d2|photond2|anycubic photon d2
+anycubic-photon-mono,Anycubic,Photon Mono,Resin,legacy,photon mono|photonmono|anycubic photon mono
+anycubic-photon-mono-2,Anycubic,Photon Mono 2,Resin,legacy,photon mono 2|photonmono2|anycubic photon mono 2|photon mono
+anycubic-photon-mono-4,Anycubic,Photon Mono 4,Resin,legacy,photon mono 4|photonmono4|anycubic photon mono 4|photon mono
+anycubic-photon-mono-4k,Anycubic,Photon Mono 4K,Resin,legacy,photon mono 4k|photonmono4k|anycubic photon mono 4k|photon mono
+anycubic-photon-mono-6k,Anycubic,Photon Mono 6K,Resin,legacy,photon mono 6k|photonmono6k|anycubic photon mono 6k|photon mono
+anycubic-photon-mono-m5,Anycubic,Photon Mono M5,Resin,legacy,photon mono m5|photonmonom5|anycubic photon mono m5|photon mono
+anycubic-photon-mono-m5s,Anycubic,Photon Mono M5s,Resin,legacy,photon mono m5s|photonmonom5s|anycubic photon mono m5s|photon mono
+anycubic-photon-mono-m5s-pro,Anycubic,Photon Mono M5s Pro,Resin,legacy,photon mono m5s pro|photonmonom5spro|anycubic photon mono m5s pro|photon mono m5s
+anycubic-photon-mono-m7,Anycubic,Photon Mono M7,Resin,current,photon mono m7|photonmonom7|anycubic photon mono m7|photon mono
+anycubic-photon-mono-m7-pro,Anycubic,Photon Mono M7 Pro,Resin,current,photon mono m7 pro|photonmonom7pro|anycubic photon mono m7 pro|photon mono m7
+anycubic-photon-mono-x,Anycubic,Photon Mono X,Resin,legacy,photon mono x|photonmonox|anycubic photon mono x|photon mono
+anycubic-photon-mono-x-2,Anycubic,Photon Mono X 2,Resin,legacy,photon mono x 2|photonmonox2|anycubic photon mono x 2|photon mono x
+anycubic-photon-mono-x-4k,Anycubic,Photon Mono X 4K,Resin,legacy,photon mono x 4k|photonmonox4k|anycubic photon mono x 4k|photon mono x
+anycubic-photon-mono-x-6k,Anycubic,Photon Mono X 6K,Resin,legacy,photon mono x 6k|photonmonox6k|anycubic photon mono x 6k|photon mono x
+anycubic-photon-mono-x-6ks,Anycubic,Photon Mono X 6Ks,Resin,legacy,photon mono x 6ks|photonmonox6ks|anycubic photon mono x 6ks|photon mono x
+anycubic-photon-mono-x2,Anycubic,Photon Mono X2,Resin,legacy,photon mono x2|photonmonox2|anycubic photon mono x2|photon mono
+anycubic-photon-p1,Anycubic,Photon P1,Resin,current,photon p1|photonp1|anycubic photon p1
+anycubic-photon-s,Anycubic,Photon S,Resin,legacy,photon s|photons|anycubic photon s
+anycubic-photon-zero,Anycubic,Photon Zero,Resin,legacy,photon zero|photonzero|anycubic photon zero
+anycubic-vyper,Anycubic,Vyper,FFF,legacy,vyper|anycubic vyper
+anycubic-vyper-2,Anycubic,Vyper 2,FFF,legacy,vyper 2|vyper2|anycubic vyper 2
+artillery-genius,Artillery,Genius,FFF,legacy,genius|artillery genius
+artillery-genius-2,Artillery,Genius 2,FFF,legacy,genius 2|genius2|artillery genius 2
+artillery-genius-pro,Artillery,Genius Pro,FFF,legacy,genius pro|geniuspro|artillery genius pro
+artillery-hornet,Artillery,Hornet,FFF,legacy,hornet|artillery hornet
+artillery-m1,Artillery,M1,FFF,legacy,m1|artillery m1
+artillery-sidewinder-x1,Artillery,Sidewinder X1,FFF,legacy,sidewinder x1|sidewinderx1|artillery sidewinder x1
+artillery-sidewinder-x2,Artillery,Sidewinder X2,FFF,legacy,sidewinder x2|sidewinderx2|artillery sidewinder x2
+artillery-sidewinder-x3,Artillery,Sidewinder X3,FFF,legacy,sidewinder x3|sidewinderx3|artillery sidewinder x3
+artillery-sidewinder-x3-plus,Artillery,Sidewinder X3 Plus,FFF,legacy,sidewinder x3 plus|sidewinderx3plus|artillery sidewinder x3 plus|sidewinder x3
+artillery-sidewinder-x3-pro,Artillery,Sidewinder X3 Pro,FFF,legacy,sidewinder x3 pro|sidewinderx3pro|artillery sidewinder x3 pro|sidewinder x3
+artillery-sidewinder-x4,Artillery,Sidewinder X4,FFF,legacy,sidewinder x4|sidewinderx4|artillery sidewinder x4
+artillery-sidewinder-x4-plus,Artillery,Sidewinder X4 Plus,FFF,legacy,sidewinder x4 plus|sidewinderx4plus|artillery sidewinder x4 plus|sidewinder x4
+artillery-sidewinder-x4-pro,Artillery,Sidewinder X4 Pro,FFF,legacy,sidewinder x4 pro|sidewinderx4pro|artillery sidewinder x4 pro|sidewinder x4
+bambu-lab-a1,Bambu Lab,A1,FFF,current,a1|bambu lab a1
+bambu-lab-a1-combo,Bambu Lab,A1 Combo,FFF,current,a1 combo|a1combo|bambu lab a1 combo
+bambu-lab-a1-mini,Bambu Lab,A1 Mini,FFF,current,a1 mini|a1mini|bambu lab a1 mini
+bambu-lab-a1-mini-combo,Bambu Lab,A1 Mini Combo,FFF,current,a1 mini combo|a1minicombo|bambu lab a1 mini combo|a1 mini
+bambu-lab-h2c,Bambu Lab,H2C,FFF,current,h2c|bambu lab h2c
+bambu-lab-h2c-combo,Bambu Lab,H2C Combo,FFF,current,h2c combo|h2ccombo|bambu lab h2c combo
+bambu-lab-h2d,Bambu Lab,H2D,FFF,current,h2d|bambu lab h2d
+bambu-lab-h2d-ams,Bambu Lab,H2D AMS,FFF,current,h2d ams|h2dams|bambu lab h2d ams
+bambu-lab-h2d-laser,Bambu Lab,H2D Laser,FFF,current,h2d laser|h2dlaser|bambu lab h2d laser
+bambu-lab-h2d-laser-full-combo,Bambu Lab,H2D Laser Full Combo,FFF,current,h2d laser full combo|h2dlaserfullcombo|bambu lab h2d laser full combo|h2d laser full
+bambu-lab-h2s,Bambu Lab,H2S,FFF,current,h2s|bambu lab h2s
+bambu-lab-h2s-combo,Bambu Lab,H2S Combo,FFF,current,h2s combo|h2scombo|bambu lab h2s combo
+bambu-lab-p1p,Bambu Lab,P1P,FFF,current,p1p|bambu lab p1p
+bambu-lab-p1s,Bambu Lab,P1S,FFF,current,p1s|bambu lab p1s
+bambu-lab-p1s-combo,Bambu Lab,P1S Combo,FFF,current,p1s combo|p1scombo|bambu lab p1s combo
+bambu-lab-p2s,Bambu Lab,P2S,FFF,current,p2s|bambu lab p2s
+bambu-lab-p2s-combo,Bambu Lab,P2S Combo,FFF,current,p2s combo|p2scombo|bambu lab p2s combo
+bambu-lab-x1-carbon,Bambu Lab,X1 Carbon,FFF,current,x1 carbon|x1carbon|bambu lab x1 carbon
+bambu-lab-x1-carbon-combo,Bambu Lab,X1 Carbon Combo,FFF,current,x1 carbon combo|x1carboncombo|bambu lab x1 carbon combo|x1 carbon
+bambu-lab-x1e,Bambu Lab,X1E,FFF,current,x1e|bambu lab x1e
+bambu-lab-x2d,Bambu Lab,X2D,FFF,current,x2d|bambu lab x2d
+bambu-lab-x2d-dual-nozzle,Bambu Lab,X2D Dual Nozzle,FFF,current,x2d dual nozzle|x2ddualnozzle|bambu lab x2d dual nozzle|x2d dual
+bcn3d-epsilon-w27,BCN3D,Epsilon W27,FFF,legacy,epsilon w27|epsilonw27|bcn3d epsilon w27
+bcn3d-epsilon-w50,BCN3D,Epsilon W50,FFF,legacy,epsilon w50|epsilonw50|bcn3d epsilon w50
+bcn3d-omega-i60,BCN3D,Omega I60,FFF,current,omega i60|omegai60|bcn3d omega i60
+bcn3d-sigma,BCN3D,Sigma,FFF,legacy,sigma|bcn3d sigma
+bcn3d-sigma-d25,BCN3D,Sigma D25,FFF,legacy,sigma d25|sigmad25|bcn3d sigma d25
+bcn3d-sigma-r17,BCN3D,Sigma R17,FFF,legacy,sigma r17|sigmar17|bcn3d sigma r17
+bcn3d-sigma-r19,BCN3D,Sigma R19,FFF,legacy,sigma r19|sigmar19|bcn3d sigma r19
+bcn3d-w27,BCN3D,W27,FFF,legacy,w27|bcn3d w27
+bcn3d-w50,BCN3D,W50,FFF,legacy,w50|bcn3d w50
+biqu-b1,BIQU,B1,FFF,legacy,b1|biqu b1
+biqu-b1-se,BIQU,B1 SE,FFF,legacy,b1 se|b1se|biqu b1 se
+biqu-b1-se-plus,BIQU,B1 SE Plus,FFF,legacy,b1 se plus|b1seplus|biqu b1 se plus|b1 se
+biqu-bx,BIQU,BX,FFF,legacy,bx|biqu bx
+biqu-bx-v2,BIQU,BX V2,FFF,legacy,bx v2|bxv2|biqu bx v2
+biqu-h2,BIQU,H2,FFF,legacy,h2|biqu h2
+biqu-h2-v2s,BIQU,H2 V2S,FFF,legacy,h2 v2s|h2v2s|biqu h2 v2s
+biqu-h2o,BIQU,H2O,FFF,legacy,h2o|biqu h2o
+biqu-hurakan,BIQU,Hurakan,FFF,legacy,hurakan|biqu hurakan
+creality-cr-10,Creality,CR-10,FFF,legacy,cr 10|cr10|creality cr 10
+creality-cr-10-mini,Creality,CR-10 Mini,FFF,legacy,cr 10 mini|cr10mini|creality cr 10 mini|cr 10
+creality-cr-10-s,Creality,CR-10 S,FFF,legacy,cr 10 s|cr10s|creality cr 10 s|cr 10
+creality-cr-10-smart,Creality,CR-10 Smart,FFF,legacy,cr 10 smart|cr10smart|creality cr 10 smart|cr 10
+creality-cr-10-smart-pro,Creality,CR-10 Smart Pro,FFF,legacy,cr 10 smart pro|cr10smartpro|creality cr 10 smart pro|cr 10 smart
+creality-cr-10-v2,Creality,CR-10 V2,FFF,legacy,cr 10 v2|cr10v2|creality cr 10 v2|cr 10
+creality-cr-10-v3,Creality,CR-10 V3,FFF,current,cr 10 v3|cr10v3|creality cr 10 v3|cr 10
+creality-cr-20,Creality,CR-20,FFF,legacy,cr 20|cr20|creality cr 20
+creality-cr-20-pro,Creality,CR-20 Pro,FFF,legacy,cr 20 pro|cr20pro|creality cr 20 pro|cr 20
+creality-cr-5,Creality,CR-5,FFF,legacy,cr 5|cr5|creality cr 5
+creality-cr-6-max,Creality,CR-6 Max,FFF,legacy,cr 6 max|cr6max|creality cr 6 max|cr 6
+creality-cr-6-se,Creality,CR-6 SE,FFF,legacy,cr 6 se|cr6se|creality cr 6 se|cr 6
+creality-cr-m4,Creality,CR-M4,FFF,legacy,cr m4|crm4|creality cr m4
+creality-ender-2,Creality,Ender-2,FFF,legacy,ender 2|ender2|creality ender 2
+creality-ender-2-pro,Creality,Ender-2 Pro,FFF,legacy,ender 2 pro|ender2pro|creality ender 2 pro|ender 2
+creality-ender-2-v2,Creality,Ender-2 V2,FFF,legacy,ender 2 v2|ender2v2|creality ender 2 v2|ender 2
+creality-ender-3,Creality,Ender-3,FFF,legacy,ender 3|ender3|creality ender 3
+creality-ender-3-pro,Creality,Ender-3 Pro,FFF,legacy,ender 3 pro|ender3pro|creality ender 3 pro|ender 3
+creality-ender-3-s1,Creality,Ender-3 S1,FFF,legacy,ender 3 s1|ender3s1|creality ender 3 s1|ender 3
+creality-ender-3-s1-plus,Creality,Ender-3 S1 Plus,FFF,legacy,ender 3 s1 plus|ender3s1plus|creality ender 3 s1 plus|ender 3 s1
+creality-ender-3-s1-pro,Creality,Ender-3 S1 Pro,FFF,legacy,ender 3 s1 pro|ender3s1pro|creality ender 3 s1 pro|ender 3 s1
+creality-ender-3-v2,Creality,Ender-3 V2,FFF,legacy,ender 3 v2|ender3v2|creality ender 3 v2|ender 3
+creality-ender-3-v2-neo,Creality,Ender-3 V2 Neo,FFF,legacy,ender 3 v2 neo|ender3v2neo|creality ender 3 v2 neo|ender 3 v2
+creality-ender-3-v3,Creality,Ender-3 V3,FFF,current,ender 3 v3|ender3v3|creality ender 3 v3|ender 3
+creality-ender-3-v3-corexz,Creality,Ender-3 V3 CoreXZ,FFF,current,ender 3 v3 corexz|ender3v3corexz|creality ender 3 v3 corexz|ender 3 v3
+creality-ender-3-v3-ke,Creality,Ender-3 V3 KE,FFF,current,ender 3 v3 ke|ender3v3ke|creality ender 3 v3 ke|ender 3 v3
+creality-ender-3-v3-max,Creality,Ender-3 V3 Max,FFF,current,ender 3 v3 max|ender3v3max|creality ender 3 v3 max|ender 3 v3
+creality-ender-3-v3-plus,Creality,Ender-3 V3 Plus,FFF,current,ender 3 v3 plus|ender3v3plus|creality ender 3 v3 plus|ender 3 v3
+creality-ender-3-v3-se,Creality,Ender-3 V3 SE,FFF,current,ender 3 v3 se|ender3v3se|creality ender 3 v3 se|ender 3 v3
+creality-ender-3-v4,Creality,Ender-3 V4,FFF,current,ender 3 v4|ender3v4|creality ender 3 v4|ender 3
+creality-ender-5,Creality,Ender-5,FFF,legacy,ender 5|ender5|creality ender 5
+creality-ender-5-plus,Creality,Ender-5 Plus,FFF,legacy,ender 5 plus|ender5plus|creality ender 5 plus|ender 5
+creality-ender-5-pro,Creality,Ender-5 Pro,FFF,legacy,ender 5 pro|ender5pro|creality ender 5 pro|ender 5
+creality-ender-5-s1,Creality,Ender-5 S1,FFF,legacy,ender 5 s1|ender5s1|creality ender 5 s1|ender 5
+creality-ender-6,Creality,Ender-6,FFF,legacy,ender 6|ender6|creality ender 6
+creality-ender-7,Creality,Ender-7,FFF,legacy,ender 7|ender7|creality ender 7
+creality-ender-8,Creality,Ender-8,FFF,legacy,ender 8|ender8|creality ender 8
+creality-halot-mage,Creality,Halot Mage,Resin,legacy,halot mage|halotmage|creality halot mage
+creality-halot-mage-pro,Creality,Halot Mage Pro,Resin,legacy,halot mage pro|halotmagepro|creality halot mage pro|halot mage
+creality-halot-mage-s,Creality,Halot Mage S,Resin,current,halot mage s|halotmages|creality halot mage s|halot mage
+creality-halot-one,Creality,Halot One,Resin,legacy,halot one|halotone|creality halot one
+creality-halot-one-plus,Creality,Halot One Plus,Resin,legacy,halot one plus|halotoneplus|creality halot one plus|halot one
+creality-halot-one-pro,Creality,Halot One Pro,Resin,legacy,halot one pro|halotonepro|creality halot one pro|halot one
+creality-k1,Creality,K1,FFF,legacy,k1|creality k1
+creality-k1-c,Creality,K1 C,FFF,current,k1 c|k1c|creality k1 c
+creality-k1-max,Creality,K1 Max,FFF,legacy,k1 max|k1max|creality k1 max
+creality-k1-se,Creality,K1 SE,FFF,legacy,k1 se|k1se|creality k1 se
+creality-k2,Creality,K2,FFF,current,k2|creality k2
+creality-k2-plus,Creality,K2 Plus,FFF,current,k2 plus|k2plus|creality k2 plus
+creality-k2-plus-combo,Creality,K2 Plus Combo,FFF,current,k2 plus combo|k2pluscombo|creality k2 plus combo|k2 plus
+creality-k2-pro,Creality,K2 Pro,FFF,current,k2 pro|k2pro|creality k2 pro
+creality-sermoon-d1,Creality,Sermoon D1,FFF,legacy,sermoon d1|sermoond1|creality sermoon d1
+creality-sermoon-d3,Creality,Sermoon D3,FFF,legacy,sermoon d3|sermoond3|creality sermoon d3
+creality-sermoon-d3-pro,Creality,Sermoon D3 Pro,FFF,legacy,sermoon d3 pro|sermoond3pro|creality sermoon d3 pro|sermoon d3
+creality-sermoon-m1,Creality,Sermoon M1,FFF,legacy,sermoon m1|sermoonm1|creality sermoon m1
+elegoo-centauri-carbon,Elegoo,Centauri Carbon,FFF,current,centauri carbon|centauricarbon|elegoo centauri carbon
+elegoo-centauri-carbon-2,Elegoo,Centauri Carbon 2,FFF,current,centauri carbon 2|centauricarbon2|elegoo centauri carbon 2|centauri carbon
+elegoo-centauri-carbon-2-combo,Elegoo,Centauri Carbon 2 Combo,FFF,current,centauri carbon 2 combo|centauricarbon2combo|elegoo centauri carbon 2 combo|centauri carbon 2
+elegoo-centauri-carbon-x,Elegoo,Centauri Carbon X,FFF,current,centauri carbon x|centauricarbonx|elegoo centauri carbon x|centauri carbon
+elegoo-jupiter,Elegoo,Jupiter,Resin,legacy,jupiter|elegoo jupiter
+elegoo-jupiter-2,Elegoo,Jupiter 2,Resin,legacy,jupiter 2|jupiter2|elegoo jupiter 2
+elegoo-jupiter-se,Elegoo,Jupiter SE,Resin,legacy,jupiter se|jupiterse|elegoo jupiter se
+elegoo-mars,Elegoo,Mars,Resin,legacy,mars|elegoo mars
+elegoo-mars-2,Elegoo,Mars 2,Resin,legacy,mars 2|mars2|elegoo mars 2
+elegoo-mars-2-pro,Elegoo,Mars 2 Pro,Resin,legacy,mars 2 pro|mars2pro|elegoo mars 2 pro|mars 2
+elegoo-mars-3,Elegoo,Mars 3,Resin,legacy,mars 3|mars3|elegoo mars 3
+elegoo-mars-3-pro,Elegoo,Mars 3 Pro,Resin,legacy,mars 3 pro|mars3pro|elegoo mars 3 pro|mars 3
+elegoo-mars-4,Elegoo,Mars 4,Resin,legacy,mars 4|mars4|elegoo mars 4
+elegoo-mars-4-ultra,Elegoo,Mars 4 Ultra,Resin,legacy,mars 4 ultra|mars4ultra|elegoo mars 4 ultra|mars 4
+elegoo-mars-5,Elegoo,Mars 5,Resin,current,mars 5|mars5|elegoo mars 5
+elegoo-mars-5-ultra,Elegoo,Mars 5 Ultra,Resin,current,mars 5 ultra|mars5ultra|elegoo mars 5 ultra|mars 5
+elegoo-mars-5-ultra-9k,Elegoo,Mars 5 Ultra 9K,Resin,current,mars 5 ultra 9k|mars5ultra9k|elegoo mars 5 ultra 9k|mars 5 ultra
+elegoo-neptune,Elegoo,Neptune,FFF,legacy,neptune|elegoo neptune
+elegoo-neptune-2,Elegoo,Neptune 2,FFF,legacy,neptune 2|neptune2|elegoo neptune 2
+elegoo-neptune-2d,Elegoo,Neptune 2D,FFF,legacy,neptune 2d|neptune2d|elegoo neptune 2d
+elegoo-neptune-2s,Elegoo,Neptune 2S,FFF,legacy,neptune 2s|neptune2s|elegoo neptune 2s
+elegoo-neptune-3,Elegoo,Neptune 3,FFF,legacy,neptune 3|neptune3|elegoo neptune 3
+elegoo-neptune-3-max,Elegoo,Neptune 3 Max,FFF,legacy,neptune 3 max|neptune3max|elegoo neptune 3 max|neptune 3
+elegoo-neptune-3-plus,Elegoo,Neptune 3 Plus,FFF,legacy,neptune 3 plus|neptune3plus|elegoo neptune 3 plus|neptune 3
+elegoo-neptune-3-pro,Elegoo,Neptune 3 Pro,FFF,legacy,neptune 3 pro|neptune3pro|elegoo neptune 3 pro|neptune 3
+elegoo-neptune-4,Elegoo,Neptune 4,FFF,current,neptune 4|neptune4|elegoo neptune 4
+elegoo-neptune-4-max,Elegoo,Neptune 4 Max,FFF,current,neptune 4 max|neptune4max|elegoo neptune 4 max|neptune 4
+elegoo-neptune-4-plus,Elegoo,Neptune 4 Plus,FFF,current,neptune 4 plus|neptune4plus|elegoo neptune 4 plus|neptune 4
+elegoo-neptune-4-pro,Elegoo,Neptune 4 Pro,FFF,current,neptune 4 pro|neptune4pro|elegoo neptune 4 pro|neptune 4
+elegoo-neptune-4-ultra,Elegoo,Neptune 4 Ultra,FFF,current,neptune 4 ultra|neptune4ultra|elegoo neptune 4 ultra|neptune 4
+elegoo-neptune-5,Elegoo,Neptune 5,FFF,current,neptune 5|neptune5|elegoo neptune 5
+elegoo-neptune-5-max,Elegoo,Neptune 5 Max,FFF,current,neptune 5 max|neptune5max|elegoo neptune 5 max|neptune 5
+elegoo-neptune-5-pro,Elegoo,Neptune 5 Pro,FFF,current,neptune 5 pro|neptune5pro|elegoo neptune 5 pro|neptune 5
+elegoo-saturn,Elegoo,Saturn,Resin,legacy,saturn|elegoo saturn
+elegoo-saturn-2,Elegoo,Saturn 2,Resin,legacy,saturn 2|saturn2|elegoo saturn 2
+elegoo-saturn-3,Elegoo,Saturn 3,Resin,legacy,saturn 3|saturn3|elegoo saturn 3
+elegoo-saturn-3-ultra,Elegoo,Saturn 3 Ultra,Resin,legacy,saturn 3 ultra|saturn3ultra|elegoo saturn 3 ultra|saturn 3
+elegoo-saturn-4,Elegoo,Saturn 4,Resin,current,saturn 4|saturn4|elegoo saturn 4
+elegoo-saturn-4-ultra,Elegoo,Saturn 4 Ultra,Resin,current,saturn 4 ultra|saturn4ultra|elegoo saturn 4 ultra|saturn 4
+elegoo-saturn-4-ultra-12k,Elegoo,Saturn 4 Ultra 12K,Resin,current,saturn 4 ultra 12k|saturn4ultra12k|elegoo saturn 4 ultra 12k|saturn 4 ultra
+elegoo-saturn-s,Elegoo,Saturn S,Resin,legacy,saturn s|saturns|elegoo saturn s
+flashforge-adventurer-3,FlashForge,Adventurer 3,FFF,legacy,adventurer 3|adventurer3|flashforge adventurer 3
+flashforge-adventurer-3-lite,FlashForge,Adventurer 3 Lite,FFF,legacy,adventurer 3 lite|adventurer3lite|flashforge adventurer 3 lite|adventurer 3
+flashforge-adventurer-3-pro,FlashForge,Adventurer 3 Pro,FFF,legacy,adventurer 3 pro|adventurer3pro|flashforge adventurer 3 pro|adventurer 3
+flashforge-adventurer-4,FlashForge,Adventurer 4,FFF,legacy,adventurer 4|adventurer4|flashforge adventurer 4
+flashforge-adventurer-4-lite,FlashForge,Adventurer 4 Lite,FFF,legacy,adventurer 4 lite|adventurer4lite|flashforge adventurer 4 lite|adventurer 4
+flashforge-adventurer-5m,FlashForge,Adventurer 5M,FFF,current,adventurer 5m|adventurer5m|flashforge adventurer 5m
+flashforge-adventurer-5m-pro,FlashForge,Adventurer 5M Pro,FFF,current,adventurer 5m pro|adventurer5mpro|flashforge adventurer 5m pro|adventurer 5m
+flashforge-adventurer-5x,FlashForge,Adventurer 5X,FFF,legacy,adventurer 5x|adventurer5x|flashforge adventurer 5x
+flashforge-adventurer-5x-pro,FlashForge,Adventurer 5X Pro,FFF,legacy,adventurer 5x pro|adventurer5xpro|flashforge adventurer 5x pro|adventurer 5x
+flashforge-artemis,FlashForge,Artemis,FFF,current,artemis|flashforge artemis
+flashforge-creator,FlashForge,Creator,FFF,legacy,creator|flashforge creator
+flashforge-creator-2,FlashForge,Creator 2,FFF,legacy,creator 2|creator2|flashforge creator 2
+flashforge-creator-3,FlashForge,Creator 3,FFF,legacy,creator 3|creator3|flashforge creator 3
+flashforge-creator-3-pro,FlashForge,Creator 3 Pro,FFF,legacy,creator 3 pro|creator3pro|flashforge creator 3 pro|creator 3
+flashforge-creator-4,FlashForge,Creator 4,FFF,current,creator 4|creator4|flashforge creator 4
+flashforge-creator-4-pro,FlashForge,Creator 4 Pro,FFF,current,creator 4 pro|creator4pro|flashforge creator 4 pro|creator 4
+flashforge-creator-k1,FlashForge,Creator K1,FFF,legacy,creator k1|creatork1|flashforge creator k1
+flashforge-creator-max,FlashForge,Creator Max,FFF,legacy,creator max|creatormax|flashforge creator max
+flashforge-creator-max-2,FlashForge,Creator Max 2,FFF,legacy,creator max 2|creatormax2|flashforge creator max 2|creator max
+flashforge-creator-max-3,FlashForge,Creator Max 3,FFF,legacy,creator max 3|creatormax3|flashforge creator max 3|creator max
+flashforge-creator-mix,FlashForge,Creator Mix,FFF,legacy,creator mix|creatormix|flashforge creator mix
+flashforge-creator-pro,FlashForge,Creator Pro,FFF,legacy,creator pro|creatorpro|flashforge creator pro
+flashforge-finder,FlashForge,Finder,FFF,legacy,finder|flashforge finder
+flashforge-finder-2-0,FlashForge,Finder 2.0,FFF,legacy,finder 2.0|finder2.0|flashforge finder 2.0
+flashforge-foto-13-3,FlashForge,Foto 13.3,Resin,legacy,foto 13.3|foto13.3|flashforge foto 13.3
+flashforge-foto-6-0,FlashForge,Foto 6.0,Resin,legacy,foto 6.0|foto6.0|flashforge foto 6.0
+flashforge-foto-8-9,FlashForge,Foto 8.9,Resin,legacy,foto 8.9|foto8.9|flashforge foto 8.9
+flashforge-foto-9-25,FlashForge,Foto 9.25,Resin,legacy,foto 9.25|foto9.25|flashforge foto 9.25
+flashforge-guider,FlashForge,Guider,FFF,legacy,guider|flashforge guider
+flashforge-guider-3,FlashForge,Guider 3,FFF,legacy,guider 3|guider3|flashforge guider 3
+flashforge-guider-3-plus,FlashForge,Guider 3 Plus,FFF,legacy,guider 3 plus|guider3plus|flashforge guider 3 plus|guider 3
+flashforge-guider-3-ultra,FlashForge,Guider 3 Ultra,FFF,legacy,guider 3 ultra|guider3ultra|flashforge guider 3 ultra|guider 3
+flashforge-guider-4,FlashForge,Guider 4,FFF,legacy,guider 4|guider4|flashforge guider 4
+flashforge-guider-ii,FlashForge,Guider II,FFF,legacy,guider ii|guiderii|flashforge guider ii
+flashforge-guider-iis,FlashForge,Guider IIS,FFF,legacy,guider iis|guideriis|flashforge guider iis
+flashforge-hunter,FlashForge,Hunter,Resin,legacy,hunter|flashforge hunter
+flashforge-hunter-s,FlashForge,Hunter S,Resin,legacy,hunter s|hunters|flashforge hunter s
+flsun-qq,FLSUN,QQ,FFF,legacy,qq|flsun qq
+flsun-qq-s,FLSUN,QQ-S,FFF,legacy,qq s|qqs|flsun qq s
+flsun-qq-s-pro,FLSUN,QQ-S Pro,FFF,legacy,qq s pro|qqspro|flsun qq s pro|qq s
+flsun-s1,FLSUN,S1,FFF,legacy,s1|flsun s1
+flsun-s1-pro,FLSUN,S1 Pro,FFF,legacy,s1 pro|s1pro|flsun s1 pro
+flsun-super-racer,FLSUN,Super Racer,FFF,legacy,super racer|superracer|flsun super racer
+flsun-t1,FLSUN,T1,FFF,legacy,t1|flsun t1
+flsun-t1-max,FLSUN,T1 Max,FFF,legacy,t1 max|t1max|flsun t1 max
+flsun-t1-pro,FLSUN,T1 Pro,FFF,legacy,t1 pro|t1pro|flsun t1 pro
+flsun-v400,FLSUN,V400,FFF,legacy,v400|flsun v400
+flsun-v400-pro,FLSUN,V400 Pro,FFF,legacy,v400 pro|v400pro|flsun v400 pro
+geeetech-a10,Geeetech,A10,FFF,legacy,a10|geeetech a10
+geeetech-a10m,Geeetech,A10M,FFF,legacy,a10m|geeetech a10m
+geeetech-a10t,Geeetech,A10T,FFF,legacy,a10t|geeetech a10t
+geeetech-a20,Geeetech,A20,FFF,legacy,a20|geeetech a20
+geeetech-a20m,Geeetech,A20M,FFF,legacy,a20m|geeetech a20m
+geeetech-a20t,Geeetech,A20T,FFF,legacy,a20t|geeetech a20t
+geeetech-a30,Geeetech,A30,FFF,legacy,a30|geeetech a30
+geeetech-a30-pro,Geeetech,A30 Pro,FFF,legacy,a30 pro|a30pro|geeetech a30 pro
+geeetech-a30m,Geeetech,A30M,FFF,legacy,a30m|geeetech a30m
+geeetech-a30m2,Geeetech,A30M2,FFF,legacy,a30m2|geeetech a30m2
+geeetech-a30t,Geeetech,A30T,FFF,legacy,a30t|geeetech a30t
+geeetech-a30t2,Geeetech,A30T2,FFF,legacy,a30t2|geeetech a30t2
+geeetech-mizar,Geeetech,Mizar,FFF,legacy,mizar|geeetech mizar
+geeetech-mizar-s,Geeetech,Mizar S,FFF,legacy,mizar s|mizars|geeetech mizar s
+geeetech-thunder,Geeetech,Thunder,FFF,legacy,thunder|geeetech thunder
+geeetech-thunder-2,Geeetech,Thunder 2,FFF,legacy,thunder 2|thunder2|geeetech thunder 2
+kingroon-klp1,Kingroon,KLP1,FFF,legacy,klp1|kingroon klp1
+kingroon-klp1-pro,Kingroon,KLP1 Pro,FFF,legacy,klp1 pro|klp1pro|kingroon klp1 pro
+kingroon-kp3s,Kingroon,KP3S,FFF,legacy,kp3s|kingroon kp3s
+kingroon-kp3s-pro,Kingroon,KP3S Pro,FFF,legacy,kp3s pro|kp3spro|kingroon kp3s pro
+kingroon-kp3s-pro-s1,Kingroon,KP3S Pro S1,FFF,legacy,kp3s pro s1|kp3spros1|kingroon kp3s pro s1|kp3s pro
+kingroon-kp3s-pro-v2,Kingroon,KP3S Pro V2,FFF,legacy,kp3s pro v2|kp3sprov2|kingroon kp3s pro v2|kp3s pro
+kingroon-kp5l,Kingroon,KP5L,FFF,legacy,kp5l|kingroon kp5l
+kingroon-kp5m,Kingroon,KP5M,FFF,legacy,kp5m|kingroon kp5m
+kingroon-kp5m-pro,Kingroon,KP5M Pro,FFF,legacy,kp5m pro|kp5mpro|kingroon kp5m pro
+kingroon-kp7,Kingroon,KP7,FFF,legacy,kp7|kingroon kp7
+kingroon-kp7-plus,Kingroon,KP7 Plus,FFF,legacy,kp7 plus|kp7plus|kingroon kp7 plus
+lulzbot-mini,LulzBot,Mini,FFF,legacy,mini|lulzbot mini
+lulzbot-mini-2,LulzBot,Mini 2,FFF,legacy,mini 2|mini2|lulzbot mini 2
+lulzbot-sidekick-747,LulzBot,SideKick 747,FFF,legacy,sidekick 747|sidekick747|lulzbot sidekick 747
+lulzbot-taz-1,LulzBot,TAZ 1,FFF,legacy,taz 1|taz1|lulzbot taz 1
+lulzbot-taz-2,LulzBot,TAZ 2,FFF,legacy,taz 2|taz2|lulzbot taz 2
+lulzbot-taz-3,LulzBot,TAZ 3,FFF,legacy,taz 3|taz3|lulzbot taz 3
+lulzbot-taz-4,LulzBot,TAZ 4,FFF,legacy,taz 4|taz4|lulzbot taz 4
+lulzbot-taz-5,LulzBot,TAZ 5,FFF,legacy,taz 5|taz5|lulzbot taz 5
+lulzbot-taz-6,LulzBot,TAZ 6,FFF,legacy,taz 6|taz6|lulzbot taz 6
+lulzbot-taz-pro,LulzBot,TAZ Pro,FFF,legacy,taz pro|tazpro|lulzbot taz pro
+lulzbot-taz-pro-s,LulzBot,TAZ Pro S,FFF,legacy,taz pro s|tazpros|lulzbot taz pro s|taz pro
+lulzbot-taz-pro-xt,LulzBot,TAZ Pro XT,FFF,legacy,taz pro xt|tazproxt|lulzbot taz pro xt|taz pro
+lulzbot-taz-sidekick,LulzBot,TAZ SideKick,FFF,legacy,taz sidekick|tazsidekick|lulzbot taz sidekick
+lulzbot-taz-workhorse,LulzBot,TAZ Workhorse,FFF,legacy,taz workhorse|tazworkhorse|lulzbot taz workhorse
+makerbot-method,MakerBot,METHOD,FFF,legacy,method|makerbot method
+makerbot-method-x,MakerBot,METHOD X,FFF,legacy,method x|methodx|makerbot method x
+makerbot-replicator,MakerBot,Replicator,FFF,legacy,replicator|makerbot replicator
+makerbot-replicator-2,MakerBot,Replicator 2,FFF,legacy,replicator 2|replicator2|makerbot replicator 2
+makerbot-replicator-2x,MakerBot,Replicator 2X,FFF,legacy,replicator 2x|replicator2x|makerbot replicator 2x
+makerbot-replicator-5th-gen,MakerBot,Replicator 5th Gen,FFF,legacy,replicator 5th gen|replicator5thgen|makerbot replicator 5th gen|replicator 5th
+makerbot-replicator-mini,MakerBot,Replicator Mini,FFF,legacy,replicator mini|replicatormini|makerbot replicator mini
+makerbot-replicator-mini-plus,MakerBot,Replicator Mini+,FFF,legacy,replicator mini+|replicatormini+|makerbot replicator mini+
+makerbot-replicator-z18,MakerBot,Replicator Z18,FFF,legacy,replicator z18|replicatorz18|makerbot replicator z18
+makerbot-replicator-plus,MakerBot,Replicator+,FFF,legacy,replicator+|makerbot replicator+
+makerbot-sketch,MakerBot,SKETCH,FFF,legacy,sketch|makerbot sketch
+makerbot-sketch-large,MakerBot,SKETCH Large,FFF,current,sketch large|sketchlarge|makerbot sketch large
+makergear-m2,MakerGear,M2,FFF,legacy,m2|makergear m2
+makergear-m2e,MakerGear,M2E,FFF,legacy,m2e|makergear m2e
+makergear-m3,MakerGear,M3,FFF,legacy,m3|makergear m3
+makergear-m3-id,MakerGear,M3-ID,FFF,legacy,m3 id|m3id|makergear m3 id
+makergear-m3-se,MakerGear,M3-SE,FFF,legacy,m3 se|m3se|makergear m3 se
+makergear-ultra-one,MakerGear,Ultra One,FFF,legacy,ultra one|ultraone|makergear ultra one
+makergear-ultra-one-se,MakerGear,Ultra One SE,FFF,legacy,ultra one se|ultraonese|makergear ultra one se|ultra one
+monoprice-maker-select,Monoprice,Maker Select,FFF,legacy,maker select|makerselect|monoprice maker select
+monoprice-maker-select-plus,Monoprice,Maker Select Plus,FFF,legacy,maker select plus|makerselectplus|monoprice maker select plus|maker select
+monoprice-maker-ultimate,Monoprice,Maker Ultimate,FFF,legacy,maker ultimate|makerultimate|monoprice maker ultimate
+monoprice-mini-delta,Monoprice,Mini Delta,FFF,legacy,mini delta|minidelta|monoprice mini delta
+monoprice-mini-delta-v2,Monoprice,Mini Delta V2,FFF,legacy,mini delta v2|minideltav2|monoprice mini delta v2|mini delta
+monoprice-mp-cadet,Monoprice,MP Cadet,FFF,legacy,mp cadet|mpcadet|monoprice mp cadet
+monoprice-mp10,Monoprice,MP10,FFF,legacy,mp10|monoprice mp10
+monoprice-mp10-mini,Monoprice,MP10 Mini,FFF,legacy,mp10 mini|mp10mini|monoprice mp10 mini
+monoprice-mp10s,Monoprice,MP10S,FFF,legacy,mp10s|monoprice mp10s
+monoprice-select-mini,Monoprice,Select Mini,FFF,legacy,select mini|selectmini|monoprice select mini
+monoprice-select-mini-v2,Monoprice,Select Mini V2,FFF,legacy,select mini v2|selectminiv2|monoprice select mini v2|select mini
+monoprice-voxel,Monoprice,Voxel,FFF,legacy,voxel|monoprice voxel
+nova3d-bene4,Nova3D,Bene4,Resin,legacy,bene4|nova3d bene4
+nova3d-elfin,Nova3D,Elfin,Resin,legacy,elfin|nova3d elfin
+nova3d-elfin-2,Nova3D,Elfin 2,Resin,legacy,elfin 2|elfin2|nova3d elfin 2
+nova3d-whale-2,Nova3D,Whale 2,Resin,legacy,whale 2|whale2|nova3d whale 2
+nova3d-whale-3,Nova3D,Whale 3,Resin,legacy,whale 3|whale3|nova3d whale 3
+nova3d-whale-4,Nova3D,Whale 4,Resin,legacy,whale 4|whale4|nova3d whale 4
+peopoly-moai,Peopoly,Moai,Resin,legacy,moai|peopoly moai
+peopoly-moai-200,Peopoly,Moai 200,Resin,legacy,moai 200|moai200|peopoly moai 200
+peopoly-phenom,Peopoly,Phenom,Resin,legacy,phenom|peopoly phenom
+peopoly-phenom-forge,Peopoly,Phenom Forge,Resin,legacy,phenom forge|phenomforge|peopoly phenom forge
+peopoly-phenom-l,Peopoly,Phenom L,Resin,legacy,phenom l|phenoml|peopoly phenom l
+peopoly-phenom-prime,Peopoly,Phenom Prime,Resin,legacy,phenom prime|phenomprime|peopoly phenom prime
+peopoly-phenom-xxl,Peopoly,Phenom XXL,Resin,legacy,phenom xxl|phenomxxl|peopoly phenom xxl
+phrozen-sonic-mega-8k,Phrozen,Sonic Mega 8K,Resin,legacy,sonic mega 8k|sonicmega8k|phrozen sonic mega 8k|sonic mega
+phrozen-sonic-mega-8k-s,Phrozen,Sonic Mega 8K S,Resin,current,sonic mega 8k s|sonicmega8ks|phrozen sonic mega 8k s|sonic mega 8k
+phrozen-sonic-mighty,Phrozen,Sonic Mighty,Resin,legacy,sonic mighty|sonicmighty|phrozen sonic mighty
+phrozen-sonic-mighty-4k,Phrozen,Sonic Mighty 4K,Resin,legacy,sonic mighty 4k|sonicmighty4k|phrozen sonic mighty 4k|sonic mighty
+phrozen-sonic-mighty-8k,Phrozen,Sonic Mighty 8K,Resin,legacy,sonic mighty 8k|sonicmighty8k|phrozen sonic mighty 8k|sonic mighty
+phrozen-sonic-mighty-revo,Phrozen,Sonic Mighty Revo,Resin,current,sonic mighty revo|sonicmightyrevo|phrozen sonic mighty revo|sonic mighty
+phrozen-sonic-mighty-revo-14k,Phrozen,Sonic Mighty Revo 14K,Resin,legacy,sonic mighty revo 14k|sonicmightyrevo14k|phrozen sonic mighty revo 14k|sonic mighty revo
+phrozen-sonic-mini,Phrozen,Sonic Mini,Resin,legacy,sonic mini|sonicmini|phrozen sonic mini
+phrozen-sonic-mini-12k,Phrozen,Sonic Mini 12K,Resin,legacy,sonic mini 12k|sonicmini12k|phrozen sonic mini 12k|sonic mini
+phrozen-sonic-mini-4k,Phrozen,Sonic Mini 4K,Resin,legacy,sonic mini 4k|sonicmini4k|phrozen sonic mini 4k|sonic mini
+phrozen-sonic-mini-8k,Phrozen,Sonic Mini 8K,Resin,legacy,sonic mini 8k|sonicmini8k|phrozen sonic mini 8k|sonic mini
+phrozen-sonic-mini-8k-flex,Phrozen,Sonic Mini 8K Flex,Resin,legacy,sonic mini 8k flex|sonicmini8kflex|phrozen sonic mini 8k flex|sonic mini 8k
+phrozen-sonic-mini-8k-s,Phrozen,Sonic Mini 8K S,Resin,legacy,sonic mini 8k s|sonicmini8ks|phrozen sonic mini 8k s|sonic mini 8k
+phrozen-sonic-xl-4k,Phrozen,Sonic XL 4K,Resin,legacy,sonic xl 4k|sonicxl4k|phrozen sonic xl 4k|sonic xl
+phrozen-sonic-xl-8k,Phrozen,Sonic XL 8K,Resin,legacy,sonic xl 8k|sonicxl8k|phrozen sonic xl 8k|sonic xl
+prusa-research-original-prusa-core-one,Prusa Research,Original Prusa CORE One,FFF,current,original prusa core one|core one|coreone|prusa research core one
+prusa-research-original-prusa-core-one-plus,Prusa Research,Original Prusa CORE One+,FFF,current,original prusa core one+|core one+|coreone+|prusa research core one+
+prusa-research-original-prusa-core-one-plus-indx,Prusa Research,Original Prusa CORE One+ INDX,FFF,current,original prusa core one+ indx|core one+ indx|coreone+indx|prusa research core one+ indx|core one+
+prusa-research-original-prusa-mini,Prusa Research,Original Prusa MINI,FFF,legacy,original prusa mini|mini|prusa research mini
+prusa-research-original-prusa-mini-plus,Prusa Research,Original Prusa MINI+,FFF,current,original prusa mini+|mini+|prusa research mini+
+prusa-research-original-prusa-mk2,Prusa Research,Original Prusa MK2,FFF,legacy,original prusa mk2|mk2|prusa research mk2
+prusa-research-original-prusa-mk2s,Prusa Research,Original Prusa MK2S,FFF,legacy,original prusa mk2s|mk2s|prusa research mk2s
+prusa-research-original-prusa-mk3,Prusa Research,Original Prusa MK3,FFF,legacy,original prusa mk3|mk3|prusa research mk3
+prusa-research-original-prusa-mk3-5,Prusa Research,Original Prusa MK3.5,FFF,legacy,original prusa mk3.5|mk3.5|prusa research mk3.5
+prusa-research-original-prusa-mk3-5s,Prusa Research,Original Prusa MK3.5S,FFF,current,original prusa mk3.5s|mk3.5s|prusa research mk3.5s
+prusa-research-original-prusa-mk3s,Prusa Research,Original Prusa MK3S,FFF,legacy,original prusa mk3s|mk3s|prusa research mk3s
+prusa-research-original-prusa-mk3s-plus,Prusa Research,Original Prusa MK3S+,FFF,legacy,original prusa mk3s+|mk3s+|prusa research mk3s+
+prusa-research-original-prusa-mk4,Prusa Research,Original Prusa MK4,FFF,legacy,original prusa mk4|mk4|prusa research mk4
+prusa-research-original-prusa-mk4s,Prusa Research,Original Prusa MK4S,FFF,current,original prusa mk4s|mk4s|prusa research mk4s
+prusa-research-original-prusa-xl,Prusa Research,Original Prusa XL,FFF,current,original prusa xl|xl|prusa research xl
+prusa-research-prusa-ht90,Prusa Research,Prusa HT90,FFF,current,prusa ht90|prusaht90|prusa research prusa ht90
+prusa-research-prusa-sl1,Prusa Research,Prusa SL1,Resin,legacy,prusa sl1|prusasl1|prusa research prusa sl1
+prusa-research-prusa-sl1s-speed,Prusa Research,Prusa SL1S SPEED,Resin,current,prusa sl1s speed|prusasl1sspeed|prusa research prusa sl1s speed|prusa sl1s
+qidi-tech-i-fast,QIDI Tech,i-Fast,FFF,legacy,i fast|ifast|qidi tech i fast
+qidi-tech-i-fast-2,QIDI Tech,i-Fast 2,FFF,legacy,i fast 2|ifast2|qidi tech i fast 2|i fast
+qidi-tech-i-mate,QIDI Tech,i-Mate,FFF,legacy,i mate|imate|qidi tech i mate
+qidi-tech-i-mate-s,QIDI Tech,i-Mate S,FFF,legacy,i mate s|imates|qidi tech i mate s|i mate
+qidi-tech-max4,QIDI Tech,Max4,FFF,current,max4|qidi tech max4
+qidi-tech-plus4,QIDI Tech,Plus4,FFF,current,plus4|qidi tech plus4
+qidi-tech-q1,QIDI Tech,Q1,FFF,current,q1|qidi tech q1
+qidi-tech-q1-pro,QIDI Tech,Q1 Pro,FFF,current,q1 pro|q1pro|qidi tech q1 pro
+qidi-tech-q2,QIDI Tech,Q2,FFF,current,q2|qidi tech q2
+qidi-tech-x-cf-pro,QIDI Tech,X-CF Pro,FFF,legacy,x cf pro|xcfpro|qidi tech x cf pro|x cf
+qidi-tech-x-cf-pro-2,QIDI Tech,X-CF Pro 2,FFF,legacy,x cf pro 2|xcfpro2|qidi tech x cf pro 2|x cf pro
+qidi-tech-x-max,QIDI Tech,X-Max,FFF,legacy,x max|xmax|qidi tech x max
+qidi-tech-x-max-2,QIDI Tech,X-Max 2,FFF,legacy,x max 2|xmax2|qidi tech x max 2|x max
+qidi-tech-x-max-3,QIDI Tech,X-Max 3,FFF,legacy,x max 3|xmax3|qidi tech x max 3|x max
+qidi-tech-x-max-4,QIDI Tech,X-Max 4,FFF,current,x max 4|xmax4|qidi tech x max 4|x max
+qidi-tech-x-plus,QIDI Tech,X-Plus,FFF,legacy,x plus|xplus|qidi tech x plus
+qidi-tech-x-plus-2,QIDI Tech,X-Plus 2,FFF,legacy,x plus 2|xplus2|qidi tech x plus 2|x plus
+qidi-tech-x-plus-3,QIDI Tech,X-Plus 3,FFF,legacy,x plus 3|xplus3|qidi tech x plus 3|x plus
+qidi-tech-x-plus-4,QIDI Tech,X-Plus 4,FFF,current,x plus 4|xplus4|qidi tech x plus 4|x plus
+qidi-tech-x-smart,QIDI Tech,X-Smart,FFF,legacy,x smart|xsmart|qidi tech x smart
+qidi-tech-x-smart-3,QIDI Tech,X-Smart 3,FFF,legacy,x smart 3|xsmart3|qidi tech x smart 3|x smart
+rat-rig-v-core-3,Rat Rig,V-Core 3,FFF,community,v core 3|vcore3|rat rig v core 3|v core
+rat-rig-v-core-3-1,Rat Rig,V-Core 3.1,FFF,community,v core 3.1|vcore3.1|rat rig v core 3.1|v core
+rat-rig-v-core-3-1-hybrid,Rat Rig,V-Core 3.1 Hybrid,FFF,community,v core 3.1 hybrid|vcore3.1hybrid|rat rig v core 3.1 hybrid|v core 3.1
+rat-rig-v-core-4,Rat Rig,V-Core 4,FFF,community,v core 4|vcore4|rat rig v core 4|v core
+rat-rig-v-core-4-400,Rat Rig,V-Core 4 400,FFF,community,v core 4 400|vcore4400|rat rig v core 4 400|v core 4
+rat-rig-v-core-4-500,Rat Rig,V-Core 4 500,FFF,community,v core 4 500|vcore4500|rat rig v core 4 500|v core 4
+rat-rig-v-core-4-600,Rat Rig,V-Core 4 600,FFF,community,v core 4 600|vcore4600|rat rig v core 4 600|v core 4
+rat-rig-v-core-4-hybrid,Rat Rig,V-Core 4 Hybrid,FFF,community,v core 4 hybrid|vcore4hybrid|rat rig v core 4 hybrid|v core 4
+rat-rig-v-minion,Rat Rig,V-Minion,FFF,community,v minion|vminion|rat rig v minion
+snapmaker-2-0,Snapmaker,2.0,FFF,legacy,2.0|snapmaker 2.0
+snapmaker-2-0-a250,Snapmaker,2.0 A250,FFF,legacy,2.0 a250|2.0a250|snapmaker 2.0 a250
+snapmaker-2-0-a250t,Snapmaker,2.0 A250T,FFF,legacy,2.0 a250t|2.0a250t|snapmaker 2.0 a250t
+snapmaker-2-0-a350,Snapmaker,2.0 A350,FFF,legacy,2.0 a350|2.0a350|snapmaker 2.0 a350
+snapmaker-2-0-a350t,Snapmaker,2.0 A350T,FFF,legacy,2.0 a350t|2.0a350t|snapmaker 2.0 a350t
+snapmaker-artisan,Snapmaker,Artisan,FFF,legacy,artisan|snapmaker artisan
+snapmaker-j1,Snapmaker,J1,FFF,legacy,j1|snapmaker j1
+snapmaker-j1s,Snapmaker,J1s,FFF,legacy,j1s|snapmaker j1s
+snapmaker-original,Snapmaker,Original,FFF,legacy,original|snapmaker original
+snapmaker-ray,Snapmaker,Ray,FFF,legacy,ray|snapmaker ray
+snapmaker-u1,Snapmaker,U1,FFF,current,u1|snapmaker u1
+snapmaker-z,Snapmaker,Z,FFF,legacy,z|snapmaker z
+sovol-sv01,Sovol,SV01,FFF,legacy,sv01|sovol sv01
+sovol-sv02,Sovol,SV02,FFF,legacy,sv02|sovol sv02
+sovol-sv03,Sovol,SV03,FFF,legacy,sv03|sovol sv03
+sovol-sv04,Sovol,SV04,FFF,legacy,sv04|sovol sv04
+sovol-sv05,Sovol,SV05,FFF,legacy,sv05|sovol sv05
+sovol-sv06,Sovol,SV06,FFF,legacy,sv06|sovol sv06
+sovol-sv06-ace,Sovol,SV06 ACE,FFF,legacy,sv06 ace|sv06ace|sovol sv06 ace
+sovol-sv06-ace-combo,Sovol,SV06 ACE Combo,FFF,legacy,sv06 ace combo|sv06acecombo|sovol sv06 ace combo|sv06 ace
+sovol-sv06-plus,Sovol,SV06 Plus,FFF,legacy,sv06 plus|sv06plus|sovol sv06 plus
+sovol-sv07,Sovol,SV07,FFF,legacy,sv07|sovol sv07
+sovol-sv07-plus,Sovol,SV07 Plus,FFF,legacy,sv07 plus|sv07plus|sovol sv07 plus
+sovol-sv08,Sovol,SV08,FFF,legacy,sv08|sovol sv08
+sovol-sv08-ace,Sovol,SV08 ACE,FFF,legacy,sv08 ace|sv08ace|sovol sv08 ace
+sovol-sv08-plus,Sovol,SV08 Plus,FFF,legacy,sv08 plus|sv08plus|sovol sv08 plus
+sovol-sv09,Sovol,SV09,FFF,legacy,sv09|sovol sv09
+tevo-black-widow,Tevo,Black Widow,FFF,legacy,black widow|blackwidow|tevo black widow
+tevo-flash,Tevo,Flash,FFF,legacy,flash|tevo flash
+tevo-homers,Tevo,Homers,FFF,legacy,homers|tevo homers
+tevo-hypercube,Tevo,HyperCube,FFF,legacy,hypercube|tevo hypercube
+tevo-little-monster,Tevo,Little Monster,FFF,legacy,little monster|littlemonster|tevo little monster
+tevo-michelangelo,Tevo,Michelangelo,FFF,legacy,michelangelo|tevo michelangelo
+tevo-nereus,Tevo,Nereus,FFF,legacy,nereus|tevo nereus
+tevo-tarantula,Tevo,Tarantula,FFF,legacy,tarantula|tevo tarantula
+tevo-tevo-x,Tevo,Tevo X,FFF,legacy,tevo x|tevox|tevo tevo x
+tevo-tevo-y,Tevo,Tevo Y,FFF,legacy,tevo y|tevoy|tevo tevo y
+tevo-tornado,Tevo,Tornado,FFF,legacy,tornado|tevo tornado
+tronxy-gemini-s,Tronxy,Gemini S,FFF,legacy,gemini s|geminis|tronxy gemini s
+tronxy-gemini-xs,Tronxy,Gemini XS,FFF,legacy,gemini xs|geminixs|tronxy gemini xs
+tronxy-moore-1,Tronxy,Moore 1,FFF,legacy,moore 1|moore1|tronxy moore 1
+tronxy-moore-2,Tronxy,Moore 2,FFF,legacy,moore 2|moore2|tronxy moore 2
+tronxy-veho-1000,Tronxy,VEHO 1000,FFF,legacy,veho 1000|veho1000|tronxy veho 1000
+tronxy-veho-1000-16,Tronxy,VEHO 1000-16,FFF,legacy,veho 1000 16|veho100016|tronxy veho 1000 16|veho 1000
+tronxy-veho-600,Tronxy,VEHO 600,FFF,legacy,veho 600|veho600|tronxy veho 600
+tronxy-x1,Tronxy,X1,FFF,legacy,x1|tronxy x1
+tronxy-x10,Tronxy,X10,FFF,legacy,x10|tronxy x10
+tronxy-x12,Tronxy,X12,FFF,legacy,x12|tronxy x12
+tronxy-x3,Tronxy,X3,FFF,legacy,x3|tronxy x3
+tronxy-x5,Tronxy,X5,FFF,legacy,x5|tronxy x5
+tronxy-x5sa,Tronxy,X5SA,FFF,legacy,x5sa|tronxy x5sa
+tronxy-x5sa-pro,Tronxy,X5SA Pro,FFF,legacy,x5sa pro|x5sapro|tronxy x5sa pro
+tronxy-x5sa-400,Tronxy,X5SA-400,FFF,legacy,x5sa 400|x5sa400|tronxy x5sa 400
+tronxy-x5sa-500,Tronxy,X5SA-500,FFF,legacy,x5sa 500|x5sa500|tronxy x5sa 500
+tronxy-x5st,Tronxy,X5ST,FFF,legacy,x5st|tronxy x5st
+tronxy-x5st-pro,Tronxy,X5ST Pro,FFF,legacy,x5st pro|x5stpro|tronxy x5st pro
+tronxy-x6,Tronxy,X6,FFF,legacy,x6|tronxy x6
+tronxy-x7,Tronxy,X7,FFF,legacy,x7|tronxy x7
+tronxy-x9,Tronxy,X9,FFF,legacy,x9|tronxy x9
+two-trees-bluer,Two Trees,Bluer,FFF,legacy,bluer|two trees bluer
+two-trees-bluer-plus,Two Trees,Bluer Plus,FFF,legacy,bluer plus|bluerplus|two trees bluer plus
+two-trees-sapphire-plus,Two Trees,Sapphire Plus,FFF,legacy,sapphire plus|sapphireplus|two trees sapphire plus
+two-trees-sapphire-pro,Two Trees,Sapphire Pro,FFF,legacy,sapphire pro|sapphirepro|two trees sapphire pro
+two-trees-sapphire-s,Two Trees,Sapphire S,FFF,legacy,sapphire s|sapphires|two trees sapphire s
+two-trees-sk1,Two Trees,SK1,FFF,legacy,sk1|two trees sk1
+two-trees-sk1-plus,Two Trees,SK1 Plus,FFF,legacy,sk1 plus|sk1plus|two trees sk1 plus
+two-trees-ts2,Two Trees,TS2,FFF,legacy,ts2|two trees ts2
+two-trees-ts3,Two Trees,TS3,FFF,legacy,ts3|two trees ts3
+two-trees-tts-10,Two Trees,TTS-10,FFF,legacy,tts 10|tts10|two trees tts 10
+two-trees-tts-20,Two Trees,TTS-20,FFF,legacy,tts 20|tts20|two trees tts 20
+two-trees-tts-55,Two Trees,TTS-55,FFF,legacy,tts 55|tts55|two trees tts 55
+ultimaker-2,Ultimaker,2,FFF,legacy,2|ultimaker 2
+ultimaker-2-extended,Ultimaker,2 Extended,FFF,legacy,2 extended|2extended|ultimaker 2 extended
+ultimaker-2-extended-plus,Ultimaker,2 Extended+,FFF,legacy,2 extended+|2extended+|ultimaker 2 extended+
+ultimaker-2-plus,Ultimaker,2+,FFF,legacy,2+|ultimaker 2+
+ultimaker-3,Ultimaker,3,FFF,legacy,3|ultimaker 3
+ultimaker-3-extended,Ultimaker,3 Extended,FFF,legacy,3 extended|3extended|ultimaker 3 extended
+ultimaker-factor-4,Ultimaker,Factor 4,FFF,current,factor 4|factor4|ultimaker factor 4
+ultimaker-original,Ultimaker,Original,FFF,legacy,original|ultimaker original
+ultimaker-s3,Ultimaker,S3,FFF,legacy,s3|ultimaker s3
+ultimaker-s5,Ultimaker,S5,FFF,legacy,s5|ultimaker s5
+ultimaker-s7,Ultimaker,S7,FFF,legacy,s7|ultimaker s7
+ultimaker-s8,Ultimaker,S8,FFF,current,s8|ultimaker s8
+uniformation-gk3,Uniformation,GK3,Resin,current,gk3|uniformation gk3
+uniformation-gk3-pro,Uniformation,GK3 Pro,Resin,current,gk3 pro|gk3pro|uniformation gk3 pro
+uniformation-gk3-ultra,Uniformation,GK3 Ultra,Resin,current,gk3 ultra|gk3ultra|uniformation gk3 ultra
+uniformation-gktwo,Uniformation,GKtwo,Resin,legacy,gktwo|uniformation gktwo
+voron-0,Voron,0,FFF,community,0|voron 0
+voron-0-1,Voron,0.1,FFF,community,0.1|voron 0.1
+voron-0-2,Voron,0.2,FFF,community,0.2|voron 0.2
+voron-1-0,Voron,1.0,FFF,community,1.0|voron 1.0
+voron-1-1,Voron,1.1,FFF,community,1.1|voron 1.1
+voron-2,Voron,2,FFF,community,2|voron 2
+voron-2-2,Voron,2.2,FFF,community,2.2|voron 2.2
+voron-2-4,Voron,2.4,FFF,community,2.4|voron 2.4
+voron-2-4-r2,Voron,2.4 R2,FFF,community,2.4 r2|2.4r2|voron 2.4 r2
+voron-legacy,Voron,Legacy,FFF,community,legacy|voron legacy
+voron-switchwire,Voron,Switchwire,FFF,community,switchwire|voron switchwire
+voron-trident,Voron,Trident,FFF,community,trident|voron trident
+voron-v0-2-r1,Voron,V0.2 R1,FFF,community,v0.2 r1|v0.2r1|voron v0.2 r1
+voxelab-aquila,Voxelab,Aquila,FFF,legacy,aquila|voxelab aquila
+voxelab-aquila-s2,Voxelab,Aquila S2,FFF,legacy,aquila s2|aquilas2|voxelab aquila s2
+voxelab-aquila-x2,Voxelab,Aquila X2,FFF,legacy,aquila x2|aquilax2|voxelab aquila x2
+voxelab-aries,Voxelab,Aries,FFF,legacy,aries|voxelab aries
+voxelab-geminus,Voxelab,Geminus,FFF,legacy,geminus|voxelab geminus
+voxelab-polaris,Voxelab,Polaris,FFF,legacy,polaris|voxelab polaris
+voxelab-proxima,Voxelab,Proxima,FFF,legacy,proxima|voxelab proxima
+voxelab-proxima-6-0,Voxelab,Proxima 6.0,FFF,legacy,proxima 6.0|proxima6.0|voxelab proxima 6.0
+voxelab-proxima-8-9,Voxelab,Proxima 8.9,FFF,legacy,proxima 8.9|proxima8.9|voxelab proxima 8.9
+vzbot-v-core,VzBot,V-Core,FFF,community,v core|vcore|vzbot v core
+vzbot-vz-235,VzBot,VZ.235,FFF,community,vz.235|vzbot vz.235
+vzbot-vz-330,VzBot,VZ.330,FFF,community,vz.330|vzbot vz.330
+vzbot-vz-330-awd,VzBot,VZ.330 AWD,FFF,community,vz.330 awd|vz.330awd|vzbot vz.330 awd
+vzbot-vz-330-awd-plus,VzBot,VZ.330 AWD Plus,FFF,community,vz.330 awd plus|vz.330awdplus|vzbot vz.330 awd plus|vz.330 awd
+vzbot-vz-420,VzBot,VZ.420,FFF,community,vz.420|vzbot vz.420
+vzbot-vz-420-awd,VzBot,VZ.420 AWD,FFF,community,vz.420 awd|vz.420awd|vzbot vz.420 awd
+xyzprinting-da-vinci-1-0,XYZprinting,da Vinci 1.0,FFF,legacy,da vinci 1.0|davinci1.0|xyzprinting da vinci 1.0|da vinci
+xyzprinting-da-vinci-1-0-aio,XYZprinting,da Vinci 1.0 AiO,FFF,legacy,da vinci 1.0 aio|davinci1.0aio|xyzprinting da vinci 1.0 aio|da vinci 1.0
+xyzprinting-da-vinci-1-0a,XYZprinting,da Vinci 1.0A,FFF,legacy,da vinci 1.0a|davinci1.0a|xyzprinting da vinci 1.0a|da vinci
+xyzprinting-da-vinci-1-1-plus,XYZprinting,da Vinci 1.1 Plus,FFF,legacy,da vinci 1.1 plus|davinci1.1plus|xyzprinting da vinci 1.1 plus|da vinci 1.1
+xyzprinting-da-vinci-2-0-duo,XYZprinting,da Vinci 2.0 Duo,FFF,legacy,da vinci 2.0 duo|davinci2.0duo|xyzprinting da vinci 2.0 duo|da vinci 2.0
+xyzprinting-da-vinci-color,XYZprinting,da Vinci Color,FFF,legacy,da vinci color|davincicolor|xyzprinting da vinci color|da vinci
+xyzprinting-da-vinci-jr,XYZprinting,da Vinci Jr.,FFF,legacy,da vinci jr.|davincijr.|xyzprinting da vinci jr.|da vinci
+xyzprinting-da-vinci-jr-1-0,XYZprinting,da Vinci Jr. 1.0,FFF,legacy,da vinci jr. 1.0|davincijr.1.0|xyzprinting da vinci jr. 1.0|da vinci jr.
+xyzprinting-da-vinci-jr-1-0w,XYZprinting,da Vinci Jr. 1.0w,FFF,legacy,da vinci jr. 1.0w|davincijr.1.0w|xyzprinting da vinci jr. 1.0w|da vinci jr.
+xyzprinting-da-vinci-mini,XYZprinting,da Vinci Mini,FFF,legacy,da vinci mini|davincimini|xyzprinting da vinci mini|da vinci
+xyzprinting-da-vinci-minimaker,XYZprinting,da Vinci MiniMaker,FFF,legacy,da vinci minimaker|davinciminimaker|xyzprinting da vinci minimaker|da vinci
+xyzprinting-da-vinci-pro,XYZprinting,da Vinci Pro,FFF,legacy,da vinci pro|davincipro|xyzprinting da vinci pro|da vinci
+xyzprinting-da-vinci-pro-1-0,XYZprinting,da Vinci Pro 1.0,FFF,legacy,da vinci pro 1.0|davincipro1.0|xyzprinting da vinci pro 1.0|da vinci pro
+xyzprinting-da-vinci-pro-1-0-3-in-1,XYZprinting,da Vinci Pro 1.0 3-in-1,FFF,legacy,da vinci pro 1.0 3 in 1|davincipro1.03in1|xyzprinting da vinci pro 1.0 3 in 1|da vinci pro 1.0 3 in
+xyzprinting-da-vinci-super,XYZprinting,da Vinci Super,FFF,legacy,da vinci super|davincisuper|xyzprinting da vinci super|da vinci
+xyzprinting-mfgpro230,XYZprinting,MfgPro230,FFF,legacy,mfgpro230|xyzprinting mfgpro230
+xyzprinting-mfgpro236,XYZprinting,MfgPro236,FFF,legacy,mfgpro236|xyzprinting mfgpro236
+xyzprinting-nobel-1-0,XYZprinting,Nobel 1.0,FFF,legacy,nobel 1.0|nobel1.0|xyzprinting nobel 1.0
+xyzprinting-nobel-1-0a,XYZprinting,Nobel 1.0A,FFF,legacy,nobel 1.0a|nobel1.0a|xyzprinting nobel 1.0a
+xyzprinting-nobel-superfine,XYZprinting,Nobel Superfine,FFF,legacy,nobel superfine|nobelsuperfine|xyzprinting nobel superfine
+zortrax-apoller,Zortrax,Apoller,FFF,legacy,apoller|zortrax apoller
+zortrax-endureal,Zortrax,Endureal,FFF,legacy,endureal|zortrax endureal
+zortrax-inkspire,Zortrax,Inkspire,FFF,legacy,inkspire|zortrax inkspire
+zortrax-inventure,Zortrax,Inventure,FFF,legacy,inventure|zortrax inventure
+zortrax-m200,Zortrax,M200,FFF,legacy,m200|zortrax m200
+zortrax-m200-plus,Zortrax,M200 Plus,FFF,legacy,m200 plus|m200plus|zortrax m200 plus
+zortrax-m300,Zortrax,M300,FFF,legacy,m300|zortrax m300
+zortrax-m300-dual,Zortrax,M300 Dual,FFF,legacy,m300 dual|m300dual|zortrax m300 dual
+zortrax-m300-plus,Zortrax,M300 Plus,FFF,legacy,m300 plus|m300plus|zortrax m300 plus

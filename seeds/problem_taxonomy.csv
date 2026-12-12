@@ -1,0 +1,55 @@
+id,group,label,tech,sort_order
+first-layer-not-sticking,Bed adhesion,First layer won't stick,FFF,10
+warping,Bed adhesion,Corners warping up,FFF,11
+elephant-foot,Bed adhesion,Elephant foot,FFF,12
+bed-leveling,Bed adhesion,Can't get a level bed,FFF,13
+print-detaching,Bed adhesion,Print detached mid-job,FFF,14
+under-extrusion,Extrusion,Under-extrusion,FFF,20
+over-extrusion,Extrusion,Over-extrusion,FFF,21
+clogged-nozzle,Extrusion,Clogged nozzle,FFF,22
+heat-creep,Extrusion,Heat creep,FFF,23
+filament-grinding,Extrusion,Filament grinding,FFF,24
+extruder-skipping,Extrusion,Extruder clicking or skipping,FFF,25
+stringing,Surface quality,Stringing and oozing,FFF,30
+blobs-zits,Surface quality,Blobs and zits,FFF,31
+ringing,Surface quality,Ringing or ghosting,FFF,32
+z-banding,Surface quality,Z-banding,FFF,33
+pillowing,Surface quality,Pillowing on top layers,FFF,34
+rough-top-surface,Surface quality,Rough top surface,FFF,35
+layer-shifting,Layer defects,Layer shifting,FFF,40
+delamination,Layer defects,Layers splitting apart,FFF,41
+gaps-in-walls,Layer defects,Gaps between walls,FFF,42
+inconsistent-layers,Layer defects,Inconsistent layer height,FFF,43
+holes-undersized,Dimensional accuracy,Holes come out undersized,FFF,50
+parts-too-tight,Dimensional accuracy,Press fits too tight,FFF,51
+shrinkage,Dimensional accuracy,Part shrank after cooling,FFF,52
+tolerance-drift,Dimensional accuracy,Dimensions drift across the plate,FFF,53
+overhang-droop,Supports and overhangs,Drooping overhangs,FFF,60
+sagging-bridges,Supports and overhangs,Sagging bridges,FFF,61
+supports-wont-detach,Supports and overhangs,Supports won't come off,FFF,62
+support-scarring,Supports and overhangs,Support scarring,FFF,63
+thermal-runaway,Hardware and firmware,Thermal runaway error,FFF,70
+belt-tension,Hardware and firmware,Belt tension,FFF,71
+noisy-printer,Hardware and firmware,Grinding or rattling noise,FFF,72
+firmware-flash,Hardware and firmware,Firmware or mainboard,FFF,73
+sensor-fault,Hardware and firmware,Probe or sensor fault,FFF,74
+slicer-settings,Slicing and settings,Which slicer settings,FFF,80
+profile-import,Slicing and settings,Importing a profile,FFF,81
+seam-placement,Slicing and settings,Seam placement,FFF,82
+infill-choice,Slicing and settings,Infill pattern choice,FFF,83
+ams-jam,Multi-material,AMS or MMU jam,FFF,90
+color-bleed,Multi-material,Colour bleeding through,FFF,91
+purge-waste,Multi-material,Too much purge waste,FFF,92
+resin-plate-adhesion,Resin adhesion,Print won't stick to the plate,Resin,100
+resin-supports-fail,Resin adhesion,Supports snapping off,Resin,101
+resin-cupping,Resin adhesion,Cupping and suction,Resin,102
+resin-layer-lines,Resin exposure,Visible layer lines,Resin,110
+resin-loss-of-detail,Resin exposure,Losing fine detail,Resin,111
+resin-overexposure,Resin exposure,Overexposed or bloated,Resin,112
+resin-underexposure,Resin exposure,Underexposed or soft,Resin,113
+resin-warping,Resin post-processing,Warping after curing,Resin,120
+resin-tacky,Resin post-processing,Tacky surface after wash,Resin,121
+resin-brittle,Resin post-processing,Parts too brittle,Resin,122
+resin-fep-damage,Resin hardware,FEP or nFEP damage,Resin,130
+resin-lcd-fault,Resin hardware,Dead pixels on the LCD,Resin,131
+resin-leak,Resin hardware,Resin leaking into the machine,Resin,132

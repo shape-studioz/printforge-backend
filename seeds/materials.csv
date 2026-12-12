@@ -1,0 +1,42 @@
+id,name,technology,category,is_abrasive,needs_enclosure,sort_order
+pla,PLA,FFF,standard,0,0,10
+pla-plus,PLA+,FFF,standard,0,0,11
+pla-silk,Silk PLA,FFF,standard,0,0,12
+pla-matte,Matte PLA,FFF,standard,0,0,13
+petg,PETG,FFF,standard,0,0,20
+abs,ABS,FFF,standard,0,1,30
+asa,ASA,FFF,standard,0,1,31
+pctg,PCTG,FFF,standard,0,0,32
+tpu-95a,TPU 95A,FFF,flexible,0,0,40
+tpu-85a,TPU 85A,FFF,flexible,0,0,41
+tpe,TPE,FFF,flexible,0,0,42
+nylon-pa,Nylon (PA),FFF,engineering,0,1,50
+pc,Polycarbonate,FFF,engineering,0,1,51
+pp,Polypropylene,FFF,engineering,0,1,52
+pvb,PVB,FFF,engineering,0,0,53
+pla-cf,PLA-CF,FFF,composite,1,0,60
+petg-cf,PETG-CF,FFF,composite,1,0,61
+abs-cf,ABS-CF,FFF,composite,1,1,62
+pa-cf,PA-CF (Nylon CF),FFF,composite,1,1,63
+pa-gf,PA-GF (Nylon GF),FFF,composite,1,1,64
+pc-cf,PC-CF,FFF,composite,1,1,65
+wood-fill,Wood-filled,FFF,composite,1,0,66
+metal-fill,Metal-filled,FFF,composite,1,0,67
+glow,Glow-in-the-dark,FFF,composite,1,0,68
+pva,PVA (support),FFF,support,0,0,70
+hips,HIPS (support),FFF,support,0,1,71
+bvoh,BVOH (support),FFF,support,0,0,72
+peek,PEEK,FFF,high_temp,0,1,80
+pei-ultem,PEI / ULTEM,FFF,high_temp,0,1,81
+ppa-cf,PPA-CF,FFF,high_temp,1,1,82
+resin-std,Standard Resin,Resin,standard,0,0,10
+resin-abs-like,ABS-Like Resin,Resin,standard,0,0,11
+resin-washable,Water-Washable Resin,Resin,standard,0,0,12
+resin-plant,Plant-Based / Eco,Resin,standard,0,0,13
+resin-tough,Tough / Durable Resin,Resin,engineering,0,0,20
+resin-flexible,Flexible Resin,Resin,flexible,0,0,21
+resin-hightemp,High-Temp Resin,Resin,engineering,0,0,22
+resin-clear,Clear / Transparent,Resin,standard,0,0,23
+resin-castable,Castable Resin,Resin,specialty,0,0,30
+resin-dental,Dental / Biocompatible,Resin,specialty,0,0,31
+resin-ceramic,Ceramic-Filled Resin,Resin,specialty,1,0,32
