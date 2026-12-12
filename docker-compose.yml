@@ -1,0 +1,25 @@
+# Local development dependencies. The app itself runs on the host with `npm run dev`
+# so edits are instant; only the things that are tedious to install live here.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: printforge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: printforge
+      POSTGRES_PASSWORD: printforge
+      POSTGRES_DB: printforge
+      # Deterministic collation, so ORDER BY is the same here as in production.
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+    ports:
+      - "5432:5432"
+    volumes:
+      - printforge-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U printforge -d printforge"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  printforge-pgdata:
