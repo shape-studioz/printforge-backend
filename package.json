@@ -16,7 +16,7 @@
     "migrate:create": "node scripts/migrate.js create",
     "seed": "node scripts/seed.js",
     "lint": "eslint .",
-    "test": "node --test --test-concurrency=1 tests/**/*.test.js"
+    "test": "NODE_ENV=test node --test --test-concurrency=1 tests/**/*.test.js"
   },
   "license": "UNLICENSED",
   "private": true,

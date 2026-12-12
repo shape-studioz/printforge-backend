@@ -112,9 +112,9 @@ Each phase ends with: migrations applied, endpoints live, tests green, one commi
 
 | # | Phase | Delivers | State |
 |---|---|---|---|
-| 0 | Foundation | Repo, config, logger, errors, pool, migration runner, health, Docker Compose, CI | ☐ |
-| 1 | Catalog | `printer_models`, `materials`, `symptoms` + CSV seeds + `GET /catalog/*` with ETag | ☐ |
-| 2 | Identity | users, sessions, register/login/Google/refresh/logout/forgot/reset/verify, `GET /me` | ☐ |
+| 0 | Foundation | Repo, config, logger, errors, pool, migration runner, health, Docker Compose, CI | ✅ |
+| 1 | Catalog | `printer_models`, `materials`, `symptoms` + CSV seeds + `GET /catalog/*` with ETag | ✅ |
+| 2 | Identity | users, sessions, register/login/Google/refresh/logout/forgot/reset/verify | ✅ |
 | 3 | Profile & onboarding | onboarding step state, profile edit, owned printers, materials, interests, stats | ☐ |
 | 4 | Media | `media_assets`, GCS V4 signed upload + commit + cleanup job | ☐ |
 | 5 | Content | posts, feed, explore, search, answers, comments, likes, saves, accept, solved fixes | ☐ |

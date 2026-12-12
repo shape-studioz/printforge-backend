@@ -6,6 +6,7 @@ import { Router } from 'express';
 import healthRoutes from './modules/health/health.routes.js';
 import configRoutes from './modules/health/config.routes.js';
 import catalogRoutes from './modules/catalog/catalog.routes.js';
+import authRoutes from './modules/auth/auth.routes.js';
 
 export function mountRoutes(app) {
   // Unversioned: the probes a platform expects at a fixed path.
@@ -14,9 +15,10 @@ export function mountRoutes(app) {
   const v1 = Router();
   v1.use('/', configRoutes);
   v1.use('/catalog', catalogRoutes);
+  v1.use('/auth', authRoutes);
 
   // Later phases mount here, e.g.:
-  // v1.use('/auth', authRoutes);
+  // v1.use('/me', meRoutes);
   // v1.use('/posts', postRoutes);
 
   app.use('/v1', v1);
