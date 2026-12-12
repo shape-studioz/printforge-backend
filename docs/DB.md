@@ -82,10 +82,24 @@ has to outlive the account it describes.
 delete clears both the password hash and the Google subject on purpose, which the
 original constraint refused. The rule still holds for every live account.
 
+## Phase 4 — media
+
+`media_assets` tracks every file **from before it exists**. The row is written in
+`pending` and only then is a signed URL handed out, so the object has an owner and a
+size limit before anyone can write to it — otherwise a signed URL is an unattributable
+write into the bucket.
+
+`status` is the lifecycle: `pending` → `committed` (the object was verified to be there)
+→ `deleted`. `entity_type` / `entity_id` are set when the asset is attached to a post,
+profile photo or print request; the attach is guarded by `entity_id IS NULL`, so a
+client cannot re-parent someone else's photos by sending their ids.
+
+Anything still unattached after a day is swept — an abandoned composer is the normal
+case. See `docs/STORAGE.md`.
+
 ## Still to come
 
-Phases 3–11 add: `user_printers`, `user_materials`, `user_interests`, `user_stats`,
-`media_assets`, `posts`, `post_media`, `answers`, `answer_votes`, `comments`,
+Phases 5–11 add: `posts`, `post_media`, `answers`, `answer_votes`, `comments`,
 `post_likes`, `saved_posts`, `follows`, `communities`, `community_members`,
 `print_requests`, `print_request_offers`, `conversations`, `conversation_participants`,
 `messages`, `notifications`, `device_tokens`, `print_logs`, `filament_spools`,
