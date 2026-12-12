@@ -34,13 +34,27 @@ export function makeAuthDb({ one = queryOne, many = queryMany, run = query } = {
       );
     },
 
+    /**
+     * Creates the account and its counters row in one statement.
+     *
+     * The stats row is part of the insert rather than a follow-up call so it cannot be
+     * skipped by a caller that forgets: every read of a profile then joins a row that is
+     * guaranteed to exist, with no "missing row" branch anywhere above this line.
+     */
     async createUser({ email, passwordHash, googleSub, displayName, username, photoUrl, mobile, emailVerifiedAt }) {
       return one(
-        `INSERT INTO public.users
-           (email, password_hash, google_sub, display_name, username, photo_url, mobile, email_verified_at,
-            onboarding_step)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'role')
-         RETURNING ${USER_COLUMNS}`,
+        `WITH new_user AS (
+           INSERT INTO public.users
+             (email, password_hash, google_sub, display_name, username, photo_url, mobile, email_verified_at,
+              onboarding_step)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'role')
+           RETURNING *
+         ), new_stats AS (
+           INSERT INTO public.user_stats (user_id)
+           SELECT id FROM new_user
+           ON CONFLICT (user_id) DO NOTHING
+         )
+         SELECT ${USER_COLUMNS} FROM new_user`,
         [email, passwordHash ?? null, googleSub ?? null, displayName, username ?? null, photoUrl ?? null, mobile ?? null, emailVerifiedAt ?? null],
       );
     },

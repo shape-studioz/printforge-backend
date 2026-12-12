@@ -69,6 +69,19 @@ months later and is queryable with SQL.
 `actor_id` is **not** a foreign key — a failed sign-in has no actor yet, and the trail
 has to outlive the account it describes.
 
+## Phase 3 — profile and onboarding
+
+| Table | Notes |
+|---|---|
+| `user_printers` | One row per *configuration*, not per model: five identical A1s are one row with `quantity = 5`, but an A1 with a 0.4 nozzle and one with a 0.6 are two rows. Server-assigned id — the app's `printerId + "#" + index` collides after a delete-then-add |
+| `user_materials` | Join table, not an array column, because the Home feed joins on it for "fixes for your filament" |
+| `user_interests` | `TEXT` + CHECK rather than a Postgres ENUM: adding a value to an enum type locks it, swapping a CHECK is cheap, and this list will grow |
+| `user_stats` | Denormalised counters, created in the same statement as the user so every profile read joins a row that is guaranteed to exist. The profile header shows five numbers and every feed card shows the author's answer count; `COUNT(*)` per card turns one feed query into a dozen scans |
+
+`users_credential_check` was widened in `20261212140000` to exempt deleted rows: a soft
+delete clears both the password hash and the Google subject on purpose, which the
+original constraint refused. The rule still holds for every live account.
+
 ## Still to come
 
 Phases 3–11 add: `user_printers`, `user_materials`, `user_interests`, `user_stats`,
