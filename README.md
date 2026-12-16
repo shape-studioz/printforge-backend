@@ -8,6 +8,7 @@ Node.js + PostgreSQL backend for the Printforge / ShapeStudioz 3D-printing commu
 - **Client work** — [`docs/ANDROID-CHANGES.md`](docs/ANDROID-CHANGES.md): what the app has to change
 - **Schema** — [`docs/DB.md`](docs/DB.md): tables, keys and why they are shaped that way
 - **Uploads** — [`docs/STORAGE.md`](docs/STORAGE.md): the GCS signed-upload flow and bucket setup
+- **Postman** — [`docs/printforge.postman_collection.json`](docs/printforge.postman_collection.json): all 141 requests, pointed at localhost. Import it, run **Auth → register**, and every other request picks up the token. Regenerate with `npm run postman` after changing routes.
 
 ## Quick start
 

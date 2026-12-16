@@ -378,6 +378,17 @@ chose to delete is a worse mistake than leaving a bad takedown up for an hour.
 
 ---
 
+## Try it
+
+[`printforge.postman_collection.json`](printforge.postman_collection.json) in this
+folder is every endpoint below, pointed at `http://localhost:4000`. Import it, run
+**Auth → POST /v1/auth/register**, and the token, refresh token and user id are saved
+into collection variables that every other request uses. Ids are captured as you go,
+so creating a post fills in `{{postId}}` for the answer and comment calls under it.
+
+Regenerate it with `npm run postman` whenever routes change — a collection that has
+drifted is worse than none.
+
 ## Endpoint count by phase
 
 | Phase | Endpoints |
