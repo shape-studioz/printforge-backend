@@ -11,3 +11,4 @@ export * from './follow.repository.js';
 export { CommunityRepositoryPort } from './community.repository.js';
 export { PrintRequestRepositoryPort } from './print-request.repository.js';
 export { ConversationRepositoryPort } from './conversation.repository.js';
+export { NotificationRepositoryPort } from './notification.repository.js';

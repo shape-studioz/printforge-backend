@@ -10,4 +10,5 @@ export { makePostgresFollowRepository } from './postgres-follow.repository.js';
 export { makePostgresCommunityRepository } from './postgres-community.repository.js';
 export { makePostgresPrintRequestRepository } from './postgres-print-request.repository.js';
 export { makePostgresConversationRepository } from './postgres-conversation.repository.js';
+export { makePostgresNotificationRepository } from './postgres-notification.repository.js';
 export { delegate } from './delegate.js';

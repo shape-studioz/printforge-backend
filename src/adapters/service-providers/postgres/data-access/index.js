@@ -16,3 +16,4 @@ export { makeFollowDb, followDb } from './follow.db.js';
 export { communityDb, makeCommunityDb } from './community.db.js';
 export { printRequestDb, makePrintRequestDb } from './print-request.db.js';
 export { conversationDb, makeConversationDb } from './conversation.db.js';
+export { notificationDb, makeNotificationDb } from './notification.db.js';

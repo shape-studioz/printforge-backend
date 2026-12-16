@@ -8,8 +8,9 @@
 import { NotFoundError, BadRequestError } from '../../errors/index.js';
 import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { AuditAction } from '../../common/audit/audit-action.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 
-export function makeFollowUser({ followRepository, userRepository, auditRepository, transaction }) {
+export function makeFollowUser({ followRepository, userRepository, auditRepository, transaction, notify }) {
   return withDomainErrors(async function followUser({ followerId, followeeId, following }, context = {}) {
     if (followerId === followeeId) {
       throw new BadRequestError('You cannot follow yourself.', 'CANNOT_FOLLOW_SELF');
@@ -38,6 +39,19 @@ export function makeFollowUser({ followRepository, userRepository, auditReposito
         entityType: 'user',
         entityId: followeeId,
         context,
+      });
+    }
+
+    if (changed && following) {
+      const actor = await userRepository.findById(followerId);
+      await notify({
+        userId: followeeId,
+        actorId: followerId,
+        actorName: actor?.display_name,
+        type: NotificationType.NEW_FOLLOWER,
+        entityType: 'user',
+        entityId: followerId,
+        data: { userId: followerId },
       });
     }
 

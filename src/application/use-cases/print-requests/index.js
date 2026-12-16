@@ -20,6 +20,7 @@ export function makePrintRequestUseCases({
   transaction,
   media,
   openConversation = null,
+  notify,
   logger = null,
 }) {
   return {
@@ -42,8 +43,9 @@ export function makePrintRequestUseCases({
       userRepository,
       auditRepository,
       transaction,
+      notify,
     }),
-    makeOffer: makeMakeOffer({ printRequestRepository, transaction }),
+    makeOffer: makeMakeOffer({ printRequestRepository, transaction, notify }),
     listOffers: makeListOffers({ printRequestRepository }),
     listMyOffers: makeListMyOffers({ printRequestRepository }),
     acceptOffer: makeAcceptOffer({
@@ -51,6 +53,7 @@ export function makePrintRequestUseCases({
       auditRepository,
       transaction,
       openConversation,
+      notify,
       logger,
     }),
     respondToOffer: makeRespondToOffer({ printRequestRepository, transaction }),

@@ -17,6 +17,7 @@ import { makeSocialUseCases } from './social/index.js';
 import { makeCommunityUseCases } from './communities/index.js';
 import { makePrintRequestUseCases } from './print-requests/index.js';
 import { makeMessagingUseCases } from './messaging/index.js';
+import { makeNotificationUseCases } from './notifications/index.js';
 
 export function makeUseCases({
   userRepository,
@@ -30,6 +31,7 @@ export function makeUseCases({
   communityRepository,
   printRequestRepository,
   conversationRepository,
+  notificationRepository,
   auditRepository,
   passwordService,
   tokenService,
@@ -39,6 +41,7 @@ export function makeUseCases({
   transaction,
   googleIdentity,
   realtime,
+  push,
   logger,
   limits,
   bucketName,
@@ -53,6 +56,18 @@ export function makeUseCases({
     logger,
   });
 
+  // Notifications are built first: nearly every other group hands them a `notify`,
+  // and the fan-out itself depends on nothing but its own repository and the two
+  // fire-and-forget transports.
+  const notifications = makeNotificationUseCases({
+    notificationRepository,
+    realtime,
+    push,
+    clock,
+    logger,
+  });
+  const notify = notifications.notify;
+
   // Messaging is built before the groups that talk to it: accepting an offer opens the
   // conversation where the job gets discussed, and that is the whole point of the
   // handoff from the board to the thread.
@@ -62,6 +77,7 @@ export function makeUseCases({
     transaction,
     realtime,
     media,
+    notify,
     logger,
   });
 
@@ -96,6 +112,7 @@ export function makeUseCases({
       transaction,
       clock,
       media,
+      notify,
     }),
     answers: makeAnswerUseCases({
       answerRepository,
@@ -105,6 +122,7 @@ export function makeUseCases({
       transaction,
       clock,
       media,
+      notify,
     }),
     comments: makeCommentUseCases({
       commentRepository,
@@ -113,13 +131,17 @@ export function makeUseCases({
       auditRepository,
       transaction,
       clock,
+      notify,
     }),
     communities: makeCommunityUseCases({
       communityRepository,
       postRepository,
+      userRepository,
       auditRepository,
       transaction,
+      notify,
     }),
+    notifications,
     messaging,
     printRequests: makePrintRequestUseCases({
       printRequestRepository,
@@ -129,6 +151,7 @@ export function makeUseCases({
       transaction,
       media,
       openConversation: messaging.openConversation,
+      notify,
       logger,
     }),
     social: makeSocialUseCases({
@@ -138,6 +161,7 @@ export function makeUseCases({
       answerRepository,
       auditRepository,
       transaction,
+      notify,
     }),
   };
 }
@@ -154,4 +178,5 @@ export {
   makeCommunityUseCases,
   makePrintRequestUseCases,
   makeMessagingUseCases,
+  makeNotificationUseCases,
 };

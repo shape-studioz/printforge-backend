@@ -14,6 +14,7 @@ export function makeAnswerUseCases({
   transaction,
   clock,
   media,
+  notify,
 }) {
   return {
     createAnswer: makeCreateAnswer({
@@ -23,6 +24,7 @@ export function makeAnswerUseCases({
       transaction,
       attachMedia: media.attachMedia,
       listEntityMedia: media.listEntityMedia,
+      notify,
     }),
     listAnswers: makeListAnswers({ answerRepository }),
     updateAnswer: makeUpdateAnswer({ answerRepository, clock }),
@@ -41,6 +43,7 @@ export function makeAnswerUseCases({
       userRepository,
       auditRepository,
       transaction,
+      notify,
     }),
   };
 }

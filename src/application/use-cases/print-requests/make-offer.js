@@ -13,9 +13,10 @@ import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { makePrintOffer } from '../../../domain/entities/print-offer.entity.js';
 import { assertAcceptsOffers } from '../../../domain/entities/print-request.entity.js';
 import { RequestStatus } from '../../../domain/constants/print-request.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 import { printRequestMapper } from '../../mappers/index.js';
 
-export function makeMakeOffer({ printRequestRepository, transaction }) {
+export function makeMakeOffer({ printRequestRepository, transaction, notify }) {
   return withDomainErrors(async function makeOffer({ requestId, makerId, price, currency, etaDays, message }) {
     const row = await printRequestRepository.findById(requestId);
     if (!row) throw new NotFoundError('Print request');
@@ -47,8 +48,19 @@ export function makeMakeOffer({ printRequestRepository, transaction }) {
       return inserted;
     });
 
-    return printRequestMapper.toApiOffer(await printRequestRepository.findOfferById(created.id), {
-      viewerId: makerId,
+    const saved = await printRequestRepository.findOfferById(created.id);
+
+    await notify({
+      userId: request.requesterId,
+      actorId: makerId,
+      actorName: saved.maker_display_name,
+      type: NotificationType.OFFER_RECEIVED,
+      entityType: 'print_request',
+      entityId: request.id,
+      subject: request.title,
+      data: { requestId: request.id, offerId: created.id },
     });
+
+    return printRequestMapper.toApiOffer(saved, { viewerId: makerId });
   });
 }

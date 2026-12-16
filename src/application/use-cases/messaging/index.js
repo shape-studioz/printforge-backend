@@ -16,6 +16,7 @@ export function makeMessagingUseCases({
   transaction,
   realtime,
   media,
+  notify,
   logger,
 }) {
   return {
@@ -33,6 +34,7 @@ export function makeMessagingUseCases({
       realtime,
       attachMedia: media.attachMedia,
       listEntityMedia: media.listEntityMedia,
+      notify,
       logger,
     }),
     listMessages: makeListMessages({

@@ -237,16 +237,41 @@ Every emit is fire-and-forget: a realtime push that fails never fails the write 
 caused it. Until a server is attached — in tests, in a worker — the whole port is a
 no-op, and nothing in the application layer notices.
 
-## 12. Notifications — `/v1/notifications`
+## 12. Notifications — `/v1/notifications` ✅ shipped
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/` | `?unreadOnly=true`, server sends `bucket: today\|this_week\|earlier` |
-| GET | `/unread-count` | for the tab badge |
-| POST | `/read` | `{ ids[] }` or `{ all: true }` |
-| POST | `/devices` | `{ token, platform: android, appVersion }` — FCM registration |
-| DELETE | `/devices/:token` | on sign-out |
-| GET | `/preferences` / PUT | per-type mute switches |
+| GET | `/v1/notifications` | `?unreadOnly=true&limit=&cursor=`. Each item carries a server-computed `bucket` (`today` / `this_week` / `earlier`), the composed `title` and `body`, the actor, and `actorCount` |
+| GET | `/v1/notifications/unread-count` | the tab badge |
+| POST | `/v1/notifications/read` | `{ ids[] }` or `{ all: true }` — scoped to the caller in the SQL itself |
+| GET | `/v1/notifications/preferences` | every type, with its two switches; everything is on until turned off |
+| PUT | `/v1/notifications/preferences` | `{ type, inApp?, push? }` |
+| POST | `/v1/notifications/devices` | `{ token, platform, appVersion?, locale? }` — FCM registration. The token is the key, so signing in on a phone **moves** the row |
+| DELETE | `/v1/notifications/devices/:token` | on sign-out |
+
+What is notified: an answer on your question, your answer accepted, a comment on your
+post, a reply to your comment, a like, a new follower, a message, an offer on your job,
+your offer accepted or declined, a job's status moving, a community join request and
+its approval.
+
+Three rules hold everywhere: nobody is notified about their own action; a muted type is
+not written at all; and a notification that cannot be written never fails the thing
+that caused it.
+
+`post.liked`, `user.followed` and `comment.received` **collapse** — a second one within
+six hours folds into the unread line rather than adding a row, so a burst is one
+interruption. A line already read is never reopened.
+
+A message pushes but writes no feed row: the conversation list is already that feed,
+and a second copy would mean clearing the same thing twice.
+
+### Push
+
+FCM HTTP v1, through `google-auth-library` rather than `firebase-admin` — the whole
+need is an OAuth token and one POST per device. Unconfigured (`FCM_PROJECT_ID` unset),
+a console adapter runs and the fan-out takes exactly the path it will in production.
+A token FCM reports as `UNREGISTERED` is retired; anything else costs it one strike of
+five.
 
 ## 13. Tools — `/v1/tools`
 
@@ -285,7 +310,7 @@ no-op, and nothing in the application layer notices.
 | 6 Communities | 11 ✅ |
 | 7 Print requests | 12 ✅ |
 | 8 Messaging | 9 ✅ |
-| 9 Notifications | 7 |
+| 9 Notifications | 7 ✅ |
 | 10 Tools | 11 |
 | 11 Admin | 6 |
 | **Total** | **125** |

@@ -10,8 +10,9 @@ import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { makeComment, assertCommentTarget } from '../../../domain/entities/comment.entity.js';
 import { assertPostIsActionable } from '../../../domain/entities/post.entity.js';
 import { postMapper, commentMapper } from '../../mappers/index.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 
-export function makeCreateComment({ commentRepository, postRepository, answerRepository, transaction }) {
+export function makeCreateComment({ commentRepository, postRepository, answerRepository, transaction, notify }) {
   return withDomainErrors(async function createComment({
     postId,
     answerId = null,
@@ -62,6 +63,37 @@ export function makeCreateComment({ commentRepository, postRepository, answerRep
       return row;
     });
 
-    return commentMapper.toApiComment(await commentRepository.findById(created.id, authorId), { viewerId: authorId });
+    const saved = await commentRepository.findById(created.id, authorId);
+    const post = postMapper.toDomainPost(postRow);
+
+    // A reply tells the person replied to; a top-level comment tells the post's author.
+    // Both, when someone comments on their own post under someone else's comment — and
+    // `notify` drops the self-notification on its own.
+    if (parentCommentId) {
+      const parentRow = await commentRepository.findById(parentCommentId, authorId);
+      await notify({
+        userId: parentRow?.author_id,
+        actorId: authorId,
+        actorName: saved.author_display_name,
+        type: NotificationType.COMMENT_REPLY,
+        entityType: 'post',
+        entityId: postId,
+        subject: post.title,
+        data: { postId, commentId: created.id },
+      });
+    }
+
+    await notify({
+      userId: post.authorId,
+      actorId: authorId,
+      actorName: saved.author_display_name,
+      type: NotificationType.COMMENT_RECEIVED,
+      entityType: 'post',
+      entityId: postId,
+      subject: post.title,
+      data: { postId, commentId: created.id },
+    });
+
+    return commentMapper.toApiComment(saved, { viewerId: authorId });
   });
 }

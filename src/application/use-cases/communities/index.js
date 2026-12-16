@@ -11,7 +11,14 @@ import { makeListMembers } from './list-members.js';
 import { makeSetMembership } from './set-membership.js';
 import { makeListCommunityPosts } from './list-community-posts.js';
 
-export function makeCommunityUseCases({ communityRepository, postRepository, auditRepository, transaction }) {
+export function makeCommunityUseCases({
+  communityRepository,
+  postRepository,
+  userRepository,
+  auditRepository,
+  transaction,
+  notify,
+}) {
   return {
     createCommunity: makeCreateCommunity({ communityRepository, auditRepository, transaction }),
     getCommunity: makeGetCommunity({ communityRepository }),
@@ -19,10 +26,10 @@ export function makeCommunityUseCases({ communityRepository, postRepository, aud
     listMyCommunities: makeListMyCommunities({ communityRepository }),
     updateCommunity: makeUpdateCommunity({ communityRepository }),
     deleteCommunity: makeDeleteCommunity({ communityRepository, auditRepository }),
-    joinCommunity: makeJoinCommunity({ communityRepository, transaction }),
+    joinCommunity: makeJoinCommunity({ communityRepository, userRepository, transaction, notify }),
     leaveCommunity: makeLeaveCommunity({ communityRepository, transaction }),
     listMembers: makeListMembers({ communityRepository }),
-    setMembership: makeSetMembership({ communityRepository, auditRepository, transaction }),
+    setMembership: makeSetMembership({ communityRepository, auditRepository, transaction, notify }),
     listCommunityPosts: makeListCommunityPosts({ communityRepository, postRepository }),
   };
 }

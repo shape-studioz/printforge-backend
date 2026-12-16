@@ -8,8 +8,9 @@
  */
 import { NotFoundError } from '../../errors/index.js';
 import { withDomainErrors } from '../../errors/translate-domain-error.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 
-export function makeSetPostLike({ postRepository, transaction }) {
+export function makeSetPostLike({ postRepository, userRepository, transaction, notify }) {
   return withDomainErrors(async function setPostLike({ postId, userId, liked }) {
     const row = await postRepository.findById(postId, userId);
     if (!row) throw new NotFoundError('Post');
@@ -22,6 +23,23 @@ export function makeSetPostLike({ postRepository, transaction }) {
       if (!changed) return null;
       return postRepository.adjustCounters(postId, { likes: liked ? 1 : -1 });
     });
+
+    // Only on the way up, and only when the row actually moved: un-liking is not news,
+    // and a double tap must not buzz twice. Likes are a grouped type, so a burst folds
+    // into one line.
+    if (liked && counts) {
+      const actor = await userRepository.findById(userId);
+      await notify({
+        userId: row.author_id,
+        actorId: userId,
+        actorName: actor?.display_name,
+        type: NotificationType.POST_LIKED,
+        entityType: 'post',
+        entityId: postId,
+        subject: row.title,
+        data: { postId },
+      });
+    }
 
     return {
       postId,

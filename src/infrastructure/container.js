@@ -34,6 +34,7 @@ import {
   makePostgresCommunityRepository,
   makePostgresPrintRequestRepository,
   makePostgresConversationRepository,
+  makePostgresNotificationRepository,
   makePostgresTransactionService,
   makeGcsStorageService,
   makeConsoleMailerService,
@@ -43,6 +44,8 @@ import {
   makeSystemClockService,
   makeGoogleIdentityService,
   makeSocketIoRealtimeService,
+  makeFcmPushService,
+  makeConsolePushService,
 } from '../adapters/service-providers/index.js';
 
 import { checkConnection, closePool } from '../adapters/service-providers/postgres/pool.js';
@@ -83,6 +86,7 @@ export function createContainer({ overrides = {} } = {}) {
   const communityRepository = overrides.communityRepository ?? makePostgresCommunityRepository();
   const printRequestRepository = overrides.printRequestRepository ?? makePostgresPrintRequestRepository();
   const conversationRepository = overrides.conversationRepository ?? makePostgresConversationRepository();
+  const notificationRepository = overrides.notificationRepository ?? makePostgresNotificationRepository();
 
   const transaction = overrides.transaction ?? makePostgresTransactionService();
   const storage = overrides.storage ?? makeGcsStorageService();
@@ -97,6 +101,18 @@ export function createContainer({ overrides = {} } = {}) {
   // what a worker process needs.
   const realtime = overrides.realtime ?? makeSocketIoRealtimeService({ logger });
 
+  // Unconfigured, the console adapter runs: the fan-out takes exactly the path it will
+  // in production, minus the buzzing.
+  const push =
+    overrides.push ??
+    (config.push.enabled
+      ? makeFcmPushService({
+          projectId: config.push.projectId,
+          credentialsPath: config.push.credentialsFile,
+          logger,
+        })
+      : makeConsolePushService({ logger }));
+
   // ── The application ─────────────────────────────────────────────────────────
   const useCases = makeUseCases({
     userRepository,
@@ -110,6 +126,7 @@ export function createContainer({ overrides = {} } = {}) {
     communityRepository,
     printRequestRepository,
     conversationRepository,
+    notificationRepository,
     auditRepository,
     passwordService,
     tokenService,
@@ -119,6 +136,7 @@ export function createContainer({ overrides = {} } = {}) {
     transaction,
     googleIdentity,
     realtime,
+    push,
     logger,
     // Limits are *injected* into the domain rather than read by it: the rule "a video
     // may not exceed the limit" is ours, the number is deployment configuration.
@@ -153,9 +171,10 @@ export function createContainer({ overrides = {} } = {}) {
       communityRepository,
       printRequestRepository,
       conversationRepository,
+      notificationRepository,
       auditRepository,
     },
-    services: { transaction, storage, mailer, tokenService, passwordService, clock, googleIdentity, realtime },
+    services: { transaction, storage, mailer, tokenService, passwordService, clock, googleIdentity, realtime, push },
 
     useCases,
     controllers,

@@ -47,6 +47,9 @@ const envSchema = z.object({
 
   MAIL_FROM: z.string().default('no-reply@printforge.app'),
   MAIL_TRANSPORT: z.enum(['console', 'smtp']).default('console'),
+
+  FCM_PROJECT_ID: z.string().default(''),
+  FCM_CREDENTIALS_FILE: z.string().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -105,6 +108,16 @@ export const config = Object.freeze({
   mail: {
     from: env.MAIL_FROM,
     transport: env.MAIL_TRANSPORT,
+  },
+
+  push: {
+    projectId: env.FCM_PROJECT_ID,
+    credentialsFile: env.FCM_CREDENTIALS_FILE,
+    // Unset, the console adapter runs: development and tests push nothing and the
+    // fan-out takes exactly the same path it will in production.
+    get enabled() {
+      return Boolean(env.FCM_PROJECT_ID);
+    },
   },
 });
 

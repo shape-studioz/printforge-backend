@@ -23,6 +23,7 @@ export function makePostUseCases({
   transaction,
   clock,
   media,
+  notify,
 }) {
   return {
     createPost: makeCreatePost({
@@ -47,7 +48,7 @@ export function makePostUseCases({
       removeEntityMedia: media.removeEntityMedia,
     }),
 
-    setPostLike: makeSetPostLike({ postRepository, transaction }),
+    setPostLike: makeSetPostLike({ postRepository, userRepository, transaction, notify }),
     setPostSave: makeSetPostSave({ postRepository, transaction }),
     recordPostView: makeRecordPostView({ postRepository, transaction }),
 

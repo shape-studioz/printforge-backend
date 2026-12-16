@@ -9,6 +9,7 @@ import { NotFoundError, ForbiddenError, BadRequestError } from '../../errors/ind
 import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { OfferStatus, RequestStatus } from '../../../domain/constants/print-request.js';
 import { AuditAction } from '../../common/audit/audit-action.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 import { printRequestMapper } from '../../mappers/index.js';
 
 export function makeAcceptOffer({
@@ -16,6 +17,7 @@ export function makeAcceptOffer({
   auditRepository,
   transaction,
   openConversation = null,
+  notify,
   logger = null,
 }) {
   return withDomainErrors(async function acceptOffer({ offerId, user }, context = {}) {
@@ -55,6 +57,32 @@ export function makeAcceptOffer({
       data: { offerId, makerId: offerRow.maker_id, priceCents: offerRow.price_cents },
       context,
     });
+
+    await notify({
+      userId: offerRow.maker_id,
+      actorId: user.id,
+      actorName: requestRow.requester_display_name,
+      type: NotificationType.OFFER_ACCEPTED,
+      entityType: 'print_request',
+      entityId: request.id,
+      subject: request.title,
+      data: { requestId: request.id, offerId },
+    });
+
+    // Everyone else is told they lost, rather than left waiting for a reply.
+    for (const other of await printRequestRepository.listOffers({ requestId: request.id, limit: 50 })) {
+      if (other.id === offerId || other.status !== 'declined') continue;
+      await notify({
+        userId: other.maker_id,
+        actorId: user.id,
+        actorName: requestRow.requester_display_name,
+        type: NotificationType.OFFER_DECLINED,
+        entityType: 'print_request',
+        entityId: request.id,
+        subject: request.title,
+        data: { requestId: request.id, offerId: other.id },
+      });
+    }
 
     // The handoff from the board to a thread. Outside the transaction and never fatal:
     // the job is awarded either way, and a messaging hiccup must not undo that. Both

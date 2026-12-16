@@ -13,9 +13,10 @@ import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { assertCanModerate } from '../../../domain/entities/community.entity.js';
 import { MemberRole, MembershipStatus } from '../../../domain/constants/community.js';
 import { AuditAction } from '../../common/audit/audit-action.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 import { communityMapper } from '../../mappers/index.js';
 
-export function makeSetMembership({ communityRepository, auditRepository, transaction }) {
+export function makeSetMembership({ communityRepository, auditRepository, transaction, notify }) {
   return withDomainErrors(async function setMembership(
     { communityId, actor, userId, role = null, status = null, remove = false },
     context = {},
@@ -68,6 +69,19 @@ export function makeSetMembership({ communityRepository, auditRepository, transa
       data: { userId, role, status, removed: remove },
       context,
     });
+
+    if (!wasActive && willBeActive) {
+      await notify({
+        userId,
+        actorId: actor.id,
+        actorName: null,
+        type: NotificationType.COMMUNITY_JOIN_APPROVED,
+        entityType: 'community',
+        entityId: communityId,
+        subject: community.name,
+        data: { communityId },
+      });
+    }
 
     return {
       communityId,

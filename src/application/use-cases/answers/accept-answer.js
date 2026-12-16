@@ -13,6 +13,7 @@ import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { assertCanAccept } from '../../../domain/entities/answer.entity.js';
 import { AuditAction } from '../../common/audit/audit-action.js';
 import { postMapper, answerMapper } from '../../mappers/index.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 
 export function makeAcceptAnswer({
   answerRepository,
@@ -20,6 +21,7 @@ export function makeAcceptAnswer({
   userRepository,
   auditRepository,
   transaction,
+  notify,
 }) {
   return withDomainErrors(async function acceptAnswer({ answerId, userId, accepted = true }, context = {}) {
     const answerRow = await answerRepository.findById(answerId, userId);
@@ -61,6 +63,19 @@ export function makeAcceptAnswer({
       data: { postId: post.id },
       context,
     });
+
+    if (accepted) {
+      await notify({
+        userId: answerRow.author_id,
+        actorId: userId,
+        actorName: postRow.author_display_name,
+        type: NotificationType.ANSWER_ACCEPTED,
+        entityType: 'post',
+        entityId: post.id,
+        subject: post.title,
+        data: { postId: post.id, answerId },
+      });
+    }
 
     return {
       postId: post.id,

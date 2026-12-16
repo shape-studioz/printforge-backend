@@ -12,9 +12,10 @@ export function makeSocialUseCases({
   answerRepository,
   auditRepository,
   transaction,
+  notify,
 }) {
   return {
-    followUser: makeFollowUser({ followRepository, userRepository, auditRepository, transaction }),
+    followUser: makeFollowUser({ followRepository, userRepository, auditRepository, transaction, notify }),
     listFollowers: makeListFollowers({ followRepository }),
     listFollowing: makeListFollowing({ followRepository }),
     searchPeople: makeSearchPeople({ userRepository }),

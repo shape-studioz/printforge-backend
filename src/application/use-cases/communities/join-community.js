@@ -9,8 +9,9 @@ import { NotFoundError, ForbiddenError } from '../../errors/index.js';
 import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { MembershipStatus, MemberRole } from '../../../domain/constants/community.js';
 import { communityMapper } from '../../mappers/index.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 
-export function makeJoinCommunity({ communityRepository, transaction }) {
+export function makeJoinCommunity({ communityRepository, userRepository, transaction, notify }) {
   return withDomainErrors(async function joinCommunity({ communityId, userId }) {
     const row = await communityRepository.findById(communityId, userId);
     if (!row) throw new NotFoundError('Community');
@@ -44,6 +45,25 @@ export function makeJoinCommunity({ communityRepository, transaction }) {
       if (status !== MembershipStatus.ACTIVE) return null;
       return communityRepository.adjustCounters(communityId, { members: 1 });
     });
+
+    // A queue nobody is told about is a queue nobody works.
+    if (status === MembershipStatus.PENDING) {
+      const actor = await userRepository.findById(userId);
+      const staff = await communityRepository.listMembers({ communityId, status: MembershipStatus.ACTIVE, limit: 50 });
+      for (const member of staff) {
+        if (member.role !== 'owner' && member.role !== 'moderator') continue;
+        await notify({
+          userId: member.id,
+          actorId: userId,
+          actorName: actor?.display_name,
+          type: NotificationType.COMMUNITY_JOIN_REQUEST,
+          entityType: 'community',
+          entityId: communityId,
+          subject: community.name,
+          data: { communityId, userId },
+        });
+      }
+    }
 
     return {
       communityId,

@@ -11,9 +11,16 @@ import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { assertTransition } from '../../../domain/entities/print-request.entity.js';
 import { RequestStatus } from '../../../domain/constants/print-request.js';
 import { AuditAction } from '../../common/audit/audit-action.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 import { printRequestMapper } from '../../mappers/index.js';
 
-export function makeSetRequestStatus({ printRequestRepository, userRepository, auditRepository, transaction }) {
+export function makeSetRequestStatus({
+  printRequestRepository,
+  userRepository,
+  auditRepository,
+  transaction,
+  notify,
+}) {
   return withDomainErrors(async function setRequestStatus({ requestId, user, status }, context = {}) {
     const row = await printRequestRepository.findById(requestId);
     if (!row) throw new NotFoundError('Print request');
@@ -39,6 +46,20 @@ export function makeSetRequestStatus({ printRequestRepository, userRepository, a
       entityId: requestId,
       data: { from: request.status, to: status },
       context,
+    });
+
+    // Whoever did not press the button hears about it.
+    const other = user.id === request.requesterId ? request.acceptedMakerId : request.requesterId;
+    const actor = await userRepository.findById(user.id);
+    await notify({
+      userId: other,
+      actorId: user.id,
+      actorName: actor?.display_name,
+      type: NotificationType.REQUEST_STATUS_CHANGED,
+      entityType: 'print_request',
+      entityId: requestId,
+      subject: request.title,
+      data: { requestId, status },
     });
 
     return { requestId, status: result?.status ?? status };

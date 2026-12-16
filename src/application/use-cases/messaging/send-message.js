@@ -18,6 +18,7 @@ import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { makeMessage } from '../../../domain/entities/message.entity.js';
 import { assertParticipant } from '../../../domain/entities/conversation.entity.js';
 import { RealtimeEvent } from '../../../domain/constants/conversation.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 import { conversationMapper } from '../../mappers/index.js';
 
 export function makeSendMessage({
@@ -26,6 +27,7 @@ export function makeSendMessage({
   realtime,
   attachMedia,
   listEntityMedia,
+  notify,
   logger,
 }) {
   return withDomainErrors(async function sendMessage({
@@ -94,6 +96,24 @@ export function makeSendMessage({
         realtime.emitToUser(person.id, RealtimeEvent.CONVERSATION_UPDATED, {
           conversationId,
           lastMessage: broadcast,
+        });
+      }
+
+      // A message is pushed but not written to the notification feed: the conversation
+      // list is already that feed, and a second copy would mean clearing the same thing
+      // twice. `muted` on the participant row is the person's own switch for this.
+      for (const person of participants) {
+        if (person.id === senderId || person.left_at || person.muted) continue;
+        await notify({
+          userId: person.id,
+          actorId: senderId,
+          actorName: saved.sender_display_name,
+          type: NotificationType.MESSAGE_RECEIVED,
+          entityType: 'conversation',
+          entityId: conversationId,
+          subject: message.body,
+          data: { conversationId, messageId: created.id },
+          feed: false,
         });
       }
     } catch (err) {

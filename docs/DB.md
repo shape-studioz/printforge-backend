@@ -181,7 +181,26 @@ has since been seen — the read-state bug users report as "it keeps going bold 
 A deleted message keeps its row with the body blanked, so the thread keeps its order
 and the read markers still point somewhere.
 
+## Notifications (phase 9)
+
+| Table | Notes |
+|---|---|
+| `notifications` | `user_id` is who hears, `actor_id` is who did it; `group_key` + `actor_count` collapse a burst into one line; `data JSONB` carries what the client needs to route the tap |
+| `notification_preferences` | one row per person per type, written **only when something is turned off** — so a new type needs no backfill |
+| `device_tokens` | the FCM token is the **primary key**, not `(user_id, token)` |
+
+`notifications_not_self_check` makes a self-notification impossible in the schema as
+well as in the use case: one missed check is an app that buzzes at you for liking your
+own post.
+
+The grouping index is partial on unread, so a notification already dealt with is never
+reopened by a fifty-first like.
+
+The device token is the key because a token identifies an *app install*, and the same
+install can be signed into a different account. Signing in moves the row rather than
+duplicating it — the difference between a clean handover and someone else's
+notifications on your phone.
+
 ## Still to come
 
-Phases 9–11 add: `notifications`, `device_tokens`, `print_logs`, `filament_spools`,
-`filament_usage`, `reports`.
+Phases 10–11 add: `print_logs`, `filament_spools`, `filament_usage`, `reports`.

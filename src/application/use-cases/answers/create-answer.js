@@ -14,6 +14,7 @@ import { makeAnswer } from '../../../domain/entities/answer.entity.js';
 import { assertPostIsActionable } from '../../../domain/entities/post.entity.js';
 import { MAX_MEDIA_PER_POST } from '../../../domain/entities/media-asset.entity.js';
 import { postMapper, answerMapper } from '../../mappers/index.js';
+import { NotificationType } from '../../../domain/constants/notification.js';
 
 export function makeCreateAnswer({
   answerRepository,
@@ -22,6 +23,7 @@ export function makeCreateAnswer({
   transaction,
   attachMedia,
   listEntityMedia,
+  notify,
 }) {
   return withDomainErrors(async function createAnswer({ postId, authorId, body, mediaIds = [] }) {
     if (mediaIds.length > MAX_MEDIA_PER_POST) {
@@ -58,6 +60,19 @@ export function makeCreateAnswer({
 
     const row = await answerRepository.findById(created.id, authorId);
     const media = mediaIds.length ? await listEntityMedia({ entityType: 'answer', entityId: created.id }) : [];
+
+    // The one notification this product exists for: somebody answered you.
+    await notify({
+      userId: post.authorId,
+      actorId: authorId,
+      actorName: row.author_display_name,
+      type: NotificationType.ANSWER_RECEIVED,
+      entityType: 'post',
+      entityId: post.id,
+      subject: post.title,
+      data: { postId: post.id, answerId: created.id },
+    });
+
     return answerMapper.toApiAnswer(row, { viewerId: authorId, media });
   });
 }

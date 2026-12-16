@@ -14,3 +14,4 @@ export { makeArgon2PasswordService } from './argon2/argon2-password.service.js';
 export { makeSystemClockService } from './system/system-clock.service.js';
 export { makeGoogleIdentityService } from './google/google-identity.service.js';
 export { makeSocketIoRealtimeService } from './realtime/socket-io-realtime.service.js';
+export { makeFcmPushService, makeConsolePushService } from './push/fcm-push.service.js';

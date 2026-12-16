@@ -12,9 +12,16 @@ export function makeCommentUseCases({
   auditRepository,
   transaction,
   clock,
+  notify,
 }) {
   return {
-    createComment: makeCreateComment({ commentRepository, postRepository, answerRepository, transaction }),
+    createComment: makeCreateComment({
+      commentRepository,
+      postRepository,
+      answerRepository,
+      transaction,
+      notify,
+    }),
     listComments: makeListComments({ commentRepository }),
     updateComment: makeUpdateComment({ commentRepository, clock }),
     deleteComment: makeDeleteComment({ commentRepository, postRepository, auditRepository, transaction }),
