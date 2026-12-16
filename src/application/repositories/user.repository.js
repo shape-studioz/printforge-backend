@@ -24,6 +24,7 @@ export const UserRepositoryPort = definePort('UserRepository', [
   // Profile
   'findProfileById',
   'findPublicProfileById',
+  'searchPeople',
   'updateProfile',
   'setOnboardingStep',
   'completeOnboarding',

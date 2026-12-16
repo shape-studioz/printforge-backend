@@ -97,10 +97,35 @@ client cannot re-parent someone else's photos by sending their ids.
 Anything still unattached after a day is swept — an abandoned composer is the normal
 case. See `docs/STORAGE.md`.
 
+## Content (phase 5)
+
+`posts` is one table and two shapes. A `type` of `question` can be solved and takes
+answers; a `showcase` never is and takes only comments. Splitting them into two tables
+would have doubled every listing, every like and every piece of media handling to
+serve one `WHERE`.
+
+| Table | Notes |
+|---|---|
+| `posts` | `type`, `status`, `accepted_answer_id`, `print_context JSONB`, `tags TEXT[]`, `tried TEXT[]`, and a **generated** `search_tsv` (title weighted `A`, body `B`) |
+| `answers` | `vote_count`; accepted-ness lives on the post, not here, so a question can only ever have one |
+| `answer_votes` | PK `(answer_id, user_id)` — one person, one vote, enforced by the key rather than by code |
+| `comments` | `post_id` always set, even on a reply, so rendering a thread is one query and never a recursion |
+| `post_likes`, `post_saves`, `comment_likes` | join tables; the denormalised counter on the parent moves in the same transaction |
+| `post_views` | PK `(post_id, user_id, viewed_on DATE)` — re-opening a thread all afternoon counts once |
+| `follows` | `follows_not_self_check`; a self-follow is impossible rather than merely discouraged |
+| `user_blocks` | arrived here because every listing already filters on it; the endpoints come in phase 11 |
+
+The counters (`like_count`, `answer_count`, `comment_count`, `save_count`,
+`view_count`) are **maintained by the use case in the same transaction as the row they
+count**, never by a trigger. A trigger is invisible at the call site, and the first
+person to debug a drifting count has to find it before they can read the code.
+
+`search_tsv` is a generated column, so it cannot fall out of step with the text it
+indexes — there is no path that writes a title without writing the index.
+
 ## Still to come
 
-Phases 5–11 add: `posts`, `post_media`, `answers`, `answer_votes`, `comments`,
-`post_likes`, `saved_posts`, `follows`, `communities`, `community_members`,
-`print_requests`, `print_request_offers`, `conversations`, `conversation_participants`,
-`messages`, `notifications`, `device_tokens`, `print_logs`, `filament_spools`,
-`filament_usage`, `reports`, `blocks`.
+Phases 6–11 add: `communities`, `community_members`, `print_requests`,
+`print_request_offers`, `conversations`, `conversation_participants`, `messages`,
+`notifications`, `device_tokens`, `print_logs`, `filament_spools`, `filament_usage`,
+`reports`.

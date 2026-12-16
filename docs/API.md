@@ -94,54 +94,61 @@ Direct-to-GCS, three steps. Bytes never touch the API.
 Limits: image ≤ 10 MB (`image/jpeg|png|webp|heic`), video ≤ 100 MB (`video/mp4`),
 max 6 per post. Uncommitted assets older than 24 h are deleted by a cron.
 
-## 5. Posts & feed — `/v1/posts`
+## 5. Posts, feed & discovery — `/v1/posts` ✅ shipped
+
+A toggle is a `PUT` with a boolean, not a `POST`/`DELETE` pair: setting a like to a
+value is idempotent, so a retry after a dropped response cannot turn it back off.
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/` | `?type=question\|showcase&status=solved\|open&printerId=&symptomId=&materialId=&tag=&communityId=&authorId=&q=&sort=recent\|top&limit=&cursor=` — one endpoint behind Home, Explore/Showcase, Explore/Forge Help and search |
-| POST | `/` | create; `type, title, body, printerId?, symptomId?, printContext{}, tags[], tried[], mediaIds[], communityId?` |
-| GET | `/:id` | post + author + printer/material/symptom labels + viewer state |
-| PATCH | `/:id` | author only, within edit window |
-| DELETE | `/:id` | author or moderator, soft delete |
-| POST | `/:id/like` / DELETE | returns new `likeCount` |
-| POST | `/:id/save` / DELETE | |
-| POST | `/:id/view` | fire-and-forget view counter, deduped per user per day |
-| POST | `/:id/report` | `{ reason, note }` |
-| GET | `/:id/answers` | `?sort=accepted-first\|votes\|recent` |
-| GET | `/:id/comments` | |
-| GET | `/fixes` | solved questions + their accepted answer, `?group=&printerId=&limit=` — Explore "Fixes" tab and the Home suggestion strip |
-| GET | `/similar-solved` | `?symptomId=&title=&printerId=&materialId=&limit=3` — the composer's live "already solved" hint |
-| GET | `/trending-tags` | |
+| GET | `/v1/posts` | `?type=question\|showcase&status=open\|solved&printerId=&symptomId=&materialId=&tag=&communityId=&authorId=&q=&sort=recent\|top&limit=&cursor=` — one endpoint behind Home, both Explore tabs and search |
+| POST | `/v1/posts` | `type, title, body?, printerId?, materialId?, symptomId?, communityId?, printContext{}, tags[], tried[], mediaIds[]`. Tags are normalised server-side (`"Bed Adhesion!"` → `bed-adhesion`) and de-duplicated |
+| GET | `/v1/posts/:postId` | post + author + catalog labels + media + `viewer{liked,saved,isAuthor}`; readable signed out |
+| PATCH | `/v1/posts/:postId` | author only; past 15 minutes the response carries `editedAt` |
+| DELETE | `/v1/posts/:postId` | author, moderator or admin; soft delete, counters and media released |
+| PUT | `/v1/posts/:postId/like` | `{ liked }` → `{ postId, liked, likes }` |
+| PUT | `/v1/posts/:postId/save` | `{ saved }` → `{ postId, saved, saves }` |
+| POST | `/v1/posts/:postId/view` | 204; deduped per viewer per day |
+| GET | `/v1/posts/similar` | `?symptomId=&printerId=&materialId=&title=&limit=` — the composer's live "already solved?" hint. Declared before `/:postId`, so the word is never read as an id |
+| GET | `/v1/feed` | signed in; who you follow, machines you own, your own posts, with a sensible fallback while you follow nobody |
+| GET | `/v1/explore` | same filters as `/v1/posts` |
+| GET | `/v1/search/posts` | same, with `?q=` full-text over title and body |
+| GET | `/v1/search/people` | `?q=` — prefix matches first, then followers; blocked people hidden both ways |
+| GET | `/v1/fixes` | `?group=&printerId=&symptomId=&limit=` — solved questions with the answer that solved them |
+| GET | `/v1/tags/trending` | `?days=&limit=` |
+| GET | `/v1/me/saved` | your saved posts — private, and served from nowhere else |
+| GET | `/v1/me/activity` | `?filter=all\|posts\|answers\|comments` |
 
-## 6. Answers — `/v1/answers`
-
-| Method | Path | Notes |
-|---|---|---|
-| POST | `/v1/posts/:postId/answers` | `{ body, mediaIds[] }` |
-| PATCH | `/:id` | author only |
-| DELETE | `/:id` | |
-| POST | `/:id/vote` | `{ value: 1 \| -1 \| 0 }` → new `voteCount` |
-| POST | `/:id/accept` | **post author only**; sets `posts.accepted_answer_id`, bumps the answerer's `accepted` stat, notifies |
-| DELETE | `/:id/accept` | un-accept (a thread is badged, never closed) |
-
-## 7. Comments — `/v1/comments`
+## 6. Answers — `/v1/posts/:postId/answers`, `/v1/answers/:answerId` ✅ shipped
 
 | Method | Path | Notes |
 |---|---|---|
-| POST | `/v1/posts/:postId/comments` | `{ body, answerId?, parentCommentId? }` |
-| PATCH | `/:id`, DELETE `/:id` | author only |
-| POST | `/:id/like` / DELETE | |
+| GET | `/v1/posts/:postId/answers` | `?sort=accepted-first\|votes\|recent` |
+| POST | `/v1/posts/:postId/answers` | `{ body, mediaIds[] }`; questions only — a showcase takes comments |
+| PATCH | `/v1/answers/:answerId` | author only |
+| DELETE | `/v1/answers/:answerId` | author or moderator; if it was accepted, the thread reopens and the credit is returned |
+| PUT | `/v1/answers/:answerId/vote` | `{ value: 1 \| -1 \| 0 }` → `{ votes }`. The counter moves by `new − previous`, so switching an up-vote to a down-vote is a change of two. You cannot vote on your own |
+| PUT | `/v1/posts/:postId/answers/:answerId/accept` | `{ accepted }`. **The asker only, and never their own answer** — 403 `CANNOT_ACCEPT_OWN_ANSWER`. Setting `false` un-accepts: a thread is badged, never closed |
 
-## 8. Users — `/v1/users`
+## 7. Comments — `/v1/posts/:postId/comments`, `/v1/comments/:commentId` ✅ shipped
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/:id` | public profile + stats + viewer.following |
-| GET | `/:id/posts` | `?tab=posts\|answers\|prints\|saved` (saved = self only) |
-| POST | `/:id/follow` / DELETE | |
-| GET | `/:id/followers`, `/:id/following` | |
-| GET | `/` | `?q=` people search |
-| POST | `/:id/block` / DELETE | hides both ways |
+| GET | `/v1/posts/:postId/comments` | `?answerId=` to scope to one answer; oldest first, paging forward |
+| POST | `/v1/posts/:postId/comments` | `{ body, answerId?, parentCommentId? }`. One level of reply — a deeper one is 400 `COMMENT_TOO_DEEP` |
+| PATCH | `/v1/comments/:commentId` | author only |
+| DELETE | `/v1/comments/:commentId` | author or moderator; replies are left in place rather than cascaded away |
+| PUT | `/v1/comments/:commentId/like` | `{ liked }` → `{ likes }` |
+
+## 8. Users — `/v1/users` ✅ shipped (block arrives in phase 11)
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/v1/users/:id` | public profile + stats + `viewer.following` |
+| GET | `/v1/users/:id/posts` | `?tab=posts\|answers\|prints` — `saved` is deliberately unreachable here |
+| PUT | `/v1/users/:id/follow` | `{ following }` → `{ userId, following, followers }`; both counters move once, however many times it is tapped |
+| GET | `/v1/users/:id/followers`, `/v1/users/:id/following` | cards with the viewer's own follow state |
+| POST | `/v1/users/:id/block` / DELETE | phase 11 — the table and its index already exist, so listings hide blocked people today |
 
 ## 9. Communities — `/v1/communities`
 
@@ -237,11 +244,11 @@ in the handshake.
 | 2 Auth | 11 |
 | 3 Me/profile | 14 |
 | 4 Media | 4 |
-| 5 Posts/answers/comments | 25 |
+| 5 Posts/answers/comments/social | 32 ✅ |
 | 6 Communities | 9 |
 | 7 Print requests | 11 |
 | 8 Messaging | 8 |
 | 9 Notifications | 7 |
 | 10 Tools | 11 |
 | 11 Admin | 6 |
-| **Total** | **114** |
+| **Total** | **121** |

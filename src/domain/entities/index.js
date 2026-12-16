@@ -4,3 +4,6 @@ export * from './session.entity.js';
 export * from './auth-token.entity.js';
 export * from './media-asset.entity.js';
 export * from './catalog.entity.js';
+export * from './post.entity.js';
+export * from './answer.entity.js';
+export * from './comment.entity.js';

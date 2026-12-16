@@ -4,3 +4,7 @@ export * from './session.repository.js';
 export * from './catalog.repository.js';
 export * from './media.repository.js';
 export * from './audit.repository.js';
+export * from './post.repository.js';
+export * from './answer.repository.js';
+export * from './comment.repository.js';
+export * from './follow.repository.js';

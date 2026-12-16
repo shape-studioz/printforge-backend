@@ -22,6 +22,26 @@ const BY_CODE = {
   MEDIA_NOT_OWNED: (err) => new ForbiddenError(err.message, 'MEDIA_NOT_OWNED'),
   MEDIA_NOT_COMMITTED: (err) => new BadRequestError(err.message, 'MEDIA_NOT_COMMITTED'),
   MEDIA_ALREADY_ATTACHED: (err) => new ConflictError(err.message, 'MEDIA_ALREADY_ATTACHED'),
+
+  // Content. A deleted post reads as "not there" rather than "was here and is gone":
+  // the client has nothing to show either way, and 404 keeps a deleted thread from
+  // being probed for.
+  POST_NOT_FOUND: () => new NotFoundError('Post'),
+  POST_DELETED: () => new NotFoundError('Post'),
+  ANSWER_NOT_FOUND: () => new NotFoundError('Answer'),
+  ANSWER_DELETED: () => new NotFoundError('Answer'),
+
+  // Who you are, not what you sent — 403, so the app shows "you can't do that" rather
+  // than highlighting a field.
+  NOT_POST_AUTHOR: (err) => new ForbiddenError(err.message, 'NOT_POST_AUTHOR'),
+  CANNOT_ACCEPT_OWN_ANSWER: (err) => new ForbiddenError(err.message, 'CANNOT_ACCEPT_OWN_ANSWER'),
+
+  // The request is coherent but aimed at the wrong thing.
+  POST_NOT_QUESTION: (err) => new BadRequestError(err.message, 'POST_NOT_QUESTION'),
+  ANSWER_POST_MISMATCH: (err) => new BadRequestError(err.message, 'ANSWER_POST_MISMATCH'),
+  COMMENT_POST_MISMATCH: (err) => new BadRequestError(err.message, 'COMMENT_POST_MISMATCH'),
+  COMMENT_ANSWER_MISMATCH: (err) => new BadRequestError(err.message, 'COMMENT_ANSWER_MISMATCH'),
+  COMMENT_TOO_DEEP: (err) => new BadRequestError(err.message, 'COMMENT_TOO_DEEP'),
 };
 
 export function translateDomainError(err) {

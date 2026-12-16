@@ -10,12 +10,20 @@ import { makeAuthUseCases } from './auth/index.js';
 import { makeProfileUseCases } from './profile/index.js';
 import { makeCatalogUseCases } from './catalog/index.js';
 import { makeMediaUseCases } from './media/index.js';
+import { makePostUseCases } from './posts/index.js';
+import { makeAnswerUseCases } from './answers/index.js';
+import { makeCommentUseCases } from './comments/index.js';
+import { makeSocialUseCases } from './social/index.js';
 
 export function makeUseCases({
   userRepository,
   sessionRepository,
   catalogRepository,
   mediaRepository,
+  postRepository,
+  answerRepository,
+  commentRepository,
+  followRepository,
   auditRepository,
   passwordService,
   tokenService,
@@ -28,6 +36,16 @@ export function makeUseCases({
   limits,
   bucketName,
 }) {
+  const media = makeMediaUseCases({
+    mediaRepository,
+    auditRepository,
+    storage,
+    clock,
+    limits,
+    bucketName,
+    logger,
+  });
+
   return {
     auth: makeAuthUseCases({
       userRepository,
@@ -49,16 +67,51 @@ export function makeUseCases({
       transaction,
     }),
     catalog: makeCatalogUseCases({ catalogRepository }),
-    media: makeMediaUseCases({
-      mediaRepository,
+    media,
+    posts: makePostUseCases({
+      postRepository,
+      catalogRepository,
+      userRepository,
       auditRepository,
-      storage,
+      transaction,
       clock,
-      limits,
-      bucketName,
-      logger,
+      media,
+    }),
+    answers: makeAnswerUseCases({
+      answerRepository,
+      postRepository,
+      userRepository,
+      auditRepository,
+      transaction,
+      clock,
+      media,
+    }),
+    comments: makeCommentUseCases({
+      commentRepository,
+      postRepository,
+      answerRepository,
+      auditRepository,
+      transaction,
+      clock,
+    }),
+    social: makeSocialUseCases({
+      followRepository,
+      userRepository,
+      postRepository,
+      answerRepository,
+      auditRepository,
+      transaction,
     }),
   };
 }
 
-export { makeAuthUseCases, makeProfileUseCases, makeCatalogUseCases, makeMediaUseCases };
+export {
+  makeAuthUseCases,
+  makeProfileUseCases,
+  makeCatalogUseCases,
+  makeMediaUseCases,
+  makePostUseCases,
+  makeAnswerUseCases,
+  makeCommentUseCases,
+  makeSocialUseCases,
+};

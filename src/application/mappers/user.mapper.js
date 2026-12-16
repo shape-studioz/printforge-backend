@@ -200,3 +200,28 @@ export function toApiSession(row) {
     expiresAt: row.expires_at,
   };
 }
+
+/**
+ * A person in a list — followers, following, people search.
+ *
+ * Smaller than a profile on purpose: a followers list is a hundred rows of avatar,
+ * name and a follow button, and sending each one's bio and machines would make the
+ * screen slower than the profile it links to.
+ */
+export function toApiUserCard(row, { viewerId = null } = {}) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    displayName: row.display_name,
+    username: row.username,
+    photoUrl: row.photo_url ?? null,
+    bio: row.bio ?? '',
+    userType: row.user_type ?? null,
+    experience: row.experience_level ?? null,
+    stats: { followers: row.stat_followers ?? 0, posts: row.stat_posts ?? 0 },
+    viewer: {
+      following: Boolean(row.viewer_following),
+      isSelf: Boolean(viewerId) && row.id === viewerId,
+    },
+  };
+}

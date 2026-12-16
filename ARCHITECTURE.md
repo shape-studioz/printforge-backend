@@ -266,7 +266,7 @@ questions:
 | Where | Question it answers | Example |
 |---|---|---|
 | `adapters/inputs/http/validators/` (zod) | Is this a well-formed HTTP request? | `printerId` is a string ≤120 chars; `quantity` is an int 1–999 |
-| `domain/entities/` | Is this a valid thing in our world, however it arrived? | a question post needs a title and a symptom; an owner must list a machine before setup completes |
+| `domain/entities/` | Is this a valid thing in our world, however it arrived? | a question needs a title and something to answer; only the asker marks it solved, and never with their own answer |
 
 A rule that lives only in a zod schema is a rule a cron job or a message consumer can
 bypass. That is exactly why it belongs in the entity. The upload allow-list is written in

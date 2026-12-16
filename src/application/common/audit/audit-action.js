@@ -23,6 +23,15 @@ export const AuditAction = Object.freeze({
   MEDIA_UPLOAD_STARTED: 'media.upload.started',
   MEDIA_UPLOAD_COMMITTED: 'media.upload.committed',
   MEDIA_DELETED: 'media.deleted',
+
+  POST_CREATED: 'post.created',
+  POST_DELETED: 'post.deleted',
+  ANSWER_DELETED: 'answer.deleted',
+  ANSWER_ACCEPTED: 'answer.accepted',
+  ANSWER_UNACCEPTED: 'answer.unaccepted',
+  COMMENT_DELETED: 'comment.deleted',
+  USER_FOLLOWED: 'user.followed',
+  USER_UNFOLLOWED: 'user.unfollowed',
 });
 
 export const AuditOutcome = Object.freeze({

@@ -27,6 +27,10 @@ import {
   makePostgresCatalogRepository,
   makePostgresMediaRepository,
   makePostgresAuditRepository,
+  makePostgresPostRepository,
+  makePostgresAnswerRepository,
+  makePostgresCommentRepository,
+  makePostgresFollowRepository,
   makePostgresTransactionService,
   makeGcsStorageService,
   makeConsoleMailerService,
@@ -68,6 +72,10 @@ export function createContainer({ overrides = {} } = {}) {
   const catalogRepository = overrides.catalogRepository ?? makePostgresCatalogRepository();
   const mediaRepository = overrides.mediaRepository ?? makePostgresMediaRepository();
   const auditRepository = overrides.auditRepository ?? makePostgresAuditRepository();
+  const postRepository = overrides.postRepository ?? makePostgresPostRepository();
+  const answerRepository = overrides.answerRepository ?? makePostgresAnswerRepository();
+  const commentRepository = overrides.commentRepository ?? makePostgresCommentRepository();
+  const followRepository = overrides.followRepository ?? makePostgresFollowRepository();
 
   const transaction = overrides.transaction ?? makePostgresTransactionService();
   const storage = overrides.storage ?? makeGcsStorageService();
@@ -83,6 +91,10 @@ export function createContainer({ overrides = {} } = {}) {
     sessionRepository,
     catalogRepository,
     mediaRepository,
+    postRepository,
+    answerRepository,
+    commentRepository,
+    followRepository,
     auditRepository,
     passwordService,
     tokenService,
@@ -113,7 +125,17 @@ export function createContainer({ overrides = {} } = {}) {
     config,
     logger,
 
-    repositories: { userRepository, sessionRepository, catalogRepository, mediaRepository, auditRepository },
+    repositories: {
+      userRepository,
+      sessionRepository,
+      catalogRepository,
+      mediaRepository,
+      postRepository,
+      answerRepository,
+      commentRepository,
+      followRepository,
+      auditRepository,
+    },
     services: { transaction, storage, mailer, tokenService, passwordService, clock, googleIdentity },
 
     useCases,

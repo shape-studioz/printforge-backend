@@ -135,7 +135,7 @@ Each phase ends with: migrations applied, endpoints live, tests green, one commi
 | 3 | Profile & onboarding | onboarding step state, profile edit, owned printers, materials, interests, stats | ✅ |
 | 4 | Media | `media_assets`, GCS V4 signed upload + commit + cleanup job | ✅ |
 | 4.5 | **Clean Architecture restructure** | Phases 0–4 moved onto `domain/ application/ adapters/ infrastructure/`; ports, mappers, container, eslint dependency rule. No behaviour change — the same 50 tests pass | ✅ |
-| 5 | Content | posts, feed, explore, search, answers, comments, likes, saves, accept, solved fixes | ☐ |
+| 5 | Content | posts, feed, explore, search, answers, comments, likes, saves, accept, solved fixes, follows | ✅ |
 | 6 | Communities | communities, membership, community feeds | ☐ |
 | 7 | Print requests | requests, offers, status machine | ☐ |
 | 8 | Messaging | conversations, messages, Socket.IO | ☐ |

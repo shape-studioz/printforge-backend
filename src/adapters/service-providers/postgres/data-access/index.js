@@ -9,3 +9,7 @@ export { makeSessionDb, sessionDb } from './session.db.js';
 export { makeCatalogDb, catalogDb } from './catalog.db.js';
 export { makeMediaDb, mediaDb } from './media.db.js';
 export { makeAuditDb, auditDb } from './audit.db.js';
+export { makePostDb, postDb } from './post.db.js';
+export { makeAnswerDb, answerDb } from './answer.db.js';
+export { makeCommentDb, commentDb } from './comment.db.js';
+export { makeFollowDb, followDb } from './follow.db.js';

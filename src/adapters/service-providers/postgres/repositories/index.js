@@ -3,4 +3,8 @@ export { makePostgresSessionRepository } from './postgres-session.repository.js'
 export { makePostgresCatalogRepository } from './postgres-catalog.repository.js';
 export { makePostgresMediaRepository } from './postgres-media.repository.js';
 export { makePostgresAuditRepository } from './postgres-audit.repository.js';
+export { makePostgresPostRepository } from './postgres-post.repository.js';
+export { makePostgresAnswerRepository } from './postgres-answer.repository.js';
+export { makePostgresCommentRepository } from './postgres-comment.repository.js';
+export { makePostgresFollowRepository } from './postgres-follow.repository.js';
 export { delegate } from './delegate.js';

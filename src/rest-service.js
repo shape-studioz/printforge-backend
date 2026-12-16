@@ -16,6 +16,12 @@ import {
   makeUsersRoutes,
   makeCatalogRoutes,
   makeMediaRoutes,
+  makePostRoutes,
+  makeAnswerRoutes,
+  makeCommentRoutes,
+  makeDiscoverRoutes,
+  makeMyContentRoutes,
+  makeUserSocialRoutes,
   makeHealthRoutes,
   makeConfigRoutes,
 } from './adapters/inputs/http/routes/index.js';
@@ -30,11 +36,19 @@ export function mountRoutes(app, { controllers, middleware, callback }) {
   v1.use('/catalog', makeCatalogRoutes({ controllers: controllers.catalog, middleware, callback }));
   v1.use('/auth', makeAuthRoutes({ controllers: controllers.auth, middleware, callback }));
   v1.use('/me', makeMeRoutes({ controllers: controllers.profile, middleware, callback }));
+  v1.use('/me', makeMyContentRoutes({ controllers, middleware, callback }));
   v1.use('/users', makeUsersRoutes({ controllers: controllers.profile, middleware, callback }));
+  v1.use('/users', makeUserSocialRoutes({ controllers, middleware, callback }));
   v1.use('/media', makeMediaRoutes({ controllers: controllers.media, middleware, callback }));
 
+  // Content. `/posts` carries the thread and everything read inside it; answers and
+  // comments are addressed directly once the client holds their id.
+  v1.use('/posts', makePostRoutes({ controllers, middleware, callback }));
+  v1.use('/answers', makeAnswerRoutes({ controllers: controllers.answers, middleware, callback }));
+  v1.use('/comments', makeCommentRoutes({ controllers: controllers.comments, middleware, callback }));
+  v1.use('/', makeDiscoverRoutes({ controllers, middleware, callback }));
+
   // Later phases mount here, e.g.:
-  // v1.use('/posts', makePostRoutes({ controllers: controllers.posts, middleware, callback }));
   // v1.use('/communities', makeCommunityRoutes({ … }));
 
   app.use('/v1', v1);

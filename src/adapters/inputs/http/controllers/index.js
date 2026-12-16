@@ -8,6 +8,10 @@ import { makeAuthControllers } from './auth/index.js';
 import { makeProfileControllers } from './profile/index.js';
 import { makeCatalogControllers } from './catalog/index.js';
 import { makeMediaControllers } from './media/index.js';
+import { makePostControllers } from './posts/index.js';
+import { makeAnswerControllers } from './answers/index.js';
+import { makeCommentControllers } from './comments/index.js';
+import { makeSocialControllers } from './social/index.js';
 import { makeHealthControllers } from './health/index.js';
 
 export function makeControllers({ useCases, checkDatabase, config }) {
@@ -16,6 +20,10 @@ export function makeControllers({ useCases, checkDatabase, config }) {
     profile: makeProfileControllers({ useCases: useCases.profile }),
     catalog: makeCatalogControllers({ useCases: useCases.catalog }),
     media: makeMediaControllers({ useCases: useCases.media }),
+    posts: makePostControllers({ useCases: useCases.posts }),
+    answers: makeAnswerControllers({ useCases: useCases.answers }),
+    comments: makeCommentControllers({ useCases: useCases.comments }),
+    social: makeSocialControllers({ useCases: useCases.social }),
     health: makeHealthControllers({ checkDatabase, config }),
   };
 }

@@ -230,6 +230,59 @@ export function makeUserDb({ one = queryOne, many = queryMany, run = query } = {
       );
     },
 
+    /**
+     * People search, by display name or handle.
+     *
+     * Ranked by prefix match first, then by followers: typing "cre" should surface
+     * `creality_official` above someone whose bio merely mentions it. Blocked people in
+     * either direction are dropped, so a search box cannot be used to keep an eye on
+     * someone who blocked you.
+     */
+    async searchPeople({ q, viewerId = null, limit = 21, cursor = null }) {
+      const term = String(q ?? '').trim();
+      if (!term) return [];
+
+      const values = [term, viewerId];
+      const where = [
+        "u.status = 'active'",
+        'u.deleted_at IS NULL',
+        "(u.display_name ILIKE '%' || $1 || '%' OR u.username ILIKE '%' || $1 || '%')",
+        `($2::UUID IS NULL OR NOT EXISTS (
+            SELECT 1 FROM public.user_blocks b
+             WHERE (b.blocker_id = $2::UUID AND b.blocked_id = u.id)
+                OR (b.blocker_id = u.id AND b.blocked_id = $2::UUID)))`,
+      ];
+
+      // The ordering key, repeated so the cursor can compare against the same thing the
+      // ORDER BY sorts on.
+      const prefix = "(u.username ILIKE $1 || '%' OR u.display_name ILIKE $1 || '%')";
+      const followers = 'COALESCE(s.followers, 0)';
+
+      if (cursor) {
+        values.push(cursor.prefix, cursor.followers, cursor.id);
+        const n = values.length;
+        where.push(
+          `(${prefix}::BOOLEAN, ${followers}, u.id) < ($${n - 2}::BOOLEAN, $${n - 1}::BIGINT, $${n}::UUID)`,
+        );
+      }
+      values.push(limit);
+
+      return many(
+        `SELECT u.id, u.display_name, u.username, u.photo_url, u.bio, u.user_type, u.experience_level,
+                COALESCE(s.followers, 0) AS stat_followers,
+                (COALESCE(s.questions, 0) + COALESCE(s.showcases, 0)) AS stat_posts,
+                ${prefix} AS prefix_match,
+                (vf.follower_id IS NOT NULL) AS viewer_following
+           FROM public.users u
+           LEFT JOIN public.user_stats s ON s.user_id = u.id
+           LEFT JOIN public.follows vf ON vf.follower_id = $2::UUID AND vf.followee_id = u.id
+          WHERE ${where.join(' AND ')}
+          ORDER BY ${prefix} DESC, ${followers} DESC, u.id DESC
+          LIMIT $${values.length}`,
+        values,
+      );
+    },
+
     async findPublicProfileById(userId, viewerId = null) {
       return one(
         `SELECT u.id, u.display_name, u.username, u.bio, u.photo_url, u.location,
