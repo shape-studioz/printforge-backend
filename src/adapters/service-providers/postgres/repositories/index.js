@@ -8,4 +8,5 @@ export { makePostgresAnswerRepository } from './postgres-answer.repository.js';
 export { makePostgresCommentRepository } from './postgres-comment.repository.js';
 export { makePostgresFollowRepository } from './postgres-follow.repository.js';
 export { makePostgresCommunityRepository } from './postgres-community.repository.js';
+export { makePostgresPrintRequestRepository } from './postgres-print-request.repository.js';
 export { delegate } from './delegate.js';

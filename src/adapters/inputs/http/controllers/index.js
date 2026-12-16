@@ -13,6 +13,7 @@ import { makeAnswerControllers } from './answers/index.js';
 import { makeCommentControllers } from './comments/index.js';
 import { makeSocialControllers } from './social/index.js';
 import { makeCommunityControllers } from './communities/index.js';
+import { makePrintRequestControllers } from './print-requests/index.js';
 import { makeHealthControllers } from './health/index.js';
 
 export function makeControllers({ useCases, checkDatabase, config }) {
@@ -26,6 +27,7 @@ export function makeControllers({ useCases, checkDatabase, config }) {
     comments: makeCommentControllers({ useCases: useCases.comments }),
     social: makeSocialControllers({ useCases: useCases.social }),
     communities: makeCommunityControllers({ useCases: useCases.communities }),
+    printRequests: makePrintRequestControllers({ useCases: useCases.printRequests }),
     health: makeHealthControllers({ checkDatabase, config }),
   };
 }

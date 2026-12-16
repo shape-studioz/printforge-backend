@@ -15,6 +15,7 @@ import { makeAnswerUseCases } from './answers/index.js';
 import { makeCommentUseCases } from './comments/index.js';
 import { makeSocialUseCases } from './social/index.js';
 import { makeCommunityUseCases } from './communities/index.js';
+import { makePrintRequestUseCases } from './print-requests/index.js';
 
 export function makeUseCases({
   userRepository,
@@ -26,6 +27,7 @@ export function makeUseCases({
   commentRepository,
   followRepository,
   communityRepository,
+  printRequestRepository,
   auditRepository,
   passwordService,
   tokenService,
@@ -103,6 +105,14 @@ export function makeUseCases({
       auditRepository,
       transaction,
     }),
+    printRequests: makePrintRequestUseCases({
+      printRequestRepository,
+      catalogRepository,
+      userRepository,
+      auditRepository,
+      transaction,
+      media,
+    }),
     social: makeSocialUseCases({
       followRepository,
       userRepository,
@@ -124,4 +134,5 @@ export {
   makeCommentUseCases,
   makeSocialUseCases,
   makeCommunityUseCases,
+  makePrintRequestUseCases,
 };

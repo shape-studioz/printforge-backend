@@ -172,24 +172,32 @@ nobody can discover is a room nobody joins.
 Posting into a community you have not joined is 403 `NOT_COMMUNITY_MEMBER`, checked
 when the post is created.
 
-## 10. Print requests ("Find a Maker") — `/v1/print-requests`
+## 10. Print requests ("Find a Maker") — `/v1/print-requests` ✅ shipped
+
+Money crosses the wire in **whole units with its currency** — `{ "amount": 18.75,
+"currency": "USD" }` — and is stored as integer cents. A bare minor-unit number gets
+rendered as $1,250 exactly once, in front of someone's customer.
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/` | `?status=&material=&city=&nearLat=&nearLng=&radiusKm=&mine=true&sort=` |
-| POST | `/` | the 4-step form: `title, quantity, materialId, filamentBrand, colorName, printerType, deadline, fulfillment, weightGrams?, estTimeHours?, notes, budgetMin, budgetMax, currency, city, lat?, lng?, mediaIds[]` |
-| GET | `/:id` | + offers if requester, + my offer if maker |
-| PATCH | `/:id` | requester, while `open` |
-| DELETE | `/:id` | cancel |
-| POST | `/:id/offers` | `{ price, currency, etaDays, message }` — maker side |
-| GET | `/:id/offers` | requester only |
-| POST | `/offers/:offerId/accept` | requester; declines the rest, opens a conversation, status → `accepted` |
-| POST | `/offers/:offerId/decline` / `/withdraw` | |
-| POST | `/:id/status` | `{ status }`, guarded by the state machine below |
+| GET | `/v1/print-requests` | `?status=&materialId=&tech=&fulfillment=&city=&q=&lat=&lng=&radiusKm=&sort=recent\|deadline\|budget\|nearest` — readable signed out. Cards carry the **city, never the coordinates** |
+| POST | `/v1/print-requests` | `title, notes, quantity, materialId?, filamentBrand?, colorName?, tech?, weightGrams?, estTimeHours?, deadline?, fulfillment, budgetMin?, budgetMax?, currency, city?, lat?+lng?, mediaIds[]` |
+| GET | `/v1/print-requests/mine` | `?role=requester\|maker` — jobs I posted, or jobs I won |
+| GET | `/v1/print-requests/:requestId` | the requester gets `offers`; a maker gets `myOffer` and nothing else |
+| PATCH | `/v1/print-requests/:requestId` | requester, while still taking offers. Once a maker is accepted: 400 `REQUEST_CLOSED` |
+| DELETE | `/v1/print-requests/:requestId` | cancel — declines every pending offer in the same transaction |
+| PUT | `/v1/print-requests/:requestId/status` | `{ status }`, guarded by the ladder below |
+| POST | `/v1/print-requests/:requestId/offers` | `{ price, currency?, etaDays?, message }`. One live offer per maker: a second is 409 `OFFER_ALREADY_MADE`, your own job is 403 `CANNOT_OFFER_OWN_REQUEST`. The first offer moves the job to `in_discussion` |
+| GET | `/v1/print-requests/:requestId/offers` | **requester only** — cheapest first. A maker reading the other bids would undercut them |
+| GET | `/v1/print-requests/offers/mine` | a maker's own bids, each carrying the job |
+| POST | `/v1/print-requests/offers/:offerId/accept` | requester; accepts one, declines the rest, records the maker, moves to `accepted` |
+| POST | `/v1/print-requests/offers/:offerId/respond` | `{ action: "decline" \| "withdraw" }` — decline is the requester's, withdraw is the maker's. The row is kept, not deleted |
 
-Status machine: `open → in_discussion → accepted → in_progress → completed`, with
-`cancelled` reachable from anything before `completed`. The app's `nextStatus()` ladder
-is exactly this, so it keeps working.
+Status ladder: `open → in_discussion → accepted → in_progress → completed`, with
+`cancelled` reachable from anything before `completed`, and `in_discussion → open`
+to put a job back on the shelf. A maker may start and finish; only the requester may
+cancel, re-open or accept. Completing a job bumps the maker's `prints` stat — that
+number means finished work, not uploads.
 
 ## 11. Messaging — `/v1/conversations`
 
@@ -254,9 +262,9 @@ in the handshake.
 | 4 Media | 4 |
 | 5 Posts/answers/comments/social | 32 ✅ |
 | 6 Communities | 11 ✅ |
-| 7 Print requests | 11 |
+| 7 Print requests | 12 ✅ |
 | 8 Messaging | 8 |
 | 9 Notifications | 7 |
 | 10 Tools | 11 |
 | 11 Admin | 6 |
-| **Total** | **123** |
+| **Total** | **124** |

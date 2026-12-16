@@ -23,6 +23,7 @@ import {
   makeMyContentRoutes,
   makeUserSocialRoutes,
   makeCommunityRoutes,
+  makePrintRequestRoutes,
   makeHealthRoutes,
   makeConfigRoutes,
 } from './adapters/inputs/http/routes/index.js';
@@ -51,8 +52,13 @@ export function mountRoutes(app, { controllers, middleware, callback }) {
 
   v1.use('/communities', makeCommunityRoutes({ controllers: controllers.communities, middleware, callback }));
 
+  v1.use(
+    '/print-requests',
+    makePrintRequestRoutes({ controllers: controllers.printRequests, middleware, callback }),
+  );
+
   // Later phases mount here, e.g.:
-  // v1.use('/print-requests', makePrintRequestRoutes({ … }));
+  // v1.use('/conversations', makeConversationRoutes({ … }));
 
   app.use('/v1', v1);
 

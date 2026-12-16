@@ -50,6 +50,18 @@ const BY_CODE = {
   COMMUNITY_PRIVATE: (err) => new ForbiddenError(err.message, 'COMMUNITY_PRIVATE'),
   NOT_COMMUNITY_STAFF: (err) => new ForbiddenError(err.message, 'NOT_COMMUNITY_STAFF'),
   LAST_OWNER_CANNOT_LEAVE: (err) => new BadRequestError(err.message, 'LAST_OWNER_CANNOT_LEAVE'),
+
+  // Print requests. `REQUEST_TRANSITION_INVALID` stays a 422: it is the one that says
+  // "what you sent cannot be true of this job", and the client shows the message.
+  REQUEST_NOT_FOUND: () => new NotFoundError('Print request'),
+  OFFER_NOT_FOUND: () => new NotFoundError('Offer'),
+  NOT_REQUEST_PARTY: (err) => new ForbiddenError(err.message, 'NOT_REQUEST_PARTY'),
+  NOT_REQUEST_OWNER: (err) => new ForbiddenError(err.message, 'NOT_REQUEST_OWNER'),
+  NOT_OFFER_MAKER: (err) => new ForbiddenError(err.message, 'NOT_OFFER_MAKER'),
+  CANNOT_OFFER_OWN_REQUEST: (err) => new ForbiddenError(err.message, 'CANNOT_OFFER_OWN_REQUEST'),
+  REQUEST_CLOSED: (err) => new BadRequestError(err.message, 'REQUEST_CLOSED'),
+  OFFER_NOT_PENDING: (err) => new BadRequestError(err.message, 'OFFER_NOT_PENDING'),
+  OFFER_ALREADY_ACCEPTED: (err) => new BadRequestError(err.message, 'OFFER_ALREADY_ACCEPTED'),
 };
 
 export function translateDomainError(err) {

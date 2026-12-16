@@ -36,6 +36,10 @@ export const AuditAction = Object.freeze({
   COMMUNITY_CREATED: 'community.created',
   COMMUNITY_DELETED: 'community.deleted',
   COMMUNITY_MEMBERSHIP_CHANGED: 'community.membership_changed',
+
+  PRINT_REQUEST_CANCELLED: 'print_request.cancelled',
+  PRINT_REQUEST_STATUS_CHANGED: 'print_request.status_changed',
+  PRINT_OFFER_ACCEPTED: 'print_offer.accepted',
 });
 
 export const AuditOutcome = Object.freeze({

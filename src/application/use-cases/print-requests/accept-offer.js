@@ -1,0 +1,60 @@
+/**
+ * Pick a maker.
+ *
+ * One transaction does all of it: the offer is accepted, every other pending offer is
+ * declined, and the request records its maker and moves to `accepted`. Any partial
+ * version of that is a board showing four makers a job that is already gone.
+ */
+import { NotFoundError, ForbiddenError, BadRequestError } from '../../errors/index.js';
+import { withDomainErrors } from '../../errors/translate-domain-error.js';
+import { OfferStatus, RequestStatus } from '../../../domain/constants/print-request.js';
+import { AuditAction } from '../../common/audit/audit-action.js';
+import { printRequestMapper } from '../../mappers/index.js';
+
+export function makeAcceptOffer({ printRequestRepository, auditRepository, transaction }) {
+  return withDomainErrors(async function acceptOffer({ offerId, user }, context = {}) {
+    const offerRow = await printRequestRepository.findOfferById(offerId);
+    if (!offerRow) throw new NotFoundError('Offer');
+
+    const requestRow = await printRequestRepository.findById(offerRow.request_id);
+    if (!requestRow) throw new NotFoundError('Print request');
+
+    const request = printRequestMapper.toDomainRequest(requestRow);
+    if (!request.isRequester(user.id)) {
+      throw new ForbiddenError('Only the person who asked can accept an offer.', 'NOT_REQUEST_OWNER');
+    }
+    if (!request.isOpenForOffers()) {
+      throw new BadRequestError('This job already has a maker.', 'REQUEST_CLOSED');
+    }
+    if (offerRow.status !== OfferStatus.PENDING) {
+      throw new BadRequestError('That offer is no longer open.', 'OFFER_NOT_PENDING');
+    }
+
+    const result = await transaction.run(async () => {
+      await printRequestRepository.setOfferStatus({ offerId, status: OfferStatus.ACCEPTED });
+      await printRequestRepository.declineOtherOffers({ requestId: request.id, keepOfferId: offerId });
+      return printRequestRepository.setAcceptedOffer({
+        requestId: request.id,
+        offerId,
+        makerId: offerRow.maker_id,
+        status: RequestStatus.ACCEPTED,
+      });
+    });
+
+    await auditRepository.record({
+      action: AuditAction.PRINT_OFFER_ACCEPTED,
+      actorId: user.id,
+      entityType: 'print_request',
+      entityId: request.id,
+      data: { offerId, makerId: offerRow.maker_id, priceCents: offerRow.price_cents },
+      context,
+    });
+
+    return {
+      requestId: request.id,
+      status: result?.status ?? RequestStatus.ACCEPTED,
+      acceptedOfferId: offerId,
+      acceptedMakerId: offerRow.maker_id,
+    };
+  });
+}

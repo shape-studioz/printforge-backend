@@ -139,9 +139,30 @@ lie its moderators would have to explain.
 `communities` existed) with `ON DELETE SET NULL`: closing a room must not delete the
 questions people asked in it.
 
+## Print requests (phase 7)
+
+| Table | Notes |
+|---|---|
+| `print_requests` | money as **integer minor units** (`budget_min_cents`), `status` on a six-state ladder, `lat`/`lng` as plain numerics, denormalised `offer_count`, generated `search_tsv` |
+| `print_request_offers` | `price_cents`, `status`, and a **unique partial index** on `(request_id, maker_id) WHERE status IN ('pending','accepted')` — one live offer per maker |
+
+19.99 does not exist in binary floating point, so no amount is ever a float. The API
+speaks whole units and the conversion happens once, in `value-objects/money.js`.
+
+`lat`/`lng` are not PostGIS. The only question asked of them is "within N km", which a
+bounding box on `print_requests_location_idx` plus a Haversine ordering answers at this
+size; PostGIS is a dependency to add when the data justifies it.
+
+A withdrawn or declined offer is kept rather than deleted: the requester should see
+that someone offered and pulled out, and a maker should not be able to erase a price
+they quoted. The unique index is partial so a maker who withdrew may bid again.
+
+`print_requests_accepted_check` keeps `accepted_offer_id` and `accepted_maker_id` in
+step — either half alone is a row nobody can render.
+
 ## Still to come
 
-Phases 7–11 add: `print_requests`,
+Phases 8–11 add:
 `print_request_offers`, `conversations`, `conversation_participants`, `messages`,
 `notifications`, `device_tokens`, `print_logs`, `filament_spools`, `filament_usage`,
 `reports`.

@@ -137,7 +137,7 @@ Each phase ends with: migrations applied, endpoints live, tests green, one commi
 | 4.5 | **Clean Architecture restructure** | Phases 0–4 moved onto `domain/ application/ adapters/ infrastructure/`; ports, mappers, container, eslint dependency rule. No behaviour change — the same 50 tests pass | ✅ |
 | 5 | Content | posts, feed, explore, search, answers, comments, likes, saves, accept, solved fixes, follows | ✅ |
 | 6 | Communities | communities, membership, join requests, moderation, community feeds | ✅ |
-| 7 | Print requests | requests, offers, status machine | ☐ |
+| 7 | Print requests | requests, offers, accept/decline/withdraw, status machine, near-me search | ✅ |
 | 8 | Messaging | conversations, messages, Socket.IO | ☐ |
 | 9 | Notifications | notification feed, read state, FCM device tokens + push fan-out | ☐ |
 | 10 | Tools | print logs, filament spools, usage | ☐ |

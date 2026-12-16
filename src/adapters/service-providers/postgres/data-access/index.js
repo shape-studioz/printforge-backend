@@ -14,3 +14,4 @@ export { makeAnswerDb, answerDb } from './answer.db.js';
 export { makeCommentDb, commentDb } from './comment.db.js';
 export { makeFollowDb, followDb } from './follow.db.js';
 export { communityDb, makeCommunityDb } from './community.db.js';
+export { printRequestDb, makePrintRequestDb } from './print-request.db.js';

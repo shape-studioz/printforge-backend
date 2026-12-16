@@ -6,3 +6,4 @@ export * from './interest.js';
 export * from './media.js';
 export * from './post.js';
 export * from './community.js';
+export * from './print-request.js';

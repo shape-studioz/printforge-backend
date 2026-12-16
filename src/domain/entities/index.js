@@ -8,3 +8,5 @@ export * from './post.entity.js';
 export * from './answer.entity.js';
 export * from './comment.entity.js';
 export * from './community.entity.js';
+export * from './print-request.entity.js';
+export * from './print-offer.entity.js';
