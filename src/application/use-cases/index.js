@@ -19,6 +19,7 @@ import { makePrintRequestUseCases } from './print-requests/index.js';
 import { makeMessagingUseCases } from './messaging/index.js';
 import { makeNotificationUseCases } from './notifications/index.js';
 import { makeToolUseCases } from './tools/index.js';
+import { makeModerationUseCases } from './moderation/index.js';
 
 export function makeUseCases({
   userRepository,
@@ -36,6 +37,8 @@ export function makeUseCases({
   printLogRepository,
   spoolRepository,
   costDefaultsRepository,
+  reportRepository,
+  blockRepository,
   auditRepository,
   passwordService,
   tokenService,
@@ -166,6 +169,18 @@ export function makeUseCases({
       clock,
       logger,
     }),
+    moderation: makeModerationUseCases({
+      reportRepository,
+      blockRepository,
+      userRepository,
+      sessionRepository,
+      followRepository,
+      auditRepository,
+      transaction,
+      clock,
+      notify,
+      logger,
+    }),
     social: makeSocialUseCases({
       followRepository,
       userRepository,
@@ -192,4 +207,5 @@ export {
   makeMessagingUseCases,
   makeNotificationUseCases,
   makeToolUseCases,
+  makeModerationUseCases,
 };

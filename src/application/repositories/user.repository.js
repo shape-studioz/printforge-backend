@@ -44,6 +44,11 @@ export const UserRepositoryPort = definePort('UserRepository', [
   'listInterests',
   'replaceInterests',
 
+  // Moderation
+  'suspend',
+  'unsuspend',
+  'liftExpiredSuspensions',
+
   // Counters
   'getStats',
   'bumpStats',

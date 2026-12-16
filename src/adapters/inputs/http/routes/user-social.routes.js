@@ -6,6 +6,7 @@
  */
 import { Router } from 'express';
 import * as validator from '../validators/post.validator.js';
+import * as safety from '../validators/moderation.validator.js';
 
 export function makeUserSocialRoutes({ controllers, middleware, callback }) {
   const { validate, requireAuth, optionalAuth, limiters } = middleware;
@@ -17,6 +18,14 @@ export function makeUserSocialRoutes({ controllers, middleware, callback }) {
     limiters.write,
     validate({ params: validator.userIdParam, body: validator.followBody }),
     callback(controllers.social.setFollow),
+  );
+
+  router.put(
+    '/:id/block',
+    requireAuth,
+    limiters.write,
+    validate({ params: validator.userIdParam, body: safety.blockBody }),
+    callback(controllers.moderation.setBlock),
   );
 
   router.get(

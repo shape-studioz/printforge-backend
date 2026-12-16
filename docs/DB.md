@@ -228,7 +228,32 @@ to see.
 to change is an electricity rate that stays wrong — and because the server prices every
 saved log with the same numbers the calculator shows.
 
+## Trust & safety (phase 11)
+
+| Table | Notes |
+|---|---|
+| `reports` | one queue for every target type; `target_type` / `target_id` carry **no** foreign key |
+| `user_blocks` | created in phase 5, given its reverse index here |
+| `users.suspended_*` | why an account is shut, by whom, and until when |
+| `posts/answers/comments.removed_by`, `.removed_reason` | a moderator's takedown, told apart from an author's own delete |
+
+The polymorphic target has no foreign key on purpose: a report must outlive the thing
+it is about, or deleting the post erases the evidence that it was deleted for a reason.
+
+`reports_reporter_open_idx` is unique and partial on the open states. Reporting the same
+thing again after a dismissal is allowed — it may have changed — while two taps in a
+row cannot both land. The uniqueness is in the index because two taps race, and the
+loser has to lose in the database.
+
+Removal reuses `deleted_at` rather than adding a second flag. Every read in the product
+already excludes deleted rows; a parallel `removed_at` would mean auditing a dozen
+queries and finding the one that was missed in production. What is added is who removed
+it and why — enough to answer "where did my post go" and to undo it.
+
+`suspended_until IS NULL` on a suspended account means indefinite. It is allowed and it
+is the exception: it is the only state that needs a human to come back, and a queue of
+those is how someone stays banned for a week-long offence.
+
 ## Still to come
 
-Phase 11 adds: `reports` (and the admin side of `user_blocks`, already created in
-phase 5).
+Phase 12 is hardening: OpenAPI, metrics, deploy runbook — no new tables.

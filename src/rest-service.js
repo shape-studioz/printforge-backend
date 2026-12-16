@@ -27,6 +27,9 @@ import {
   makeConversationRoutes,
   makeNotificationRoutes,
   makeToolRoutes,
+  makeReportRoutes,
+  makeMyBlockRoutes,
+  makeAdminRoutes,
   makeHealthRoutes,
   makeConfigRoutes,
 } from './adapters/inputs/http/routes/index.js';
@@ -70,6 +73,10 @@ export function mountRoutes(app, { controllers, middleware, callback }) {
     makeNotificationRoutes({ controllers: controllers.notifications, middleware, callback }),
   );
   v1.use('/tools', makeToolRoutes({ controllers: controllers.tools, middleware, callback }));
+
+  v1.use('/reports', makeReportRoutes({ controllers: controllers.moderation, middleware, callback }));
+  v1.use('/me', makeMyBlockRoutes({ controllers: controllers.moderation, middleware, callback }));
+  v1.use('/admin', makeAdminRoutes({ controllers: controllers.admin, middleware, callback }));
 
   // Later phases mount here, e.g.:
   // v1.use('/reports', makeReportRoutes({ … }));

@@ -28,3 +28,13 @@ export async function sessionCount(userId) {
   );
   return rows[0].live;
 }
+
+/**
+ * Promote a test account.
+ *
+ * Roles are assigned out of band in production too — there is no endpoint that makes
+ * someone a moderator, because an endpoint that can is an endpoint worth attacking.
+ */
+export async function setRole(userId, role) {
+  await query('UPDATE public.users SET role = $2 WHERE id = $1', [userId, role]);
+}

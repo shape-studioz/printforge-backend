@@ -14,4 +14,6 @@ export { makePrintRequestRoutes } from './print-requests.routes.js';
 export { makeConversationRoutes } from './conversations.routes.js';
 export { makeNotificationRoutes } from './notifications.routes.js';
 export { makeToolRoutes } from './tools.routes.js';
+export { makeReportRoutes, makeMyBlockRoutes } from './reports.routes.js';
+export { makeAdminRoutes } from './admin.routes.js';
 export { makeHealthRoutes, makeConfigRoutes } from './health.routes.js';

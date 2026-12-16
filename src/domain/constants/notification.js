@@ -20,6 +20,8 @@ export const NotificationType = Object.freeze({
   REQUEST_STATUS_CHANGED: 'request.status_changed',
   COMMUNITY_JOIN_REQUEST: 'community.join_request',
   COMMUNITY_JOIN_APPROVED: 'community.join_approved',
+  // A takedown nobody is told about is indistinguishable from a bug.
+  MODERATION: 'moderation.action',
 });
 
 export const NOTIFICATION_TYPES = Object.values(NotificationType);

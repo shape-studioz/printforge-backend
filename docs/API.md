@@ -140,7 +140,7 @@ value is idempotent, so a retry after a dropped response cannot turn it back off
 | DELETE | `/v1/comments/:commentId` | author or moderator; replies are left in place rather than cascaded away |
 | PUT | `/v1/comments/:commentId/like` | `{ liked }` → `{ likes }` |
 
-## 8. Users — `/v1/users` ✅ shipped (block arrives in phase 11)
+## 8. Users — `/v1/users` ✅ shipped
 
 | Method | Path | Notes |
 |---|---|---|
@@ -148,7 +148,7 @@ value is idempotent, so a retry after a dropped response cannot turn it back off
 | GET | `/v1/users/:id/posts` | `?tab=posts\|answers\|prints` — `saved` is deliberately unreachable here |
 | PUT | `/v1/users/:id/follow` | `{ following }` → `{ userId, following, followers }`; both counters move once, however many times it is tapped |
 | GET | `/v1/users/:id/followers`, `/v1/users/:id/following` | cards with the viewer's own follow state |
-| POST | `/v1/users/:id/block` / DELETE | phase 11 — the table and its index already exist, so listings hide blocked people today |
+| PUT | `/v1/users/:id/block` | `{ blocked, reason? }` — a toggle like follow; blocking also unfollows in **both** directions |
 
 ## 9. Communities — `/v1/communities` ✅ shipped
 
@@ -329,15 +329,52 @@ units in the table, as everywhere else. Saving one setting leaves the other five
 The estimate runs the same function the log writer runs, so a quote and the saved log
 can never disagree.
 
-## 14. Moderation & admin — `/v1/admin` (role `admin`/`moderator`)
+## 14. Trust & safety — `/v1/reports`, `/v1/me/blocks`, `/v1/admin` ✅ shipped
 
-| Method | Path |
-|---|---|
-| GET | `/reports` `?status=open` |
-| POST | `/reports/:id/resolve` `{ action: dismiss\|remove\|suspend, note }` |
-| POST | `/users/:id/suspend` / `/unsuspend` |
-| GET | `/audit-logs` `?actorId=&entityType=&from=&to=` |
-| POST | `/catalog/printers` | add a machine without an app release |
+**Anyone signed in**
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/v1/reports` | `{ targetType, targetId, reason, details? }` — targets: post, answer, comment, user, community, print_request, message |
+| GET | `/v1/reports/mine` | what you reported and whether it was handled — never the outcome, and never whose account it was |
+| PUT | `/v1/users/:id/block` | `{ blocked, reason? }` |
+| GET | `/v1/me/blocks` | |
+
+Reporting the same thing twice returns the first report rather than an error: the
+person tapping again is worried nothing happened, not attacking the queue. Reporting
+your own content is a 403 `REPORT_SELF` — it is noise in a list a human reads.
+
+The owner of a reported item is resolved server-side, never taken from the client,
+because it decides whether the report is a self-report and whose account a suspension
+would land on.
+
+**Moderators and admins — `/v1/admin`**
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/reports` | `?status=&targetType=&reason=&limit=&cursor=` — urgent reasons first, then oldest first |
+| GET | `/reports/:reportId` | with a count of how many people flagged the same thing |
+| POST | `/reports/:reportId/claim` | "I'm on this one"; a second moderator gets 409 `REPORT_ALREADY_CLAIMED` |
+| POST | `/reports/:reportId/resolve` | `{ resolution: no_action\|content_removed\|user_warned\|user_suspended, note }` |
+| POST | `/content/restore` | `{ targetType, targetId }` — undoes a **moderator's** takedown only |
+| POST | `/users/:userId/suspend` | `{ reason, days? }` — `days` omitted means indefinite |
+| POST | `/users/:userId/unsuspend` | |
+| GET | `/audit-logs` | **admin only**: the trail records moderator actions |
+
+Closing a report and acting on it are one call in one transaction, or the queue fills
+with reports whose content is already gone. Closing twice is a 400 `REPORT_CLOSED`.
+
+Suspension revokes every session in the same transaction — an account still signed in
+on a phone is not suspended. The old access token then returns 401 `SESSION_REVOKED`;
+signing in again is where the person is told `ACCOUNT_SUSPENDED` and why. A timed
+suspension lifts itself on a cron rather than at next sign-in, so an expired ban reads
+as over to everyone, the moderator included.
+
+A moderator cannot suspend another moderator (403 `SUSPEND_STAFF`) — that is an admin's
+call, because it is almost always either a mistake or a compromised account.
+
+Restoring is limited to content a moderator removed. Bringing back something its author
+chose to delete is a worse mistake than leaving a bad takedown up for an hour.
 
 ---
 
@@ -356,5 +393,5 @@ can never disagree.
 | 8 Messaging | 9 ✅ |
 | 9 Notifications | 7 ✅ |
 | 10 Tools | 17 ✅ |
-| 11 Admin | 6 |
-| **Total** | **131** |
+| 11 Trust & safety | 12 ✅ |
+| **Total** | **137** |

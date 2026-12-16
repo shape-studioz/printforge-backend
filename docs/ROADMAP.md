@@ -141,7 +141,7 @@ Each phase ends with: migrations applied, endpoints live, tests green, one commi
 | 8 | Messaging | conversations, messages, read state, Socket.IO namespace | ✅ |
 | 9 | Notifications | feed with grouping, read state, mute switches, FCM device tokens + push fan-out | ✅ |
 | 10 | Tools | print logs, filament spools and their ledger, cost calculator and its settings | ✅ |
-| 11 | Trust & safety | reports, blocks, admin endpoints, audit log, rate limits | ☐ |
+| 11 | Trust & safety | reports with an urgency-ordered queue, blocking, moderator takedown and restore, suspension with session revocation, admin audit trail | ✅ |
 | 12 | Hardening | OpenAPI, integration tests, metrics, deploy runbook | ☐ |
 
 ## 6. Conventions carried over from Salesmate

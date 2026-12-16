@@ -15,3 +15,5 @@ export { NotificationRepositoryPort } from './notification.repository.js';
 export { PrintLogRepositoryPort } from './print-log.repository.js';
 export { SpoolRepositoryPort } from './spool.repository.js';
 export { CostDefaultsRepositoryPort } from './cost-defaults.repository.js';
+export { ReportRepositoryPort } from './report.repository.js';
+export { BlockRepositoryPort } from './block.repository.js';

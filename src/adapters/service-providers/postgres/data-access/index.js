@@ -20,3 +20,5 @@ export { notificationDb, makeNotificationDb } from './notification.db.js';
 export { printLogDb, makePrintLogDb } from './print-log.db.js';
 export { spoolDb, makeSpoolDb } from './spool.db.js';
 export { costDefaultsDb, makeCostDefaultsDb } from './cost-defaults.db.js';
+export { reportDb, makeReportDb } from './report.db.js';
+export { blockDb, makeBlockDb } from './block.db.js';

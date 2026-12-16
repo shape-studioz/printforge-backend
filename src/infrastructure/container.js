@@ -38,6 +38,8 @@ import {
   makePostgresPrintLogRepository,
   makePostgresSpoolRepository,
   makePostgresCostDefaultsRepository,
+  makePostgresReportRepository,
+  makePostgresBlockRepository,
   makePostgresTransactionService,
   makeGcsStorageService,
   makeConsoleMailerService,
@@ -93,6 +95,8 @@ export function createContainer({ overrides = {} } = {}) {
   const printLogRepository = overrides.printLogRepository ?? makePostgresPrintLogRepository();
   const spoolRepository = overrides.spoolRepository ?? makePostgresSpoolRepository();
   const costDefaultsRepository = overrides.costDefaultsRepository ?? makePostgresCostDefaultsRepository();
+  const reportRepository = overrides.reportRepository ?? makePostgresReportRepository();
+  const blockRepository = overrides.blockRepository ?? makePostgresBlockRepository();
 
   const transaction = overrides.transaction ?? makePostgresTransactionService();
   const storage = overrides.storage ?? makeGcsStorageService();
@@ -136,6 +140,8 @@ export function createContainer({ overrides = {} } = {}) {
     printLogRepository,
     spoolRepository,
     costDefaultsRepository,
+    reportRepository,
+    blockRepository,
     auditRepository,
     passwordService,
     tokenService,
@@ -184,6 +190,8 @@ export function createContainer({ overrides = {} } = {}) {
       printLogRepository,
       spoolRepository,
       costDefaultsRepository,
+      reportRepository,
+      blockRepository,
       auditRepository,
     },
     services: { transaction, storage, mailer, tokenService, passwordService, clock, googleIdentity, realtime, push },

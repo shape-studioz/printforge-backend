@@ -15,3 +15,5 @@ export * from './message.entity.js';
 export * from './notification.entity.js';
 export * from './print-log.entity.js';
 export * from './filament-spool.entity.js';
+export * from './report.entity.js';
+export * from './block.entity.js';

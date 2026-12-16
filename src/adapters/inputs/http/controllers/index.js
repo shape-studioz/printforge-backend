@@ -17,6 +17,8 @@ import { makePrintRequestControllers } from './print-requests/index.js';
 import { makeConversationControllers } from './conversations/index.js';
 import { makeNotificationControllers } from './notifications/index.js';
 import { makeToolControllers } from './tools/index.js';
+import { makeModerationControllers } from './moderation/index.js';
+import { makeAdminControllers } from './admin/index.js';
 import { makeHealthControllers } from './health/index.js';
 
 export function makeControllers({ useCases, checkDatabase, config }) {
@@ -34,6 +36,8 @@ export function makeControllers({ useCases, checkDatabase, config }) {
     conversations: makeConversationControllers({ useCases: useCases.messaging }),
     notifications: makeNotificationControllers({ useCases: useCases.notifications }),
     tools: makeToolControllers({ useCases: useCases.tools }),
+    moderation: makeModerationControllers({ useCases: useCases.moderation }),
+    admin: makeAdminControllers({ useCases: useCases.moderation }),
     health: makeHealthControllers({ checkDatabase, config }),
   };
 }

@@ -564,6 +564,68 @@ export function makeUserDb({ one = queryOne, many = queryMany, run = query } = {
       );
     },
 
+    /**
+     * Shut an account, with a reason and an end date.
+     *
+     * The reason is stored because "your account is suspended" with no explanation is
+     * indistinguishable from a bug, and because the moderator reading the account in six
+     * weeks is usually not the one who closed it.
+     */
+    async suspend({ userId, until = null, reason = null, moderatorId = null }) {
+      return one(
+        `UPDATE public.users
+            SET status = 'suspended',
+                suspended_at = now(),
+                suspended_until = $2,
+                suspended_reason = $3,
+                suspended_by = $4,
+                updated_at = now()
+          WHERE id = $1 AND deleted_at IS NULL AND status <> 'deleted'
+          RETURNING id, username, display_name, status, suspended_at, suspended_until, suspended_reason`,
+        [userId, until, reason, moderatorId],
+      );
+    },
+
+    async unsuspend({ userId }) {
+      return one(
+        `UPDATE public.users
+            SET status = 'active',
+                suspended_at = NULL,
+                suspended_until = NULL,
+                suspended_reason = NULL,
+                suspended_by = NULL,
+                updated_at = now()
+          WHERE id = $1 AND status = 'suspended'
+          RETURNING id, username, display_name, status, suspended_at, suspended_until, suspended_reason`,
+        [userId],
+      );
+    },
+
+    /**
+     * Timed suspensions end on their own.
+     *
+     * Run by the cron rather than checked at sign-in, so that an account whose ban has
+     * expired reads as active everywhere — including to the moderator looking at the
+     * list — and not only to whoever next tries to log into it.
+     */
+    async liftExpiredSuspensions({ now }) {
+      const { rows } = await run(
+        `UPDATE public.users
+            SET status = 'active',
+                suspended_at = NULL,
+                suspended_until = NULL,
+                suspended_reason = NULL,
+                suspended_by = NULL,
+                updated_at = now()
+          WHERE status = 'suspended'
+            AND suspended_until IS NOT NULL
+            AND suspended_until <= $1
+          RETURNING id`,
+        [now],
+      );
+      return rows.length;
+    },
+
     async getStats(userId) {
       return one('SELECT * FROM public.user_stats WHERE user_id = $1', [userId]);
     },

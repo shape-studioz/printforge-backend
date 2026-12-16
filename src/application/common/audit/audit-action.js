@@ -40,6 +40,14 @@ export const AuditAction = Object.freeze({
   PRINT_REQUEST_CANCELLED: 'print_request.cancelled',
   PRINT_REQUEST_STATUS_CHANGED: 'print_request.status_changed',
   PRINT_OFFER_ACCEPTED: 'print_offer.accepted',
+
+  REPORT_CREATED: 'report.created',
+  REPORT_CLAIMED: 'report.claimed',
+  REPORT_RESOLVED: 'report.resolved',
+  CONTENT_RESTORED: 'content.restored',
+  USER_BLOCKED: 'user.blocked',
+  USER_UNBLOCKED: 'user.unblocked',
+  ACCOUNT_UNSUSPENDED: 'account.unsuspended',
 });
 
 export const AuditOutcome = Object.freeze({

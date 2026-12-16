@@ -120,6 +120,11 @@ export function describeNotification({ type, actorName, count = 1, subject = nul
       return { title: 'Join request', body: `${who} asked to join${about}.` };
     case NotificationType.COMMUNITY_JOIN_APPROVED:
       return { title: 'You are in', body: `You were approved to join${about}.` };
+    case NotificationType.MODERATION:
+      return {
+        title: 'Content removed',
+        body: 'Something you posted was removed after a report. Tap to see why.',
+      };
     default:
       return { title: 'Printforge', body: `${who} did something.` };
   }

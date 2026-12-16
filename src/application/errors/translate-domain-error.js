@@ -78,6 +78,14 @@ const BY_CODE = {
   SPOOL_INSUFFICIENT: (err) => new BadRequestError(err.message, 'SPOOL_INSUFFICIENT'),
   SPOOL_OVERFILL: (err) => new BadRequestError(err.message, 'SPOOL_OVERFILL'),
   USAGE_AMOUNT_INVALID: (err) => new BadRequestError(err.message, 'USAGE_AMOUNT_INVALID'),
+
+  // Trust and safety.
+  REPORT_SELF: (err) => new ForbiddenError(err.message, 'REPORT_SELF'),
+  REPORT_NOT_FOUND: () => new NotFoundError('Report'),
+  REPORT_CLOSED: (err) => new BadRequestError(err.message, 'REPORT_CLOSED'),
+  TARGET_NOT_REMOVABLE: (err) => new BadRequestError(err.message, 'TARGET_NOT_REMOVABLE'),
+  BLOCK_SELF: (err) => new BadRequestError(err.message, 'BLOCK_SELF'),
+  BLOCK_TARGET_MISSING: (err) => new BadRequestError(err.message, 'BLOCK_TARGET_MISSING'),
 };
 
 export function translateDomainError(err) {

@@ -14,4 +14,6 @@ export { makePostgresNotificationRepository } from './postgres-notification.repo
 export { makePostgresPrintLogRepository } from './postgres-print-log.repository.js';
 export { makePostgresSpoolRepository } from './postgres-spool.repository.js';
 export { makePostgresCostDefaultsRepository } from './postgres-cost-defaults.repository.js';
+export { makePostgresReportRepository } from './postgres-report.repository.js';
+export { makePostgresBlockRepository } from './postgres-block.repository.js';
 export { delegate } from './delegate.js';
