@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { encodeCursor, decodeCursor, buildPage } from '../../src/shared/http/cursor.js';
+import { encodeCursor, decodeCursor, buildPage } from '../../src/application/common/pagination/keyset-cursor.js';
 
 test('a cursor round-trips', () => {
   const payload = { rank: 0, brand: 'Creality', model: 'Ender-3', id: 'creality-ender-3' };

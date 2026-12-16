@@ -47,24 +47,48 @@ curl "localhost:4000/v1/catalog/printers?q=ender%203%20v3&limit=5"
 
 ## How the code is organised
 
+**Clean Architecture** — four layers, every dependency pointing inward. The full tour,
+with the reasoning, is in **[ARCHITECTURE.md](ARCHITECTURE.md)**; the short version:
+
 ```
-request → routes → validate (zod) → controller → service → *.db.js → Postgres
+src/
+├── domain/            entities, value objects, constants — imports NOTHING
+├── application/       use cases, ports, mappers, errors  — imports domain only
+├── adapters/
+│   ├── inputs/        driving:  http controllers, validators, routes, crons
+│   └── service-providers/
+│                      driven:   postgres, gcs, jwt, argon2, mail, google
+├── infrastructure/    express, config, logger, container.js (the one wiring file)
+├── utilities/         pure functions that belong to no layer
+├── rest-service.js    the route table — "what does this API expose"
+└── index.js           boot, migrate, listen, drain on SIGTERM
 ```
 
-- A **`.db.js`** file holds SQL and row mapping, nothing else. It is a factory:
-  `export function makeXDb({ one, many }) { return { findById, insert } }`, so a test can
-  hand in a fake and a caller inside a transaction gets the transaction's client without
-  this file knowing about either.
-- A **service** holds the rules and owns transactions. It never sees `req`/`res`.
-- A **controller** translates HTTP to a service call and back. It never writes SQL.
-- Errors are thrown as `AppError` subclasses; `src/middleware/errorHandler.js` is the
-  only place that knows about status codes. Client errors carry a stable `code` the app
-  can branch on; server errors are logged in full and answered generically.
+```
+request → route → validate (zod) → controller → use case → port → repository → *.db.js → Postgres
+```
+
+- A **use case** is one file, one operation, with its dependencies injected. It holds the
+  rules and owns transactions, and never sees `req`/`res` or a SQL string.
+- A **port** (`application/repositories/`, `application/services/`) is what a use case is
+  allowed to ask for. An adapter that fails to implement one stops the process at boot
+  and names the missing method.
+- A **`.db.js`** file holds SQL and nothing else — no rules, no branching on business state.
+- A **controller** takes a plain `httpRequest` and returns `{ statusCode, body }`. Express
+  appears only in `infrastructure/`.
+- `infrastructure/container.js` is the only file that decides which adapter implements
+  which port. Swapping Postgres means editing that file and nothing else.
+- Errors: `DomainError` → `ApplicationError` (carries the status) → one JSON envelope.
+  Client errors carry a stable `code` the app can branch on; server errors are logged in
+  full and answered generically.
 - Every response is `{ data, meta }` or `{ error: { code, message, details, requestId } }`.
+
+The dependency rule is enforced by `no-restricted-imports` in `eslint.config.js`, per
+layer — a use case that imports `pg` fails `npm run lint`.
 
 ## Migrations
 
-Salesmate convention, enforced by the runner in `src/db/migrator.js`:
+Salesmate convention, enforced by the runner in `src/adapters/service-providers/postgres/migrator.js`:
 
 - `migrations/YYYYMMDDHHMMSS-<verb>-<subject>.js`, exporting `up(sql)` and `down(sql)`
 - raw SQL, `CREATE TABLE IF NOT EXISTS`, `down` undoes exactly the `up`
@@ -78,7 +102,7 @@ drift between environments is the kind of bug that only shows up in production.
 
 ## Environment
 
-Every variable is listed in `.env.example` and parsed once in `src/config/index.js`.
+Every variable is listed in `.env.example` and parsed once in `src/infrastructure/config/index.js`.
 A missing or malformed variable stops the process at boot with a list of what is wrong,
 rather than failing on the first request that needed it.
 

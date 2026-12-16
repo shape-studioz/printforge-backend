@@ -9,9 +9,9 @@
  */
 import { writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { up, down, status, nextMigrationTimestamp, MIGRATIONS_DIR } from '../src/db/migrator.js';
-import { closePool } from '../src/db/pool.js';
-import { logger } from '../src/shared/logger/index.js';
+import { up, down, status, nextMigrationTimestamp, MIGRATIONS_DIR } from '../src/adapters/service-providers/postgres/migrator.js';
+import { closePool } from '../src/adapters/service-providers/postgres/pool.js';
+import { logger } from '../src/infrastructure/logger/index.js';
 
 const [, , command = 'up', ...rest] = process.argv;
 

@@ -1,0 +1,11 @@
+/**
+ * The data-access composition root.
+ *
+ * One object per aggregate, each built by its factory with the shared pool helpers.
+ * Nothing above this folder imports `pg`.
+ */
+export { makeUserDb, userDb, USER_COLUMNS } from './user.db.js';
+export { makeSessionDb, sessionDb } from './session.db.js';
+export { makeCatalogDb, catalogDb } from './catalog.db.js';
+export { makeMediaDb, mediaDb } from './media.db.js';
+export { makeAuditDb, auditDb } from './audit.db.js';

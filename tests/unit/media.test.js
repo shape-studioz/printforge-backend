@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createUploadBody, serialiseMedia, IMAGE_TYPES, VIDEO_TYPES } from '../../src/modules/media/media.schema.js';
+import { createUploadBody } from '../../src/adapters/inputs/http/validators/media.validator.js';
+import { toApiMedia } from '../../src/application/mappers/media.mapper.js';
+
+// The mapper takes the URL builder rather than importing it, so this test needs no
+// bucket, no credentials and no storage adapter at all.
+const serialiseMedia = (row) => toApiMedia(row, { publicUrl: (path) => `https://cdn.test/${path}` });
+import { IMAGE_TYPES, VIDEO_TYPES } from '../../src/domain/constants/media.js';
 
 test('the content-type list is an allow-list', () => {
   for (const contentType of [...IMAGE_TYPES, ...VIDEO_TYPES]) {

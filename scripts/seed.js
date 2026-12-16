@@ -15,9 +15,10 @@
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { pool, closePool, withTransaction, query, queryOne } from '../src/db/pool.js';
-import { parseCsvRecords, normaliseSearch } from '../src/shared/util/csv.js';
-import { createLogger } from '../src/shared/logger/index.js';
+import { pool, closePool, withTransaction, query, queryOne } from '../src/adapters/service-providers/postgres/pool.js';
+import { parseCsvRecords } from '../src/utilities/csv.js';
+import { normaliseSearch } from '../src/domain/entities/catalog.entity.js';
+import { createLogger } from '../src/infrastructure/logger/index.js';
 
 const log = createLogger('seed');
 const SEEDS_DIR = path.resolve(process.cwd(), 'seeds');

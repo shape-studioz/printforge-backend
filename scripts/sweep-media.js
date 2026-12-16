@@ -9,9 +9,10 @@
  *
  *   node scripts/sweep-media.js --hours=24 --limit=500
  */
-import { mediaService } from '../src/modules/media/media.service.js';
-import { closePool } from '../src/db/pool.js';
-import { logger } from '../src/shared/logger/index.js';
+import { createContainer } from '../src/infrastructure/container.js';
+import { logger } from '../src/infrastructure/logger/index.js';
+
+const container = createContainer();
 
 const flags = Object.fromEntries(
   process.argv.slice(2).filter((a) => a.startsWith('--')).map((a) => {
@@ -23,15 +24,15 @@ const flags = Object.fromEntries(
 const olderThanHours = Number.parseInt(flags.hours ?? '24', 10);
 const limit = Number.parseInt(flags.limit ?? '500', 10);
 
-mediaService
-  .sweepAbandoned({ olderThanHours, limit })
+container.crons.sweepAbandonedMedia
+  .execute({ olderThanHours, limit })
   .then((result) => {
     logger.info({ ...result, olderThanHours }, 'media sweep finished');
-    return closePool();
+    return container.shutdown();
   })
   .then(() => process.exit(0))
   .catch(async (err) => {
     logger.error({ err: { message: err.message, stack: err.stack } }, 'media sweep failed');
-    await closePool().catch(() => {});
+    await container.shutdown().catch(() => {});
     process.exit(1);
   });

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCsvRecords, normaliseSearch } from '../../src/shared/util/csv.js';
+import { parseCsvRecords } from '../../src/utilities/csv.js';
+import { normaliseSearch } from '../../src/domain/entities/catalog.entity.js';
 
 test('parseCsvRecords maps the header row onto keys and trims', () => {
   const records = parseCsvRecords('id,brand,model\n ender-3 , Creality , Ender-3 \n');

@@ -1,0 +1,4 @@
+export * as authValidator from './auth.validator.js';
+export * as profileValidator from './profile.validator.js';
+export * as catalogValidator from './catalog.validator.js';
+export * as mediaValidator from './media.validator.js';

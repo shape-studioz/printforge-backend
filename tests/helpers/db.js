@@ -2,7 +2,7 @@
  * Test fixtures. Each run uses its own email namespace so repeated runs never collide,
  * and `cleanupTestUsers` removes only what the run created.
  */
-import { query } from '../../src/db/pool.js';
+import { query } from '../../src/adapters/service-providers/postgres/pool.js';
 
 export const TEST_EMAIL_DOMAIN = 'printforge-test.invalid';
 

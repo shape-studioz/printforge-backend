@@ -5,8 +5,8 @@
  * and the cache headers, and a mocked pool would test none of them. Run
  * `docker compose up -d && npm run migrate && npm run seed` first.
  */
-import { createApp } from '../../src/app.js';
-import { closePool } from '../../src/db/pool.js';
+import { createApp } from '../../src/index.js';
+import { closePool } from '../../src/adapters/service-providers/postgres/pool.js';
 
 let server;
 

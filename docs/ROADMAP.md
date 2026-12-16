@@ -49,61 +49,78 @@ also want their storage/auth later. Local dev runs on Docker Compose.
 
 ## 3. Layering
 
+**Clean Architecture.** The full tour is in [../ARCHITECTURE.md](../ARCHITECTURE.md);
+this is the summary the rest of the roadmap assumes.
+
 ```
-request → routes (verbs + middleware)
-        → validators (zod, parses & narrows input)
-        → controller (HTTP in, HTTP out; no business rules)
-        → service / use-case (the rules, transactions, events)
-        → data-access *.db.js (SQL only, returns rows)
-        → Postgres
+infrastructure ──> adapters ──> application ──> domain
+                                     ▲
+                       adapters implement the ports
+                       declared here, so the arrow
+                       still points inward
+```
+
+```
+request → route → validate (zod) → controller → use case → port
+        → repository → *.db.js (SQL only) → Postgres
 ```
 
 Rules that keep it honest:
 
-1. A `.db.js` file contains **SQL and mapping, nothing else** — no HTTP, no auth, no
-   business branching. It is a factory: `module.exports = ({ db }) => ({ findById, insert })`.
-2. A service never touches `req`/`res`. A controller never writes SQL.
-3. Every write that spans two tables runs inside `withTransaction`.
-4. Errors are thrown as `AppError` subclasses; one error middleware turns them into the
-   single response envelope. No `res.status(500)` scattered in controllers.
-5. Every response is `{ data, meta }` or `{ error: { code, message, details, requestId } }`.
+1. `domain/` imports **nothing** — no database, no HTTP, no config, no npm package. A
+   rule that needs a number from outside takes it as an argument.
+2. `application/` depends on its own **ports**, never on an implementation. A `.db.js`
+   file contains SQL and nothing else.
+3. A use case never touches `req`/`res`; a controller never writes SQL and returns a
+   plain `{ statusCode, body }`.
+4. Every write that spans two tables runs inside `transaction.run(...)`.
+5. Errors: `DomainError` → `ApplicationError` (carries the status) → one envelope. No
+   `res.status(500)` scattered anywhere.
+6. Every response is `{ data, meta }` or `{ error: { code, message, details, requestId } }`.
+7. `infrastructure/container.js` is the only file that picks which adapter implements
+   which port. The dependency rule is enforced by eslint, not by goodwill.
 
 ## 4. Directory structure
 
 ```
 printforge-backend/
-├── docs/                       ROADMAP.md, API.md, ANDROID-CHANGES.md, DB.md
+├── ARCHITECTURE.md             the layer tour, with the reasoning
+├── docs/                       ROADMAP.md, API.md, ANDROID-CHANGES.md, DB.md, STORAGE.md
 ├── migrations/                 YYYYMMDDHHMMSS-*.js   (Salesmate convention)
 ├── seeds/                      catalog CSV → DB (printers, materials, symptoms)
-├── scripts/                    migrate.js, seed.js, dev helpers
+├── scripts/                    migrate.js, seed.js, sweep-media.js
 ├── src/
-│   ├── config/                 env parsing + typed config object
-│   ├── db/                     pool, transaction helper, migration runner
-│   ├── shared/
-│   │   ├── errors/             AppError taxonomy
-│   │   ├── http/               asyncHandler, respond, pagination, envelope
-│   │   ├── logger/             pino + request-id + redaction
-│   │   ├── security/           password hashing, tokens, rate limits
-│   │   └── util/               ids, slugs, time, cursor codec
-│   ├── middleware/             auth, requestId, requestLog, errorHandler, rateLimit, validate
-│   ├── modules/
-│   │   ├── auth/               auth.routes|controller|service|db|schema .js
-│   │   ├── users/              profile, printers, materials, interests, follows
-│   │   ├── catalog/            printers, materials, symptoms (+ ETag sync)
-│   │   ├── media/              GCS signed upload, commit, delete
-│   │   ├── posts/              posts, feed, explore, search, likes, saves
-│   │   ├── answers/            answers, votes, accept
-│   │   ├── comments/
-│   │   ├── communities/
-│   │   ├── requests/           print requests + offers ("Find a Maker")
-│   │   ├── messaging/          conversations, messages
-│   │   ├── notifications/      feed + device tokens + push
-│   │   ├── tools/              print log, filament spools & usage
-│   │   └── moderation/         reports, blocks
-│   ├── app.js                  express wiring
-│   └── server.js               listen + graceful shutdown
-└── tests/
+│   ├── domain/                 ░ imports NOTHING
+│   │   ├── entities/           user, owned-printer, session, auth-token, media-asset, catalog
+│   │   ├── value-objects/      email, username
+│   │   └── constants/          user, onboarding-step, technology, catalog, interest, media
+│   ├── application/            ░ imports domain only
+│   │   ├── repositories/       PORTS: user, session, catalog, media, audit
+│   │   ├── services/           PORTS: storage, mailer, token, password, clock, transaction
+│   │   ├── use-cases/          auth/ profile/ catalog/ media/  (+ posts/ … in phase 5)
+│   │   ├── mappers/            row ↔ entity ↔ API dto
+│   │   ├── errors/             ApplicationError taxonomy + translateDomainError
+│   │   └── common/             pagination, audit vocabulary
+│   ├── adapters/               ░ knows the technology
+│   │   ├── inputs/             DRIVING
+│   │   │   ├── http/           controllers/ validators/ routes/ format-response.js
+│   │   │   └── crons/          sweep-abandoned-media
+│   │   └── service-providers/  DRIVEN
+│   │       ├── postgres/       pool, migrator, data-access/, repositories/
+│   │       ├── gcs/ jwt/ argon2/ mail/ google/ system/
+│   ├── infrastructure/         ░ frameworks + the one wiring file
+│   │   ├── container.js        ★ picks which adapter implements which port
+│   │   ├── http/               express-app, http-callback, middleware/
+│   │   ├── config/             the only reader of process.env
+│   │   └── logger/             pino + request-id in async-local storage
+│   ├── utilities/              pure functions: csv, time
+│   ├── rest-service.js         the one route table
+│   └── index.js                boot, migrate, listen, drain on SIGTERM
+└── tests/                      unit/ (fake ports) + integration/ (real app, real db)
 ```
+
+Phase 5 and later add a folder under `use-cases/`, `controllers/` and `routes/` each —
+never a new layer.
 
 ## 5. Phases
 
@@ -117,6 +134,7 @@ Each phase ends with: migrations applied, endpoints live, tests green, one commi
 | 2 | Identity | users, sessions, register/login/Google/refresh/logout/forgot/reset/verify | ✅ |
 | 3 | Profile & onboarding | onboarding step state, profile edit, owned printers, materials, interests, stats | ✅ |
 | 4 | Media | `media_assets`, GCS V4 signed upload + commit + cleanup job | ✅ |
+| 4.5 | **Clean Architecture restructure** | Phases 0–4 moved onto `domain/ application/ adapters/ infrastructure/`; ports, mappers, container, eslint dependency rule. No behaviour change — the same 50 tests pass | ✅ |
 | 5 | Content | posts, feed, explore, search, answers, comments, likes, saves, accept, solved fixes | ☐ |
 | 6 | Communities | communities, membership, community feeds | ☐ |
 | 7 | Print requests | requests, offers, status machine | ☐ |
