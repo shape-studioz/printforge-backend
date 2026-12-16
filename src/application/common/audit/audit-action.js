@@ -32,6 +32,10 @@ export const AuditAction = Object.freeze({
   COMMENT_DELETED: 'comment.deleted',
   USER_FOLLOWED: 'user.followed',
   USER_UNFOLLOWED: 'user.unfollowed',
+
+  COMMUNITY_CREATED: 'community.created',
+  COMMUNITY_DELETED: 'community.deleted',
+  COMMUNITY_MEMBERSHIP_CHANGED: 'community.membership_changed',
 });
 
 export const AuditOutcome = Object.freeze({

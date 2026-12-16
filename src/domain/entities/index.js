@@ -7,3 +7,4 @@ export * from './catalog.entity.js';
 export * from './post.entity.js';
 export * from './answer.entity.js';
 export * from './comment.entity.js';
+export * from './community.entity.js';

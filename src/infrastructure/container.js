@@ -31,6 +31,7 @@ import {
   makePostgresAnswerRepository,
   makePostgresCommentRepository,
   makePostgresFollowRepository,
+  makePostgresCommunityRepository,
   makePostgresTransactionService,
   makeGcsStorageService,
   makeConsoleMailerService,
@@ -76,6 +77,7 @@ export function createContainer({ overrides = {} } = {}) {
   const answerRepository = overrides.answerRepository ?? makePostgresAnswerRepository();
   const commentRepository = overrides.commentRepository ?? makePostgresCommentRepository();
   const followRepository = overrides.followRepository ?? makePostgresFollowRepository();
+  const communityRepository = overrides.communityRepository ?? makePostgresCommunityRepository();
 
   const transaction = overrides.transaction ?? makePostgresTransactionService();
   const storage = overrides.storage ?? makeGcsStorageService();
@@ -95,6 +97,7 @@ export function createContainer({ overrides = {} } = {}) {
     answerRepository,
     commentRepository,
     followRepository,
+    communityRepository,
     auditRepository,
     passwordService,
     tokenService,
@@ -134,6 +137,7 @@ export function createContainer({ overrides = {} } = {}) {
       answerRepository,
       commentRepository,
       followRepository,
+      communityRepository,
       auditRepository,
     },
     services: { transaction, storage, mailer, tokenService, passwordService, clock, googleIdentity },

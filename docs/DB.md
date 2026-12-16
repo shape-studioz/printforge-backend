@@ -123,9 +123,25 @@ person to debug a drifting count has to find it before they can read the code.
 `search_tsv` is a generated column, so it cannot fall out of step with the text it
 indexes — there is no path that writes a title without writing the index.
 
+## Communities (phase 6)
+
+| Table | Notes |
+|---|---|
+| `communities` | `slug` unique and immutable — a renameable address is a link that dies; `visibility`, `join_policy`, `rules TEXT[]`, denormalised `member_count`/`post_count`, and a generated `search_tsv` |
+| `community_members` | PK `(community_id, user_id)`: one membership per person per room, enforced by the key. `status` carries `pending`, so a request-to-join room needs no second table |
+
+A `banned` row is **kept**, never deleted — removing it would let the banned person
+re-join by tapping the button again, which is the one thing a ban is for. A `pending`
+row does not move `member_count`: a room showing 40 members with 12 still waiting is a
+lie its moderators would have to explain.
+
+`posts.community_id` gained its foreign key here (it was written in phase 5, before
+`communities` existed) with `ON DELETE SET NULL`: closing a room must not delete the
+questions people asked in it.
+
 ## Still to come
 
-Phases 6–11 add: `communities`, `community_members`, `print_requests`,
+Phases 7–11 add: `print_requests`,
 `print_request_offers`, `conversations`, `conversation_participants`, `messages`,
 `notifications`, `device_tokens`, `print_logs`, `filament_spools`, `filament_usage`,
 `reports`.

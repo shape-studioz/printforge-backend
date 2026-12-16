@@ -150,19 +150,27 @@ value is idempotent, so a retry after a dropped response cannot turn it back off
 | GET | `/v1/users/:id/followers`, `/v1/users/:id/following` | cards with the viewer's own follow state |
 | POST | `/v1/users/:id/block` / DELETE | phase 11 — the table and its index already exist, so listings hide blocked people today |
 
-## 9. Communities — `/v1/communities`
+## 9. Communities — `/v1/communities` ✅ shipped
+
+A community is findable even when it is private; only its **posts** are gated. A room
+nobody can discover is a room nobody joins.
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/` | `?q=&category=&joined=true` |
-| POST | `/` | `{ name, tagline, description, icon, colorHex, topics[], iconMediaId? }` → slug |
-| GET | `/:id` | includes `viewer.isMember`, member/post/online counts |
-| PATCH | `/:id` | owner or moderator |
-| POST | `/:id/join` / DELETE `/:id/leave` | |
-| GET | `/:id/posts` | |
-| GET | `/:id/members` | `?role=` |
-| PATCH | `/:id/members/:userId` | role change, owner only |
-| DELETE | `/:id/members/:userId` | kick |
+| GET | `/v1/communities` | `?q=&tech=&printerId=&sort=popular\|recent&limit=&cursor=` — the directory, full-text over name and description |
+| POST | `/v1/communities` | `{ name, slug?, description, visibility, joinPolicy, tech?, printerId?, tags[], rules[] }`. The slug is derived from the name when omitted, and **never changes** afterwards |
+| GET | `/v1/communities/mine` | the rooms you are in, most recently joined first |
+| GET | `/v1/communities/:idOrSlug` | by id or by slug — a shared link carries the slug. Always readable, so the header can offer a join button |
+| PATCH | `/v1/communities/:communityId` | staff only; the slug is not in the patch |
+| DELETE | `/v1/communities/:communityId` | owner or platform admin; soft delete. Posts written in it survive and return to the global feed |
+| POST | `/v1/communities/:communityId/join` | an `open` room admits you, a `request` room queues you → `{ status, members }`. A banned person gets 403 `COMMUNITY_BANNED` |
+| POST | `/v1/communities/:communityId/leave` | refused with 400 `LAST_OWNER_CANNOT_LEAVE` while you are the only owner |
+| GET | `/v1/communities/:communityId/members` | `?status=active\|pending\|banned` — anything but `active` is staff-only, so a rejection is never public. Owners and moderators sort first |
+| PUT | `/v1/communities/:communityId/members/:userId` | `{ role?, status?, remove? }` — approve, reject, promote, demote, ban, remove. Only an owner may act on an owner or appoint one |
+| GET | `/v1/communities/:communityId/posts` | the room's feed; 403 `COMMUNITY_PRIVATE` rather than an empty list, so the client can say "join to see the posts" |
+
+Posting into a community you have not joined is 403 `NOT_COMMUNITY_MEMBER`, checked
+when the post is created.
 
 ## 10. Print requests ("Find a Maker") — `/v1/print-requests`
 
@@ -245,10 +253,10 @@ in the handshake.
 | 3 Me/profile | 14 |
 | 4 Media | 4 |
 | 5 Posts/answers/comments/social | 32 ✅ |
-| 6 Communities | 9 |
+| 6 Communities | 11 ✅ |
 | 7 Print requests | 11 |
 | 8 Messaging | 8 |
 | 9 Notifications | 7 |
 | 10 Tools | 11 |
 | 11 Admin | 6 |
-| **Total** | **121** |
+| **Total** | **123** |

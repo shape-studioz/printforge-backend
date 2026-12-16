@@ -13,3 +13,4 @@ export { makePostDb, postDb } from './post.db.js';
 export { makeAnswerDb, answerDb } from './answer.db.js';
 export { makeCommentDb, commentDb } from './comment.db.js';
 export { makeFollowDb, followDb } from './follow.db.js';
+export { communityDb, makeCommunityDb } from './community.db.js';

@@ -13,12 +13,14 @@ import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { makePost } from '../../../domain/entities/post.entity.js';
 import { MAX_MEDIA_PER_POST } from '../../../domain/entities/media-asset.entity.js';
 import { BadRequestError } from '../../errors/index.js';
-import { postMapper } from '../../mappers/index.js';
+import { communityMapper, postMapper } from '../../mappers/index.js';
+import { ForbiddenError } from '../../errors/forbidden.error.js';
 
 export function makeCreatePost({
   postRepository,
   catalogRepository,
   userRepository,
+  communityRepository,
   transaction,
   attachMedia,
   listEntityMedia,
@@ -48,6 +50,17 @@ export function makeCreatePost({
       if (!symptom) throw new NotFoundError('Symptom');
     }
 
+    // Posting into a room you are not in is the one way a private community leaks: the
+    // post would be readable to its members and attributable to an outsider.
+    if (post.communityId) {
+      const communityRow = await communityRepository.findById(post.communityId, authorId);
+      if (!communityRow) throw new NotFoundError('Community');
+      const community = communityMapper.toDomainCommunity(communityRow);
+      if (!community.canPostIn(communityMapper.toMembership(communityRow))) {
+        throw new ForbiddenError('Join the community before posting in it.', 'NOT_COMMUNITY_MEMBER');
+      }
+    }
+
     const created = await transaction.run(async () => {
       const row = await postRepository.create({
         authorId: post.authorId,
@@ -68,6 +81,7 @@ export function makeCreatePost({
       }
 
       await userRepository.bumpStats(authorId, post.isQuestion() ? { questions: 1 } : { showcases: 1 });
+      if (post.communityId) await communityRepository.adjustCounters(post.communityId, { posts: 1 });
 
       return row;
     });

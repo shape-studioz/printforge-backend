@@ -8,3 +8,4 @@ export * from './post.repository.js';
 export * from './answer.repository.js';
 export * from './comment.repository.js';
 export * from './follow.repository.js';
+export { CommunityRepositoryPort } from './community.repository.js';

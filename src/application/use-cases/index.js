@@ -14,6 +14,7 @@ import { makePostUseCases } from './posts/index.js';
 import { makeAnswerUseCases } from './answers/index.js';
 import { makeCommentUseCases } from './comments/index.js';
 import { makeSocialUseCases } from './social/index.js';
+import { makeCommunityUseCases } from './communities/index.js';
 
 export function makeUseCases({
   userRepository,
@@ -24,6 +25,7 @@ export function makeUseCases({
   answerRepository,
   commentRepository,
   followRepository,
+  communityRepository,
   auditRepository,
   passwordService,
   tokenService,
@@ -72,6 +74,7 @@ export function makeUseCases({
       postRepository,
       catalogRepository,
       userRepository,
+      communityRepository,
       auditRepository,
       transaction,
       clock,
@@ -94,6 +97,12 @@ export function makeUseCases({
       transaction,
       clock,
     }),
+    communities: makeCommunityUseCases({
+      communityRepository,
+      postRepository,
+      auditRepository,
+      transaction,
+    }),
     social: makeSocialUseCases({
       followRepository,
       userRepository,
@@ -114,4 +123,5 @@ export {
   makeAnswerUseCases,
   makeCommentUseCases,
   makeSocialUseCases,
+  makeCommunityUseCases,
 };

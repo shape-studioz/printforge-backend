@@ -42,6 +42,14 @@ const BY_CODE = {
   COMMENT_POST_MISMATCH: (err) => new BadRequestError(err.message, 'COMMENT_POST_MISMATCH'),
   COMMENT_ANSWER_MISMATCH: (err) => new BadRequestError(err.message, 'COMMENT_ANSWER_MISMATCH'),
   COMMENT_TOO_DEEP: (err) => new BadRequestError(err.message, 'COMMENT_TOO_DEEP'),
+
+  // Communities. A room is findable even when private, so its absence is a real 404
+  // and its privacy is a real 403 — the client shows "join to see the posts" rather
+  // than an empty feed.
+  COMMUNITY_NOT_FOUND: () => new NotFoundError('Community'),
+  COMMUNITY_PRIVATE: (err) => new ForbiddenError(err.message, 'COMMUNITY_PRIVATE'),
+  NOT_COMMUNITY_STAFF: (err) => new ForbiddenError(err.message, 'NOT_COMMUNITY_STAFF'),
+  LAST_OWNER_CANNOT_LEAVE: (err) => new BadRequestError(err.message, 'LAST_OWNER_CANNOT_LEAVE'),
 };
 
 export function translateDomainError(err) {

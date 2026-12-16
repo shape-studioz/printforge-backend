@@ -17,6 +17,7 @@ export function makeDeletePost({
   postRepository,
   userRepository,
   auditRepository,
+  communityRepository,
   transaction,
   removeEntityMedia,
 }) {
@@ -33,6 +34,7 @@ export function makeDeletePost({
       const deleted = await postRepository.softDelete(postId);
       if (!deleted) throw new NotFoundError('Post');
       await userRepository.bumpStats(post.authorId, post.isQuestion() ? { questions: -1 } : { showcases: -1 });
+      if (row.community_id) await communityRepository.adjustCounters(row.community_id, { posts: -1 });
     });
 
     await removeEntityMedia({ entityType: 'post', entityId: postId });
