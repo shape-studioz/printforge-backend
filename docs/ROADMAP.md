@@ -140,7 +140,7 @@ Each phase ends with: migrations applied, endpoints live, tests green, one commi
 | 7 | Print requests | requests, offers, accept/decline/withdraw, status machine, near-me search | ✅ |
 | 8 | Messaging | conversations, messages, read state, Socket.IO namespace | ✅ |
 | 9 | Notifications | feed with grouping, read state, mute switches, FCM device tokens + push fan-out | ✅ |
-| 10 | Tools | print logs, filament spools, usage | ☐ |
+| 10 | Tools | print logs, filament spools and their ledger, cost calculator and its settings | ✅ |
 | 11 | Trust & safety | reports, blocks, admin endpoints, audit log, rate limits | ☐ |
 | 12 | Hardening | OpenAPI, integration tests, metrics, deploy runbook | ☐ |
 

@@ -13,3 +13,5 @@ export * from './print-offer.entity.js';
 export * from './conversation.entity.js';
 export * from './message.entity.js';
 export * from './notification.entity.js';
+export * from './print-log.entity.js';
+export * from './filament-spool.entity.js';

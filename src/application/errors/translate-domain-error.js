@@ -71,6 +71,13 @@ const BY_CODE = {
   NOT_MESSAGE_SENDER: (err) => new ForbiddenError(err.message, 'NOT_MESSAGE_SENDER'),
   MESSAGE_NOT_DELETABLE: (err) => new BadRequestError(err.message, 'MESSAGE_NOT_DELETABLE'),
   USER_BLOCKED: (err) => new ForbiddenError(err.message, 'USER_BLOCKED'),
+
+  // Tools. Asking a spool for more than it has is a bad request, not a malformed one:
+  // the body was fine, the shelf simply says no — and the message carries the number.
+  SPOOL_NOT_FOUND: () => new NotFoundError('Spool'),
+  SPOOL_INSUFFICIENT: (err) => new BadRequestError(err.message, 'SPOOL_INSUFFICIENT'),
+  SPOOL_OVERFILL: (err) => new BadRequestError(err.message, 'SPOOL_OVERFILL'),
+  USAGE_AMOUNT_INVALID: (err) => new BadRequestError(err.message, 'USAGE_AMOUNT_INVALID'),
 };
 
 export function translateDomainError(err) {

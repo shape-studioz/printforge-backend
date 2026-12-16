@@ -26,6 +26,7 @@ import {
   makePrintRequestRoutes,
   makeConversationRoutes,
   makeNotificationRoutes,
+  makeToolRoutes,
   makeHealthRoutes,
   makeConfigRoutes,
 } from './adapters/inputs/http/routes/index.js';
@@ -68,9 +69,10 @@ export function mountRoutes(app, { controllers, middleware, callback }) {
     '/notifications',
     makeNotificationRoutes({ controllers: controllers.notifications, middleware, callback }),
   );
+  v1.use('/tools', makeToolRoutes({ controllers: controllers.tools, middleware, callback }));
 
   // Later phases mount here, e.g.:
-  // v1.use('/tools', makeToolsRoutes({ … }));
+  // v1.use('/reports', makeReportRoutes({ … }));
 
   app.use('/v1', v1);
 

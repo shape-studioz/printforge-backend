@@ -8,3 +8,4 @@ export * as communityMapper from './community.mapper.js';
 export * as printRequestMapper from './print-request.mapper.js';
 export * as conversationMapper from './conversation.mapper.js';
 export * as notificationMapper from './notification.mapper.js';
+export * as toolsMapper from './tools.mapper.js';

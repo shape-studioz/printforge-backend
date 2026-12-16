@@ -12,3 +12,6 @@ export { CommunityRepositoryPort } from './community.repository.js';
 export { PrintRequestRepositoryPort } from './print-request.repository.js';
 export { ConversationRepositoryPort } from './conversation.repository.js';
 export { NotificationRepositoryPort } from './notification.repository.js';
+export { PrintLogRepositoryPort } from './print-log.repository.js';
+export { SpoolRepositoryPort } from './spool.repository.js';
+export { CostDefaultsRepositoryPort } from './cost-defaults.repository.js';

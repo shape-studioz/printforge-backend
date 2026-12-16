@@ -201,6 +201,34 @@ install can be signed into a different account. Signing in moves the row rather 
 duplicating it — the difference between a clean handover and someone else's
 notifications on your phone.
 
+## Tools (phase 10)
+
+| Table | Notes |
+|---|---|
+| `print_logs` | one print as it was run; costs in minor units, **stored, not recomputed** |
+| `filament_spools` | `remaining_grams` denormalised, bounded by a CHECK against `total_grams` |
+| `filament_usage` | append-only ledger; `grams` may be negative, because a correction is a row |
+| `cost_defaults` | one row per person: electricity rate, printer watts, machine and labour rates, failure margin |
+
+A log's cost is frozen at the moment it is written. Recomputing it from today's
+electricity rate would quietly rewrite last year's numbers, and the whole point of the
+log is to be able to look back.
+
+`filament_spools_remaining_check` holds `0 <= remaining_grams <= total_grams`, and the
+`adjustRemaining` statement repeats both bounds in its `WHERE`. The CHECK would catch a
+violation too, but as a 500; the `WHERE` turns it into a row that does not match, which
+the use case can answer with "that spool only has 50 g left".
+
+`filament_usage` is never updated or deleted. Editing a usage row would make the ledger
+describe a print that did not happen; a negative row makes the drift and its correction
+both visible, which is what someone comparing the app to a kitchen scale actually wants
+to see.
+
+`cost_defaults` lives server-side because an electricity rate that needs a store release
+to change is an electricity rate that stays wrong — and because the server prices every
+saved log with the same numbers the calculator shows.
+
 ## Still to come
 
-Phases 10–11 add: `print_logs`, `filament_spools`, `filament_usage`, `reports`.
+Phase 11 adds: `reports` (and the admin side of `user_blocks`, already created in
+phase 5).

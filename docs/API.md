@@ -273,17 +273,61 @@ a console adapter runs and the fan-out takes exactly the path it will in product
 A token FCM reports as `UNREGISTERED` is retired; anything else costs it one strike of
 five.
 
-## 13. Tools — `/v1/tools`
+## 13. Tools — `/v1/tools` ✅ shipped
+
+The maker's own workshop. Nothing here is read by anyone else: every row is scoped to
+the signed-in person, and a stranger asking for one gets a 404 rather than a 403.
+
+**Print log**
 
 | Method | Path | Notes |
 |---|---|---|
-| GET/POST | `/print-logs` | `{ title, printerRowId, materialId, durationMinutes, result, weightGrams, costs{}, notes, printedAt }` |
-| PATCH/DELETE | `/print-logs/:id` | |
-| GET/POST | `/spools` | filament tracker: `{ materialId, brand, colorName, totalGrams, remainingGrams, cost, purchasedAt }` |
-| PATCH/DELETE | `/spools/:id` | |
-| POST | `/spools/:id/usage` | `{ grams, printLogId?, note }` — decrements remaining |
-| GET | `/spools/:id/usage` | |
-| GET | `/cost-defaults` | electricity rate, machine amortisation, labour — so the calculator's constants are tunable without an app release |
+| POST | `/logs` | `{ title, result, failureReason?, printerRowId?, materialId?, spoolId?, weightGrams?, durationMinutes?, layerHeightMm?, nozzleMm?, materialCost?, electricityCost?, otherCost?, printedAt?, deductFromSpool=true }` |
+| GET | `/logs` | `?result=&printerRowId=&spoolId=&limit=&cursor=` |
+| GET | `/logs/summary` | `?days=30` — totals, failure rate, hours, grams, cost, and a per-printer breakdown |
+| GET | `/logs/:logId` | |
+| PATCH | `/logs/:logId` | |
+| DELETE | `/logs/:logId` | soft |
+
+Costs are worked out server-side from the person's settings and the named spool unless
+they type their own; whatever is stored is stored, so a year-old log still shows what it
+cost *then*. A log that names a spool and a weight takes the filament off that spool in
+the same transaction, and writes the usage row that explains it. Send
+`deductFromSpool: false` for a print already accounted for by hand.
+
+`failureReason` is only valid on `partial` or `failed`; anything else is a 422.
+
+**Filament shelf**
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/spools` | `{ totalGrams, remainingGrams?, materialId?, brand?, colorName?, colorHex?, diameterMm?, cost?, purchasedAt?, openedAt?, notes? }` — a new spool starts full |
+| GET | `/spools` | `?filter=all\|open\|finished&materialId=&limit=&cursor=` |
+| GET | `/spools/:spoolId` | |
+| PATCH | `/spools/:spoolId` | everything except `remainingGrams` |
+| DELETE | `/spools/:spoolId` | soft |
+| PUT | `/spools/:spoolId/finished` | `{ finished: true\|false }` — "finished" and "empty" are not the same thing |
+| POST | `/spools/:spoolId/usage` | `{ grams, printLogId?, note? }` |
+| GET | `/spools/:spoolId/usage` | the ledger, newest first |
+
+`remainingGrams` is deliberately not patchable. Grams move only through a usage row, so
+the shelf and the ledger cannot drift apart; a correction is a **negative** `grams`,
+which keeps both the mistake and the fix visible. Going below empty is a 400
+`SPOOL_INSUFFICIENT` with the real remaining figure in the message; putting back more
+than the spool held is `SPOOL_OVERFILL`.
+
+**Cost calculator**
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/costs/defaults` | never 404s — an unsaved person gets the service-wide fallbacks with `isDefault: true` |
+| PUT | `/costs/defaults` | `{ electricityPerKwh?, printerWatts?, machineHourly?, labourHourly?, failureMarginPercent?, currency? }`, each optional |
+| GET | `/costs/estimate` | `?grams=&durationMinutes=&spoolId=\|pricePerKg=&currency=` |
+
+Money is whole currency units on the wire (`{ amount, currency }`) and integer minor
+units in the table, as everywhere else. Saving one setting leaves the other five alone.
+The estimate runs the same function the log writer runs, so a quote and the saved log
+can never disagree.
 
 ## 14. Moderation & admin — `/v1/admin` (role `admin`/`moderator`)
 
@@ -311,6 +355,6 @@ five.
 | 7 Print requests | 12 ✅ |
 | 8 Messaging | 9 ✅ |
 | 9 Notifications | 7 ✅ |
-| 10 Tools | 11 |
+| 10 Tools | 17 ✅ |
 | 11 Admin | 6 |
-| **Total** | **125** |
+| **Total** | **131** |

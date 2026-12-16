@@ -18,6 +18,7 @@ import { makeCommunityUseCases } from './communities/index.js';
 import { makePrintRequestUseCases } from './print-requests/index.js';
 import { makeMessagingUseCases } from './messaging/index.js';
 import { makeNotificationUseCases } from './notifications/index.js';
+import { makeToolUseCases } from './tools/index.js';
 
 export function makeUseCases({
   userRepository,
@@ -32,6 +33,9 @@ export function makeUseCases({
   printRequestRepository,
   conversationRepository,
   notificationRepository,
+  printLogRepository,
+  spoolRepository,
+  costDefaultsRepository,
   auditRepository,
   passwordService,
   tokenService,
@@ -154,6 +158,14 @@ export function makeUseCases({
       notify,
       logger,
     }),
+    tools: makeToolUseCases({
+      printLogRepository,
+      spoolRepository,
+      costDefaultsRepository,
+      transaction,
+      clock,
+      logger,
+    }),
     social: makeSocialUseCases({
       followRepository,
       userRepository,
@@ -179,4 +191,5 @@ export {
   makePrintRequestUseCases,
   makeMessagingUseCases,
   makeNotificationUseCases,
+  makeToolUseCases,
 };

@@ -17,3 +17,6 @@ export { communityDb, makeCommunityDb } from './community.db.js';
 export { printRequestDb, makePrintRequestDb } from './print-request.db.js';
 export { conversationDb, makeConversationDb } from './conversation.db.js';
 export { notificationDb, makeNotificationDb } from './notification.db.js';
+export { printLogDb, makePrintLogDb } from './print-log.db.js';
+export { spoolDb, makeSpoolDb } from './spool.db.js';
+export { costDefaultsDb, makeCostDefaultsDb } from './cost-defaults.db.js';

@@ -11,4 +11,7 @@ export { makePostgresCommunityRepository } from './postgres-community.repository
 export { makePostgresPrintRequestRepository } from './postgres-print-request.repository.js';
 export { makePostgresConversationRepository } from './postgres-conversation.repository.js';
 export { makePostgresNotificationRepository } from './postgres-notification.repository.js';
+export { makePostgresPrintLogRepository } from './postgres-print-log.repository.js';
+export { makePostgresSpoolRepository } from './postgres-spool.repository.js';
+export { makePostgresCostDefaultsRepository } from './postgres-cost-defaults.repository.js';
 export { delegate } from './delegate.js';
