@@ -62,6 +62,15 @@ const BY_CODE = {
   REQUEST_CLOSED: (err) => new BadRequestError(err.message, 'REQUEST_CLOSED'),
   OFFER_NOT_PENDING: (err) => new BadRequestError(err.message, 'OFFER_NOT_PENDING'),
   OFFER_ALREADY_ACCEPTED: (err) => new BadRequestError(err.message, 'OFFER_ALREADY_ACCEPTED'),
+
+  // Messaging. A non-participant gets 404 rather than 403: confirming that a
+  // conversation exists is itself information about who is talking to whom.
+  CONVERSATION_NOT_FOUND: () => new NotFoundError('Conversation'),
+  CONVERSATION_LEFT: (err) => new ForbiddenError(err.message, 'CONVERSATION_LEFT'),
+  MESSAGE_NOT_FOUND: () => new NotFoundError('Message'),
+  NOT_MESSAGE_SENDER: (err) => new ForbiddenError(err.message, 'NOT_MESSAGE_SENDER'),
+  MESSAGE_NOT_DELETABLE: (err) => new BadRequestError(err.message, 'MESSAGE_NOT_DELETABLE'),
+  USER_BLOCKED: (err) => new ForbiddenError(err.message, 'USER_BLOCKED'),
 };
 
 export function translateDomainError(err) {

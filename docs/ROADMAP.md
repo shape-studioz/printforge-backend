@@ -138,7 +138,7 @@ Each phase ends with: migrations applied, endpoints live, tests green, one commi
 | 5 | Content | posts, feed, explore, search, answers, comments, likes, saves, accept, solved fixes, follows | ✅ |
 | 6 | Communities | communities, membership, join requests, moderation, community feeds | ✅ |
 | 7 | Print requests | requests, offers, accept/decline/withdraw, status machine, near-me search | ✅ |
-| 8 | Messaging | conversations, messages, Socket.IO | ☐ |
+| 8 | Messaging | conversations, messages, read state, Socket.IO namespace | ✅ |
 | 9 | Notifications | notification feed, read state, FCM device tokens + push fan-out | ☐ |
 | 10 | Tools | print logs, filament spools, usage | ☐ |
 | 11 | Trust & safety | reports, blocks, admin endpoints, audit log, rate limits | ☐ |

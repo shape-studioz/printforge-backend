@@ -11,4 +11,5 @@ export { makeMyContentRoutes } from './my-content.routes.js';
 export { makeUserSocialRoutes } from './user-social.routes.js';
 export { makeCommunityRoutes } from './communities.routes.js';
 export { makePrintRequestRoutes } from './print-requests.routes.js';
+export { makeConversationRoutes } from './conversations.routes.js';
 export { makeHealthRoutes, makeConfigRoutes } from './health.routes.js';

@@ -199,22 +199,43 @@ to put a job back on the shelf. A maker may start and finish; only the requester
 cancel, re-open or accept. Completing a job bumps the maker's `prints` stat — that
 number means finished work, not uploads.
 
-## 11. Messaging — `/v1/conversations`
+## 11. Messaging — `/v1/conversations` ✅ shipped
+
+Every route needs an account, and a non-participant gets **404, never 403**: confirming
+that a conversation exists is itself information about who is talking to whom.
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/` | direct + group list, newest activity first, with `unreadCount` |
-| POST | `/` | `{ type, participantIds[], title?, communityId?, printRequestId? }`; direct conversations are deduped |
-| GET | `/:id` | metadata + participants |
-| GET | `/:id/messages` | `?limit=50&cursor=` (backwards) |
-| POST | `/:id/messages` | `{ body, mediaIds[], clientMessageId }` — `clientMessageId` makes the optimistic bubble reconcilable |
-| POST | `/:id/read` | `{ upToMessageId }` |
-| DELETE | `/messages/:id` | sender, soft delete |
-| POST | `/:id/typing` | ephemeral, socket only |
+| GET | `/v1/conversations` | the inbox, most recent activity first, each row with `counts.unread`, the last message and the other participants |
+| POST | `/v1/conversations` | `{ type, participantIds[], title?, communityId?, printRequestId? }`. A direct conversation is **deduplicated** — messaging the same person twice returns the same thread, from either side |
+| GET | `/v1/conversations/unread` | the badge: unread across every conversation |
+| GET | `/v1/conversations/:conversationId` | metadata + participants |
+| GET | `/v1/conversations/:conversationId/messages` | `?limit=&cursor=` — **newest first**: a chat opens at the bottom and scrolls up |
+| POST | `/v1/conversations/:conversationId/messages` | `{ body, mediaIds[], clientMessageId }`. `clientMessageId` makes a retry idempotent: the same bubble comes back rather than a second message |
+| POST | `/v1/conversations/:conversationId/read` | `{ upToMessageId? }` — the marker only ever moves forward |
+| PATCH | `/v1/conversations/:conversationId/participation` | `{ muted?, leave? }`. Leaving sets `left_at`; messaging again puts you back |
+| DELETE | `/v1/conversations/messages/:messageId` | sender only; soft delete, body blanked, the row stays as a tombstone |
 
-Socket.IO namespace `/ws` (phase 8), events: `message:new`, `message:read`,
-`typing`, `conversation:updated`, `notification:new`. Auth via the access token
-in the handshake.
+Accepting a print-request offer opens the thread for that job automatically, and the
+response carries its `conversationId`.
+
+### Socket.IO — path `/ws`
+
+Auth is the access token in the handshake (`auth.token`, or an `Authorization`
+header); a bad or missing token fails with a bare `UNAUTHENTICATED`.
+
+| Direction | Event | Notes |
+|---|---|---|
+| → | `conversation:join` / `conversation:leave` | acked; joining runs the same membership check the REST path does |
+| → | `typing` | `{ conversationId, typing }` — never written to the database: it is worthless a second later |
+| ← | `message:new` | the saved message, **with no `viewer` block** — one payload reaches several people |
+| ← | `message:read`, `message:deleted`, `typing` | in the conversation room |
+| ← | `conversation:updated` | to `user:<id>`, so an inbox badge moves even when that thread is not open |
+| ← | `notification:new` | phase 9 |
+
+Every emit is fire-and-forget: a realtime push that fails never fails the write that
+caused it. Until a server is attached — in tests, in a worker — the whole port is a
+no-op, and nothing in the application layer notices.
 
 ## 12. Notifications — `/v1/notifications`
 
@@ -263,8 +284,8 @@ in the handshake.
 | 5 Posts/answers/comments/social | 32 ✅ |
 | 6 Communities | 11 ✅ |
 | 7 Print requests | 12 ✅ |
-| 8 Messaging | 8 |
+| 8 Messaging | 9 ✅ |
 | 9 Notifications | 7 |
 | 10 Tools | 11 |
 | 11 Admin | 6 |
-| **Total** | **124** |
+| **Total** | **125** |

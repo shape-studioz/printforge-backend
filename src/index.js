@@ -53,6 +53,15 @@ async function main() {
   server.keepAliveTimeout = 65_000; // above a typical 60s ALB idle timeout
   server.headersTimeout = 66_000;
 
+  // The socket namespace rides on the same HTTP server: one port, one TLS terminator,
+  // and a deploy that drains both at once. Until this line runs — in tests, in a worker
+  // process — every realtime emit is a no-op, and nothing in the application notices.
+  container.services.realtime.attach(server, {
+    tokenService: container.services.tokenService,
+    conversationRepository: container.repositories.conversationRepository,
+    config: container.config,
+  });
+
   let shuttingDown = false;
   const shutdown = async (signal) => {
     if (shuttingDown) return;
@@ -68,6 +77,9 @@ async function main() {
     server.close(async (err) => {
       if (err) log.error({ err }, 'error while closing the http server');
       try {
+        // Sockets first: an open socket keeps the server from closing, and a client
+        // that is told to go away reconnects to the new instance instead of hanging.
+        await container.services.realtime.close?.();
         await container.shutdown();
       } catch (poolErr) {
         log.error({ err: poolErr }, 'error while closing the pg pool');

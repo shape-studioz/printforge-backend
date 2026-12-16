@@ -19,6 +19,8 @@ export function makePrintRequestUseCases({
   auditRepository,
   transaction,
   media,
+  openConversation = null,
+  logger = null,
 }) {
   return {
     createPrintRequest: makeCreatePrintRequest({
@@ -44,7 +46,13 @@ export function makePrintRequestUseCases({
     makeOffer: makeMakeOffer({ printRequestRepository, transaction }),
     listOffers: makeListOffers({ printRequestRepository }),
     listMyOffers: makeListMyOffers({ printRequestRepository }),
-    acceptOffer: makeAcceptOffer({ printRequestRepository, auditRepository, transaction }),
+    acceptOffer: makeAcceptOffer({
+      printRequestRepository,
+      auditRepository,
+      transaction,
+      openConversation,
+      logger,
+    }),
     respondToOffer: makeRespondToOffer({ printRequestRepository, transaction }),
   };
 }

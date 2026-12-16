@@ -33,6 +33,7 @@ import {
   makePostgresFollowRepository,
   makePostgresCommunityRepository,
   makePostgresPrintRequestRepository,
+  makePostgresConversationRepository,
   makePostgresTransactionService,
   makeGcsStorageService,
   makeConsoleMailerService,
@@ -41,6 +42,7 @@ import {
   makeArgon2PasswordService,
   makeSystemClockService,
   makeGoogleIdentityService,
+  makeSocketIoRealtimeService,
 } from '../adapters/service-providers/index.js';
 
 import { checkConnection, closePool } from '../adapters/service-providers/postgres/pool.js';
@@ -80,6 +82,7 @@ export function createContainer({ overrides = {} } = {}) {
   const followRepository = overrides.followRepository ?? makePostgresFollowRepository();
   const communityRepository = overrides.communityRepository ?? makePostgresCommunityRepository();
   const printRequestRepository = overrides.printRequestRepository ?? makePostgresPrintRequestRepository();
+  const conversationRepository = overrides.conversationRepository ?? makePostgresConversationRepository();
 
   const transaction = overrides.transaction ?? makePostgresTransactionService();
   const storage = overrides.storage ?? makeGcsStorageService();
@@ -88,6 +91,11 @@ export function createContainer({ overrides = {} } = {}) {
   const passwordService = overrides.passwordService ?? makeArgon2PasswordService();
   const clock = overrides.clock ?? makeSystemClockService();
   const googleIdentity = overrides.googleIdentity ?? makeGoogleIdentityService();
+
+  // The realtime service exists whether or not a socket server is ever attached: until
+  // `attach` is called every emit is a no-op, which is exactly what a test wants and
+  // what a worker process needs.
+  const realtime = overrides.realtime ?? makeSocketIoRealtimeService({ logger });
 
   // ── The application ─────────────────────────────────────────────────────────
   const useCases = makeUseCases({
@@ -101,6 +109,7 @@ export function createContainer({ overrides = {} } = {}) {
     followRepository,
     communityRepository,
     printRequestRepository,
+    conversationRepository,
     auditRepository,
     passwordService,
     tokenService,
@@ -109,6 +118,7 @@ export function createContainer({ overrides = {} } = {}) {
     clock,
     transaction,
     googleIdentity,
+    realtime,
     logger,
     // Limits are *injected* into the domain rather than read by it: the rule "a video
     // may not exceed the limit" is ours, the number is deployment configuration.
@@ -142,9 +152,10 @@ export function createContainer({ overrides = {} } = {}) {
       followRepository,
       communityRepository,
       printRequestRepository,
+      conversationRepository,
       auditRepository,
     },
-    services: { transaction, storage, mailer, tokenService, passwordService, clock, googleIdentity },
+    services: { transaction, storage, mailer, tokenService, passwordService, clock, googleIdentity, realtime },
 
     useCases,
     controllers,

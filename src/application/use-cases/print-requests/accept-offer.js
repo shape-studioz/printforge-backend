@@ -11,7 +11,13 @@ import { OfferStatus, RequestStatus } from '../../../domain/constants/print-requ
 import { AuditAction } from '../../common/audit/audit-action.js';
 import { printRequestMapper } from '../../mappers/index.js';
 
-export function makeAcceptOffer({ printRequestRepository, auditRepository, transaction }) {
+export function makeAcceptOffer({
+  printRequestRepository,
+  auditRepository,
+  transaction,
+  openConversation = null,
+  logger = null,
+}) {
   return withDomainErrors(async function acceptOffer({ offerId, user }, context = {}) {
     const offerRow = await printRequestRepository.findOfferById(offerId);
     if (!offerRow) throw new NotFoundError('Offer');
@@ -50,8 +56,26 @@ export function makeAcceptOffer({ printRequestRepository, auditRepository, trans
       context,
     });
 
+    // The handoff from the board to a thread. Outside the transaction and never fatal:
+    // the job is awarded either way, and a messaging hiccup must not undo that. Both
+    // sides can still open the conversation themselves.
+    let conversationId = null;
+    if (openConversation) {
+      try {
+        const conversation = await openConversation({
+          createdBy: user.id,
+          participantIds: [offerRow.maker_id],
+          printRequestId: request.id,
+        });
+        conversationId = conversation?.id ?? null;
+      } catch (err) {
+        logger?.warn?.({ err, requestId: request.id }, 'could not open the conversation for an accepted offer');
+      }
+    }
+
     return {
       requestId: request.id,
+      conversationId,
       status: result?.status ?? RequestStatus.ACCEPTED,
       acceptedOfferId: offerId,
       acceptedMakerId: offerRow.maker_id,

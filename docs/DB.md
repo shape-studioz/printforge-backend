@@ -160,9 +160,28 @@ they quoted. The unique index is partial so a maker who withdrew may bid again.
 `print_requests_accepted_check` keeps `accepted_offer_id` and `accepted_maker_id` in
 step — either half alone is a row nobody can render.
 
+## Messaging (phase 8)
+
+| Table | Notes |
+|---|---|
+| `conversations` | `direct_key` — the two participant ids sorted and joined, **unique** — is what makes "message Alice" idempotent; denormalised `last_message_at` and `last_message_id` for the inbox ordering |
+| `conversation_participants` | PK `(conversation_id, user_id)` with `last_read_at` as the read marker, `muted`, and `left_at` instead of a delete |
+| `messages` | `client_message_id` unique per conversation, so a retry on a flaky connection finds the row it already wrote |
+
+The unread count is **computed** against each participant's read marker, not stored. A
+per-person counter on the hottest table in the product is the number that drifts, and
+the computation is one indexed range scan.
+
+One read marker per person per conversation, rather than a `message_reads` row per
+message per person: the only question anyone asks is "how many have I not seen".
+
+`markRead` clamps with `GREATEST`, so a receipt that arrives late cannot un-read what
+has since been seen — the read-state bug users report as "it keeps going bold again".
+
+A deleted message keeps its row with the body blanked, so the thread keeps its order
+and the read markers still point somewhere.
+
 ## Still to come
 
-Phases 8–11 add:
-`print_request_offers`, `conversations`, `conversation_participants`, `messages`,
-`notifications`, `device_tokens`, `print_logs`, `filament_spools`, `filament_usage`,
-`reports`.
+Phases 9–11 add: `notifications`, `device_tokens`, `print_logs`, `filament_spools`,
+`filament_usage`, `reports`.

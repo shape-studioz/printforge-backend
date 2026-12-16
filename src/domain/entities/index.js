@@ -10,3 +10,5 @@ export * from './comment.entity.js';
 export * from './community.entity.js';
 export * from './print-request.entity.js';
 export * from './print-offer.entity.js';
+export * from './conversation.entity.js';
+export * from './message.entity.js';

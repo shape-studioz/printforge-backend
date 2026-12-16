@@ -16,6 +16,7 @@ import { makeCommentUseCases } from './comments/index.js';
 import { makeSocialUseCases } from './social/index.js';
 import { makeCommunityUseCases } from './communities/index.js';
 import { makePrintRequestUseCases } from './print-requests/index.js';
+import { makeMessagingUseCases } from './messaging/index.js';
 
 export function makeUseCases({
   userRepository,
@@ -28,6 +29,7 @@ export function makeUseCases({
   followRepository,
   communityRepository,
   printRequestRepository,
+  conversationRepository,
   auditRepository,
   passwordService,
   tokenService,
@@ -36,6 +38,7 @@ export function makeUseCases({
   clock,
   transaction,
   googleIdentity,
+  realtime,
   logger,
   limits,
   bucketName,
@@ -47,6 +50,18 @@ export function makeUseCases({
     clock,
     limits,
     bucketName,
+    logger,
+  });
+
+  // Messaging is built before the groups that talk to it: accepting an offer opens the
+  // conversation where the job gets discussed, and that is the whole point of the
+  // handoff from the board to the thread.
+  const messaging = makeMessagingUseCases({
+    conversationRepository,
+    userRepository,
+    transaction,
+    realtime,
+    media,
     logger,
   });
 
@@ -105,6 +120,7 @@ export function makeUseCases({
       auditRepository,
       transaction,
     }),
+    messaging,
     printRequests: makePrintRequestUseCases({
       printRequestRepository,
       catalogRepository,
@@ -112,6 +128,8 @@ export function makeUseCases({
       auditRepository,
       transaction,
       media,
+      openConversation: messaging.openConversation,
+      logger,
     }),
     social: makeSocialUseCases({
       followRepository,
@@ -135,4 +153,5 @@ export {
   makeSocialUseCases,
   makeCommunityUseCases,
   makePrintRequestUseCases,
+  makeMessagingUseCases,
 };
