@@ -1,3 +1,54 @@
+# Object storage setup
+
+Two providers sit behind one port. `STORAGE_PROVIDER` picks which:
+
+| | `neon` (default) | `gcs` |
+|---|---|---|
+| Account | the Neon project you already have | a GCP project with billing |
+| Region | `ap-southeast-1`, beside the database | wherever you make the bucket |
+| Free | 5 GB storage, 5 GB egress per project | 5 GB in US regions only |
+| CDN | none — put Cloudflare in front | Cloud CDN |
+| Size cap at the edge | no (see below) | yes |
+
+Switching is one environment variable. Nothing above `StorageServicePort` changes,
+which is the whole reason the port exists.
+
+## Neon Object Storage
+
+The bucket is declared in `neon.ts` and created by `neon deploy`:
+
+```typescript
+buckets: { media: { access: "public_read" } }
+```
+
+`neon deploy` and `neon env pull` write `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`,
+`AWS_ENDPOINT_URL_S3` and `AWS_REGION` into `.env`. They are AWS-standard names on
+purpose, so any S3 client finds them.
+
+```
+STORAGE_PROVIDER=neon
+NEON_BUCKET=media
+```
+
+**Careful: `neon deploy` rewrites `DATABASE_URL` too**, back to the branch's default
+database (`neondb`). This project keeps its schema in a database called `printforge`,
+so re-point it after any deploy or pull:
+
+```bash
+npm run neon:env      # pulls, then puts the database name back
+```
+
+Two things differ from GCS and are worth knowing:
+
+- **No edge size cap.** S3 presigned PUTs have no equivalent of
+  `x-goog-content-length-range`, so an oversized upload is caught at commit rather than
+  refused mid-flight. The guarantee survives — commit re-reads the object's real size
+  and refuses a mismatch, and the sweeper removes anything never committed — but an
+  oversized file occupies the bucket for up to a day first.
+- **No CDN.** Every read is egress against the project's 5 GB monthly allowance, which
+  is shared with the database. Put Cloudflare in front of `STORAGE_PUBLIC_BASE_URL`
+  before serving real traffic.
+
 # Google Cloud Storage setup
 
 Uploads go **straight from the phone to GCS** with a V4 signed PUT. The API signs the
@@ -117,16 +168,21 @@ gcloud iam service-accounts keys create ./gcp-key.json --iam-account=$SA
 ## Environment
 
 ```
+STORAGE_PROVIDER=gcs
 GCS_PROJECT_ID=your-gcp-project
 GCS_BUCKET=printforge-media
-GCS_PUBLIC_BASE_URL=https://cdn.printforge.app        # or https://storage.googleapis.com/printforge-media
-GCS_SIGNED_URL_TTL_SECONDS=900
-GCS_MAX_IMAGE_BYTES=10485760
-GCS_MAX_VIDEO_BYTES=104857600
+STORAGE_PUBLIC_BASE_URL=https://cdn.printforge.app    # or https://storage.googleapis.com/printforge-media
+STORAGE_SIGNED_URL_TTL_SECONDS=900
+STORAGE_MAX_IMAGE_BYTES=10485760
+STORAGE_MAX_VIDEO_BYTES=104857600
 GOOGLE_APPLICATION_CREDENTIALS=/secrets/gcp-key.json  # unset on GCP
 ```
 
-With `GCS_BUCKET` empty the API still boots and every non-media endpoint works; media
+The limits are `STORAGE_*` rather than `GCS_*` because they are the product's rules and
+hold whichever store is behind them. The old `GCS_*` names still work when
+`STORAGE_PROVIDER=gcs`.
+
+With the chosen provider unconfigured the API still boots and every non-media endpoint works; media
 endpoints answer `503 STORAGE_NOT_CONFIGURED`. That is deliberate, so local development
 does not need a GCP project.
 

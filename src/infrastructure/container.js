@@ -42,6 +42,7 @@ import {
   makePostgresBlockRepository,
   makePostgresTransactionService,
   makeGcsStorageService,
+  makeNeonStorageService,
   makeConsoleMailerService,
   makeSmtpMailerService,
   makeJwtTokenService,
@@ -99,7 +100,11 @@ export function createContainer({ overrides = {} } = {}) {
   const blockRepository = overrides.blockRepository ?? makePostgresBlockRepository();
 
   const transaction = overrides.transaction ?? makePostgresTransactionService();
-  const storage = overrides.storage ?? makeGcsStorageService();
+  // The one place that decides which object store is behind `StorageServicePort`.
+  // Everything above this line asks for a signed upload and does not care who signs it.
+  const storage =
+    overrides.storage ??
+    (config.storage.provider === 'gcs' ? makeGcsStorageService() : makeNeonStorageService());
   const mailer = overrides.mailer ?? chooseMailer(config.mail.transport);
   const tokenService = overrides.tokenService ?? makeJwtTokenService();
   const passwordService = overrides.passwordService ?? makeArgon2PasswordService();

@@ -47,12 +47,29 @@ const envSchema = z.object({
   JWT_ISSUER: z.string().default('printforge'),
   GOOGLE_CLIENT_IDS: csv,
 
+  // Which object store backs media. The limits below are the product's rules and apply
+  // whichever one is chosen; only the credentials differ.
+  STORAGE_PROVIDER: z.enum(['neon', 'gcs']).default('neon'),
+  STORAGE_SIGNED_URL_TTL_SECONDS: z.coerce.number().int().positive().default(900),
+  STORAGE_MAX_IMAGE_BYTES: z.coerce.number().int().positive().default(10 * 1024 * 1024),
+  STORAGE_MAX_VIDEO_BYTES: z.coerce.number().int().positive().default(100 * 1024 * 1024),
+  STORAGE_PUBLIC_BASE_URL: z.string().default(''),
+
+  // Neon Object Storage. `neon deploy` writes the AWS_* names; they are AWS-standard on
+  // purpose, so any S3 client picks them up.
+  NEON_BUCKET: z.string().default(''),
+  AWS_ENDPOINT_URL_S3: z.string().default(''),
+  AWS_REGION: z.string().default(''),
+  AWS_ACCESS_KEY_ID: z.string().default(''),
+  AWS_SECRET_ACCESS_KEY: z.string().default(''),
+
   GCS_PROJECT_ID: z.string().default(''),
   GCS_BUCKET: z.string().default(''),
+  // Kept as fallbacks so an existing .env keeps working after the rename.
   GCS_PUBLIC_BASE_URL: z.string().default(''),
-  GCS_SIGNED_URL_TTL_SECONDS: z.coerce.number().int().positive().default(900),
-  GCS_MAX_IMAGE_BYTES: z.coerce.number().int().positive().default(10 * 1024 * 1024),
-  GCS_MAX_VIDEO_BYTES: z.coerce.number().int().positive().default(100 * 1024 * 1024),
+  GCS_SIGNED_URL_TTL_SECONDS: z.coerce.number().int().positive().optional(),
+  GCS_MAX_IMAGE_BYTES: z.coerce.number().int().positive().optional(),
+  GCS_MAX_VIDEO_BYTES: z.coerce.number().int().positive().optional(),
 
   MAIL_FROM: z.string().default('no-reply@printforge.app'),
   MAIL_TRANSPORT: z.enum(['console', 'smtp']).default('console'),
@@ -103,14 +120,46 @@ export const config = Object.freeze({
   },
 
   storage: {
-    projectId: env.GCS_PROJECT_ID,
-    bucket: env.GCS_BUCKET,
-    publicBaseUrl: env.GCS_PUBLIC_BASE_URL,
-    signedUrlTtlSeconds: env.GCS_SIGNED_URL_TTL_SECONDS,
-    maxImageBytes: env.GCS_MAX_IMAGE_BYTES,
-    maxVideoBytes: env.GCS_MAX_VIDEO_BYTES,
+    provider: env.STORAGE_PROVIDER,
+
+    // One set of limits, read by the media use cases and the entity, whichever store is
+    // behind them. A file that is too big is too big for reasons about the product, not
+    // about the vendor.
+    signedUrlTtlSeconds: env.STORAGE_SIGNED_URL_TTL_SECONDS ?? env.GCS_SIGNED_URL_TTL_SECONDS ?? 900,
+    maxImageBytes: env.STORAGE_MAX_IMAGE_BYTES ?? env.GCS_MAX_IMAGE_BYTES ?? 10 * 1024 * 1024,
+    maxVideoBytes: env.STORAGE_MAX_VIDEO_BYTES ?? env.GCS_MAX_VIDEO_BYTES ?? 100 * 1024 * 1024,
+    // The GCS fallbacks exist so an .env written before the rename keeps working, but
+    // only while GCS is the provider: inheriting a storage.googleapis.com base while
+    // serving from Neon would hand out URLs for objects that are not there.
+    publicBaseUrl:
+      env.STORAGE_PUBLIC_BASE_URL ||
+      (env.STORAGE_PROVIDER === 'gcs' ? env.GCS_PUBLIC_BASE_URL : ''),
+
+    neon: {
+      bucket: env.NEON_BUCKET,
+      endpoint: env.AWS_ENDPOINT_URL_S3,
+      region: env.AWS_REGION,
+      accessKeyId: env.AWS_ACCESS_KEY_ID,
+      secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
+    },
+
+    gcs: {
+      projectId: env.GCS_PROJECT_ID,
+      bucket: env.GCS_BUCKET,
+    },
+
+    // Configured means "the chosen provider has what it needs". Unconfigured is not an
+    // error: the API boots and every endpoint that is not media works, which is what
+    // local development without a cloud account needs.
     get enabled() {
-      return Boolean(env.GCS_BUCKET);
+      return env.STORAGE_PROVIDER === 'neon'
+        ? Boolean(env.NEON_BUCKET && env.AWS_ENDPOINT_URL_S3 && env.AWS_ACCESS_KEY_ID)
+        : Boolean(env.GCS_BUCKET);
+    },
+
+    /** The bucket name of whichever provider is active, for logs and public URLs. */
+    get bucket() {
+      return env.STORAGE_PROVIDER === 'neon' ? env.NEON_BUCKET : env.GCS_BUCKET;
     },
   },
 
