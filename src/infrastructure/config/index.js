@@ -7,6 +7,15 @@
 import { z } from 'zod';
 import dotenv from 'dotenv';
 
+/**
+ * `.env.test` wins under NODE_ENV=test, when it exists.
+ *
+ * The suite truncates and rewrites rows, so it must never be one stray `DATABASE_URL`
+ * away from doing that to the deployed database. Keeping the test connection in its own
+ * file makes the dangerous case the one you have to set up on purpose, rather than the
+ * one you get by forgetting.
+ */
+if (process.env.NODE_ENV === 'test') dotenv.config({ path: '.env.test', quiet: true });
 dotenv.config({ quiet: true });
 
 const bool = z
