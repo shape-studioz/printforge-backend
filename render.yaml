@@ -1,0 +1,75 @@
+# Render blueprint — free tier.
+#
+# The free web service sleeps after 15 minutes without traffic and cold-starts in
+# ~1 minute on the next request. Postgres and media stay on Neon, so nothing here
+# stores state: the container is disposable and migrations run at boot.
+services:
+  - type: web
+    name: printforge-backend
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    # /health answers without touching postgres, so a sleeping database never makes
+    # Render think the process is dead. /health/ready is the one that checks the pool.
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      # Render injects PORT; config reads it. Do not set it here.
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      # Empty means same-origin only. The Android client is not a browser, so it
+      # sends no Origin and is unaffected.
+      - key: CORS_ORIGINS
+        value: ""
+
+      # Neon pooled connection string, with ?sslmode=require.
+      - key: DATABASE_URL
+        sync: false
+      - key: PGSSL
+        value: "true"
+      # Free Neon compute is small and the free Render instance is one container.
+      - key: PG_POOL_MAX
+        value: "5"
+
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_ISSUER
+        value: printforge
+      - key: GOOGLE_CLIENT_IDS
+        sync: false
+
+      - key: STORAGE_PROVIDER
+        value: neon
+      - key: NEON_BUCKET
+        value: media
+      # Written by `neon deploy` into .env — copy the four AWS_* values across.
+      - key: AWS_ENDPOINT_URL_S3
+        sync: false
+      - key: AWS_REGION
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: STORAGE_PUBLIC_BASE_URL
+        sync: false
+
+      - key: MAIL_FROM
+        value: no-reply@printforge.app
+      - key: MAIL_TRANSPORT
+        value: console
+
+      # Unset, pushes go to the console adapter and nothing is sent.
+      - key: FCM_PROJECT_ID
+        sync: false
+      - key: FCM_CREDENTIALS_FILE
+        sync: false
