@@ -8,7 +8,8 @@ services:
     name: printforge-backend
     runtime: node
     plan: free
-    region: oregon
+    # Neon lives in ap-southeast-1; a US region would add ~200ms to every query.
+    region: singapore
     branch: main
     buildCommand: npm ci
     startCommand: npm start
