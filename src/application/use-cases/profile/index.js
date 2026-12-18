@@ -21,6 +21,8 @@ export function makeProfileUseCases({
   catalogRepository,
   sessionRepository,
   auditRepository,
+  mediaRepository,
+  storage,
   transaction,
 }) {
   const listOwnedPrinters = makeListOwnedPrinters({ userRepository });
@@ -28,7 +30,7 @@ export function makeProfileUseCases({
   return {
     getMyProfile: makeGetMyProfile({ userRepository }),
     getPublicProfile: makeGetPublicProfile({ userRepository }),
-    updateProfile: makeUpdateProfile({ userRepository, auditRepository }),
+    updateProfile: makeUpdateProfile({ userRepository, auditRepository, mediaRepository, storage }),
     setOnboardingStep: makeSetOnboardingStep({ userRepository }),
     completeOnboarding: makeCompleteOnboarding({ userRepository }),
     deleteAccount: makeDeleteAccount({ userRepository, sessionRepository, auditRepository, transaction }),
