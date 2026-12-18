@@ -106,6 +106,8 @@ export function makeUseCases({
       catalogRepository,
       sessionRepository,
       auditRepository,
+      mediaRepository,
+      storage,
       transaction,
     }),
     catalog: makeCatalogUseCases({ catalogRepository }),
