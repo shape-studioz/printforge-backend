@@ -8,6 +8,7 @@ export * from './postgres/repositories/index.js';
 export { makePostgresTransactionService } from './postgres/postgres-transaction.service.js';
 export { makeGcsStorageService } from './gcs/gcs-storage.service.js';
 export { makeNeonStorageService } from './neon-storage/neon-storage.service.js';
+export { makeR2StorageService } from './r2-storage/r2-storage.service.js';
 export { makeConsoleMailerService } from './mail/console-mailer.service.js';
 export { makeSmtpMailerService } from './mail/smtp-mailer.service.js';
 export { makeJwtTokenService } from './jwt/jwt-token.service.js';

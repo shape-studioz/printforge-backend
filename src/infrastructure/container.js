@@ -43,6 +43,7 @@ import {
   makePostgresTransactionService,
   makeGcsStorageService,
   makeNeonStorageService,
+  makeR2StorageService,
   makeConsoleMailerService,
   makeSmtpMailerService,
   makeJwtTokenService,
@@ -66,6 +67,18 @@ import {
 } from './http/middleware/index.js';
 
 /** Which mail adapter the configured transport means. */
+function chooseStorage(provider) {
+  switch (provider) {
+    case 'r2':
+      return makeR2StorageService();
+    case 'gcs':
+      return makeGcsStorageService();
+    case 'neon':
+    default:
+      return makeNeonStorageService();
+  }
+}
+
 function chooseMailer(transport) {
   switch (transport) {
     case 'smtp':
@@ -104,7 +117,7 @@ export function createContainer({ overrides = {} } = {}) {
   // Everything above this line asks for a signed upload and does not care who signs it.
   const storage =
     overrides.storage ??
-    (config.storage.provider === 'gcs' ? makeGcsStorageService() : makeNeonStorageService());
+    chooseStorage(config.storage.provider);
   const mailer = overrides.mailer ?? chooseMailer(config.mail.transport);
   const tokenService = overrides.tokenService ?? makeJwtTokenService();
   const passwordService = overrides.passwordService ?? makeArgon2PasswordService();

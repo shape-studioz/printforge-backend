@@ -1,17 +1,61 @@
 # Object storage setup
 
-Two providers sit behind one port. `STORAGE_PROVIDER` picks which:
+Three providers sit behind one port. `STORAGE_PROVIDER` picks which:
 
-| | `neon` (default) | `gcs` |
-|---|---|---|
-| Account | the Neon project you already have | a GCP project with billing |
-| Region | `ap-southeast-1`, beside the database | wherever you make the bucket |
-| Free | 5 GB storage, 5 GB egress per project | 5 GB in US regions only |
-| CDN | none — put Cloudflare in front | Cloud CDN |
-| Size cap at the edge | no (see below) | yes |
+| | `r2` | `neon` (code default) | `gcs` |
+|---|---|---|---|
+| Account | a Cloudflare account | the Neon project you already have | a GCP project with billing |
+| Region | automatic | `ap-southeast-1`, beside the database | wherever you make the bucket |
+| Free | 10 GB storage, egress always free | 5 GB storage, 5 GB egress per project | 5 GB in US regions only |
+| CDN | Cloudflare, via the public domain | none — put Cloudflare in front | Cloud CDN |
+| Size cap at the edge | no (see below) | no (see below) | yes |
 
 Switching is one environment variable. Nothing above `StorageServicePort` changes,
 which is the whole reason the port exists.
+
+## Cloudflare R2
+
+R2 speaks S3, so the adapter is the AWS SDK pointed at
+`https://<account id>.r2.cloudflarestorage.com` with region `auto`.
+
+### In the Cloudflare dashboard
+
+1. **R2 → Create bucket**, e.g. `printforge-media`. Location: automatic.
+2. **Account ID**: shown on the R2 overview page (right-hand panel). → `R2_ACCOUNT_ID`
+3. **R2 → Manage R2 API Tokens → Create API token**. Permission *Object Read & Write*,
+   scoped to that one bucket. Cloudflare shows the **Access Key ID** and **Secret Access
+   Key** once, copy both. → `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+   (the token value itself is not used.)
+4. **Bucket → Settings → Public access**. Either enable the *r2.dev subdomain*
+   (`https://pub-<hash>.r2.dev`: rate-limited, for development) or connect a
+   **custom domain** on a zone in your account (`https://media.example.com`: cached by
+   Cloudflare's CDN, use this in production). → `R2_PUBLIC_BASE_URL`
+5. CORS is not needed for the Android app, which is not a browser. Add a CORS policy
+   allowing `PUT` only if a web client will upload directly.
+
+### Environment
+
+```
+STORAGE_PROVIDER=r2
+R2_ACCOUNT_ID=<32-hex account id>
+R2_BUCKET=printforge-media
+R2_ACCESS_KEY_ID=<access key id>
+R2_SECRET_ACCESS_KEY=<secret access key>
+R2_PUBLIC_BASE_URL=https://pub-xxxxxxxx.r2.dev
+# R2_ENDPOINT=https://<account id>.eu.r2.cloudflarestorage.com   # EU jurisdiction buckets only
+```
+
+`STORAGE_PUBLIC_BASE_URL`, when set, overrides `R2_PUBLIC_BASE_URL`. Without either,
+media endpoints answer `503 STORAGE_NOT_CONFIGURED`: the S3 endpoint does not serve
+anonymous reads, so the API would otherwise hand out URLs that do not load.
+
+Check with `GET /health/ready`: `checks.storage` should be
+`{ "status": "configured", "bucket": "printforge-media" }`.
+
+Switching providers does not move existing objects. Media URLs are built from each
+row's `object_path` at read time, so after a switch every existing asset points at the
+new bucket: copy old objects across with the same keys (e.g. `rclone copy`) or they will
+404. A profile photo URL already saved on a user keeps its old host until re-uploaded.
 
 ## Neon Object Storage
 

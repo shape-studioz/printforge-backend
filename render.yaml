@@ -48,20 +48,19 @@ services:
       - key: GOOGLE_CLIENT_IDS
         sync: false
 
+      # Media on Cloudflare R2 (no egress fees). See docs/STORAGE.md.
       - key: STORAGE_PROVIDER
-        value: neon
-      - key: NEON_BUCKET
-        value: media
-      # Written by `neon deploy` into .env — copy the four AWS_* values across.
-      - key: AWS_ENDPOINT_URL_S3
+        value: r2
+      - key: R2_ACCOUNT_ID
         sync: false
-      - key: AWS_REGION
+      - key: R2_BUCKET
         sync: false
-      - key: AWS_ACCESS_KEY_ID
+      - key: R2_ACCESS_KEY_ID
         sync: false
-      - key: AWS_SECRET_ACCESS_KEY
+      - key: R2_SECRET_ACCESS_KEY
         sync: false
-      - key: STORAGE_PUBLIC_BASE_URL
+      # https://pub-<hash>.r2.dev or a custom domain such as https://media.example.com
+      - key: R2_PUBLIC_BASE_URL
         sync: false
 
       - key: MAIL_FROM

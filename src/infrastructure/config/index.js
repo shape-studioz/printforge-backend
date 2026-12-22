@@ -49,7 +49,7 @@ const envSchema = z.object({
 
   // Which object store backs media. The limits below are the product's rules and apply
   // whichever one is chosen; only the credentials differ.
-  STORAGE_PROVIDER: z.enum(['neon', 'gcs']).default('neon'),
+  STORAGE_PROVIDER: z.enum(['neon', 'gcs', 'r2']).default('neon'),
   STORAGE_SIGNED_URL_TTL_SECONDS: z.coerce.number().int().positive().default(900),
   STORAGE_MAX_IMAGE_BYTES: z.coerce.number().int().positive().default(10 * 1024 * 1024),
   STORAGE_MAX_VIDEO_BYTES: z.coerce.number().int().positive().default(100 * 1024 * 1024),
@@ -62,6 +62,15 @@ const envSchema = z.object({
   AWS_REGION: z.string().default(''),
   AWS_ACCESS_KEY_ID: z.string().default(''),
   AWS_SECRET_ACCESS_KEY: z.string().default(''),
+
+  // Cloudflare R2. The endpoint is derived from the account id unless given outright;
+  // the public base is the bucket's r2.dev subdomain or a custom domain on it.
+  R2_ACCOUNT_ID: z.string().default(''),
+  R2_ENDPOINT: z.string().default(''),
+  R2_BUCKET: z.string().default(''),
+  R2_ACCESS_KEY_ID: z.string().default(''),
+  R2_SECRET_ACCESS_KEY: z.string().default(''),
+  R2_PUBLIC_BASE_URL: z.string().default(''),
 
   GCS_PROJECT_ID: z.string().default(''),
   GCS_BUCKET: z.string().default(''),
@@ -133,7 +142,8 @@ export const config = Object.freeze({
     // serving from Neon would hand out URLs for objects that are not there.
     publicBaseUrl:
       env.STORAGE_PUBLIC_BASE_URL ||
-      (env.STORAGE_PROVIDER === 'gcs' ? env.GCS_PUBLIC_BASE_URL : ''),
+      (env.STORAGE_PROVIDER === 'gcs' ? env.GCS_PUBLIC_BASE_URL : '') ||
+      (env.STORAGE_PROVIDER === 'r2' ? env.R2_PUBLIC_BASE_URL : ''),
 
     neon: {
       bucket: env.NEON_BUCKET,
@@ -141,6 +151,15 @@ export const config = Object.freeze({
       region: env.AWS_REGION,
       accessKeyId: env.AWS_ACCESS_KEY_ID,
       secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
+    },
+
+    r2: {
+      bucket: env.R2_BUCKET,
+      endpoint:
+        env.R2_ENDPOINT ||
+        (env.R2_ACCOUNT_ID ? `https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com` : ''),
+      accessKeyId: env.R2_ACCESS_KEY_ID,
+      secretAccessKey: env.R2_SECRET_ACCESS_KEY,
     },
 
     gcs: {
@@ -152,14 +171,29 @@ export const config = Object.freeze({
     // error: the API boots and every endpoint that is not media works, which is what
     // local development without a cloud account needs.
     get enabled() {
-      return env.STORAGE_PROVIDER === 'neon'
-        ? Boolean(env.NEON_BUCKET && env.AWS_ENDPOINT_URL_S3 && env.AWS_ACCESS_KEY_ID)
-        : Boolean(env.GCS_BUCKET);
+      switch (env.STORAGE_PROVIDER) {
+        case 'neon':
+          return Boolean(env.NEON_BUCKET && env.AWS_ENDPOINT_URL_S3 && env.AWS_ACCESS_KEY_ID);
+        case 'r2':
+          // R2's S3 endpoint does not serve anonymous reads, so without a public base the
+          // URLs handed to clients would not load: that is not a working configuration.
+          return Boolean(
+            env.R2_BUCKET &&
+              (env.R2_ENDPOINT || env.R2_ACCOUNT_ID) &&
+              env.R2_ACCESS_KEY_ID &&
+              env.R2_SECRET_ACCESS_KEY &&
+              (env.STORAGE_PUBLIC_BASE_URL || env.R2_PUBLIC_BASE_URL),
+          );
+        default:
+          return Boolean(env.GCS_BUCKET);
+      }
     },
 
     /** The bucket name of whichever provider is active, for logs and public URLs. */
     get bucket() {
-      return env.STORAGE_PROVIDER === 'neon' ? env.NEON_BUCKET : env.GCS_BUCKET;
+      if (env.STORAGE_PROVIDER === 'neon') return env.NEON_BUCKET;
+      if (env.STORAGE_PROVIDER === 'r2') return env.R2_BUCKET;
+      return env.GCS_BUCKET;
     },
   },
 
