@@ -9,7 +9,7 @@ import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { buildPage } from '../../common/pagination/keyset-cursor.js';
 import { postMapper } from '../../mappers/index.js';
 
-export function makeListPosts({ postRepository }) {
+export function makeListPosts({ postRepository, publicUrl }) {
   return withDomainErrors(async function listPosts(filter = {}) {
     const limit = filter.limit ?? 20;
     const rows = await postRepository.list({ ...filter, limit: limit + 1 });
@@ -21,7 +21,7 @@ export function makeListPosts({ postRepository }) {
     );
 
     return {
-      items: items.map((row) => postMapper.toApiPostCard(row, { viewerId: filter.viewerId })),
+      items: items.map((row) => postMapper.toApiPostCard(row, { viewerId: filter.viewerId, publicUrl })),
       nextCursor,
     };
   });

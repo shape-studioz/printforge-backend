@@ -9,9 +9,9 @@
 import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { postMapper } from '../../mappers/index.js';
 
-export function makeListFixes({ postRepository }) {
+export function makeListFixes({ postRepository, publicUrl }) {
   return withDomainErrors(async function listFixes({ group, printerId, symptomId, limit = 20, viewerId = null }) {
     const rows = await postRepository.listFixes({ group, printerId, symptomId, limit, viewerId });
-    return rows.map((row) => postMapper.toApiFix(row, { viewerId }));
+    return rows.map((row) => postMapper.toApiFix(row, { viewerId, publicUrl }));
   });
 }

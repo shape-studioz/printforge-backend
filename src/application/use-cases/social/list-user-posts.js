@@ -10,7 +10,7 @@ import { buildPage } from '../../common/pagination/keyset-cursor.js';
 import { PostType } from '../../../domain/constants/post.js';
 import { postMapper, answerMapper } from '../../mappers/index.js';
 
-export function makeListUserPosts({ postRepository, answerRepository }) {
+export function makeListUserPosts({ postRepository, answerRepository, publicUrl }) {
   return withDomainErrors(async function listUserPosts({
     userId,
     tab = 'posts',
@@ -33,6 +33,6 @@ export function makeListUserPosts({ postRepository, answerRepository }) {
       cursor,
     });
     const { items, nextCursor } = buildPage(rows, limit, (row) => ({ createdAt: row.created_at, id: row.id }));
-    return { items: items.map((row) => postMapper.toApiPostCard(row, { viewerId })), nextCursor };
+    return { items: items.map((row) => postMapper.toApiPostCard(row, { viewerId, publicUrl })), nextCursor };
   });
 }

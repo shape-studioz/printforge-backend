@@ -18,6 +18,7 @@ export function makeCommunityUseCases({
   auditRepository,
   transaction,
   notify,
+  publicUrl,
 }) {
   return {
     createCommunity: makeCreateCommunity({ communityRepository, auditRepository, transaction }),
@@ -30,6 +31,6 @@ export function makeCommunityUseCases({
     leaveCommunity: makeLeaveCommunity({ communityRepository, transaction }),
     listMembers: makeListMembers({ communityRepository }),
     setMembership: makeSetMembership({ communityRepository, auditRepository, transaction, notify }),
-    listCommunityPosts: makeListCommunityPosts({ communityRepository, postRepository }),
+    listCommunityPosts: makeListCommunityPosts({ communityRepository, postRepository, publicUrl }),
   };
 }

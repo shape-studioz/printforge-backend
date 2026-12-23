@@ -31,7 +31,9 @@ const POST_SELECT = `
   pm.tech         AS printer_tech,
   mat.name        AS material_name,
   sym.label       AS symptom_label,
-  sym.group_name  AS symptom_group
+  sym.group_name  AS symptom_group,
+  cover.object_path  AS cover_object_path,
+  cover.content_type AS cover_content_type
 `;
 
 const POST_JOINS = `
@@ -40,6 +42,16 @@ const POST_JOINS = `
   LEFT JOIN public.printer_models pm ON pm.id = p.printer_id
   LEFT JOIN public.materials mat     ON mat.id = p.material_id
   LEFT JOIN public.symptoms sym      ON sym.id = p.symptom_id
+  LEFT JOIN LATERAL (
+    -- The card's picture: the first committed attachment, so a feed draws the post's
+    -- own photo without a second request per card. One row per post at most, so this
+    -- never multiplies the listing; it reads media_assets_entity_type_entity_id_idx.
+    SELECT ma.object_path, ma.content_type
+      FROM public.media_assets ma
+     WHERE ma.entity_type = 'post' AND ma.entity_id = p.id AND ma.status = 'committed'
+     ORDER BY ma.created_at ASC, ma.id ASC
+     LIMIT 1
+  ) cover ON TRUE
 `;
 
 /**

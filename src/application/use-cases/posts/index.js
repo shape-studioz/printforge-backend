@@ -36,8 +36,8 @@ export function makePostUseCases({
       listEntityMedia: media.listEntityMedia,
     }),
     getPost: makeGetPost({ postRepository, listEntityMedia: media.listEntityMedia }),
-    listPosts: makeListPosts({ postRepository }),
-    getMyFeed: makeGetMyFeed({ postRepository }),
+    listPosts: makeListPosts({ postRepository, publicUrl: media.publicUrl }),
+    getMyFeed: makeGetMyFeed({ postRepository, publicUrl: media.publicUrl }),
     updatePost: makeUpdatePost({ postRepository, clock, listEntityMedia: media.listEntityMedia }),
     deletePost: makeDeletePost({
       postRepository,
@@ -52,9 +52,9 @@ export function makePostUseCases({
     setPostSave: makeSetPostSave({ postRepository, transaction }),
     recordPostView: makeRecordPostView({ postRepository, transaction }),
 
-    listSavedPosts: makeListSavedPosts({ postRepository }),
+    listSavedPosts: makeListSavedPosts({ postRepository, publicUrl: media.publicUrl }),
     listMyActivity: makeListMyActivity({ postRepository }),
-    listFixes: makeListFixes({ postRepository }),
+    listFixes: makeListFixes({ postRepository, publicUrl: media.publicUrl }),
     findSimilarSolved: makeFindSimilarSolved({ postRepository }),
     listTrendingTags: makeListTrendingTags({ postRepository }),
   };

@@ -11,7 +11,7 @@ import { assertCanRead } from '../../../domain/entities/community.entity.js';
 import { buildPage } from '../../common/pagination/keyset-cursor.js';
 import { communityMapper, postMapper } from '../../mappers/index.js';
 
-export function makeListCommunityPosts({ communityRepository, postRepository }) {
+export function makeListCommunityPosts({ communityRepository, postRepository, publicUrl }) {
   return withDomainErrors(async function listCommunityPosts({
     communityId,
     user = null,
@@ -36,6 +36,6 @@ export function makeListCommunityPosts({ communityRepository, postRepository }) 
     const { items, nextCursor } = buildPage(rows, limit, (r) =>
       sort === 'top' ? { score: r.score, createdAt: r.created_at, id: r.id } : { createdAt: r.created_at, id: r.id },
     );
-    return { items: items.map((r) => postMapper.toApiPostCard(r, { viewerId })), nextCursor };
+    return { items: items.map((r) => postMapper.toApiPostCard(r, { viewerId, publicUrl })), nextCursor };
   });
 }

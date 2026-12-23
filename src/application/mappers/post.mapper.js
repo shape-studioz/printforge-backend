@@ -11,6 +11,7 @@
  * crossed the network, on a phone, probably on mobile data.
  */
 import { makePost } from '../../domain/entities/post.entity.js';
+import { isVideoType } from '../../domain/constants/media.js';
 
 const CARD_EXCERPT = 280;
 
@@ -93,7 +94,22 @@ function toApiViewer(row, viewerId) {
   };
 }
 
-export function toApiPostCard(row, { viewerId = null } = {}) {
+/**
+ * The card's picture, or null when the post has none.
+ *
+ * `publicUrl` is the storage adapter's URL builder, handed down for the same reason the
+ * media mapper takes it: this layer must not know which bucket the bytes live in.
+ */
+function toApiCover(row, publicUrl) {
+  if (!row.cover_object_path || !publicUrl) return null;
+  return {
+    url: publicUrl(row.cover_object_path),
+    contentType: row.cover_content_type,
+    isVideo: isVideoType(row.cover_content_type),
+  };
+}
+
+export function toApiPostCard(row, { viewerId = null, publicUrl = null } = {}) {
   if (!row) return null;
   const body = row.body ?? '';
   return {
@@ -109,6 +125,7 @@ export function toApiPostCard(row, { viewerId = null } = {}) {
     context: toApiContext(row),
     counts: toApiCounts(row),
     communityId: row.community_id ?? null,
+    cover: toApiCover(row, publicUrl),
     viewer: toApiViewer(row, viewerId),
     // Always ISO-8601 UTC. The client renders "2 h ago"; the server never sends a
     // display string, because "Just now" cached for an hour is how the app looks broken.
@@ -148,9 +165,9 @@ export function toApiPost(row, { viewerId = null, media = [] } = {}) {
  * The whole point of the screen is reading the fix without opening the thread, so the
  * answer body travels with the card.
  */
-export function toApiFix(row, { viewerId = null } = {}) {
+export function toApiFix(row, { viewerId = null, publicUrl = null } = {}) {
   return {
-    post: toApiPostCard(row, { viewerId }),
+    post: toApiPostCard(row, { viewerId, publicUrl }),
     fix: {
       id: row.fix_answer_id,
       body: row.fix_body,

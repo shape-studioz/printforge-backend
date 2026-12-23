@@ -149,6 +149,7 @@ export function makeUseCases({
       auditRepository,
       transaction,
       notify,
+      publicUrl: media.publicUrl,
     }),
     notifications,
     messaging,
@@ -191,6 +192,7 @@ export function makeUseCases({
       auditRepository,
       transaction,
       notify,
+      publicUrl: media.publicUrl,
     }),
   };
 }
