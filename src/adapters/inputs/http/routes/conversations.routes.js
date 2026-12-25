@@ -20,6 +20,14 @@ export function makeConversationRoutes({ controllers, middleware, callback }) {
   // Before `/:conversationId`, which would read "unread" and "messages" as ids.
   router.get('/unread', callback(controllers.unread));
 
+  // PUT: opening the room twice is the same room, and the same seat in it.
+  router.put(
+    '/community/:communityId',
+    limiters.write,
+    validate({ params: validator.communityIdParam }),
+    callback(controllers.openCommunity),
+  );
+
   router.delete(
     '/messages/:messageId',
     validate({ params: validator.messageIdParam }),

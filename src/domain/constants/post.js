@@ -19,6 +19,18 @@ export const PostStatus = Object.freeze({
 export const POST_TYPES = Object.values(PostType);
 export const POST_STATUSES = Object.values(PostStatus);
 
+/**
+ * Who a post is for. `private` is the author alone. A private account narrows `public`
+ * to its followers, so the author never has to go back and edit old posts.
+ */
+export const PostVisibility = Object.freeze({
+  PUBLIC: 'public',
+  FOLLOWERS: 'followers',
+  PRIVATE: 'private',
+});
+
+export const POST_VISIBILITIES = Object.values(PostVisibility);
+
 /** How a listing is ordered. `TOP` is engagement-weighted, `RECENT` is the feed default. */
 export const PostSort = Object.freeze({
   RECENT: 'recent',

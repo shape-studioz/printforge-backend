@@ -13,6 +13,8 @@ export const NotificationType = Object.freeze({
   COMMENT_REPLY: 'comment.reply',
   POST_LIKED: 'post.liked',
   NEW_FOLLOWER: 'user.followed',
+  FOLLOW_REQUEST: 'user.follow_request',
+  FOLLOW_ACCEPTED: 'user.follow_accepted',
   MESSAGE_RECEIVED: 'message.received',
   OFFER_RECEIVED: 'offer.received',
   OFFER_ACCEPTED: 'offer.accepted',

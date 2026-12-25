@@ -114,6 +114,11 @@ serve one `WHERE`.
 | `post_views` | PK `(post_id, user_id, viewed_on DATE)` — re-opening a thread all afternoon counts once |
 | `follows` | `follows_not_self_check`; a self-follow is impossible rather than merely discouraged |
 | `user_blocks` | arrived here because every listing already filters on it; the endpoints come in phase 11 |
+| `follow_requests` | PK `(requester_id, target_id)`; waiting to follow a private account. Separate from `follows` so that a row there always means access |
+
+`users.is_private` and `posts.visibility` (`public`, `followers`, `private`) decide who reads a
+post. The rule is written once, in `data-access/visibility.js`, and applied at read time, so
+switching an account to private covers everything already published.
 
 The counters (`like_count`, `answer_count`, `comment_count`, `save_count`,
 `view_count`) are **maintained by the use case in the same transaction as the row they
@@ -167,6 +172,9 @@ step — either half alone is a row nobody can render.
 | `conversations` | `direct_key` — the two participant ids sorted and joined, **unique** — is what makes "message Alice" idempotent; denormalised `last_message_at` and `last_message_id` for the inbox ordering |
 | `conversation_participants` | PK `(conversation_id, user_id)` with `last_read_at` as the read marker, `muted`, and `left_at` instead of a delete |
 | `messages` | `client_message_id` unique per conversation, so a retry on a flaky connection finds the row it already wrote |
+
+`conversations.type = 'community'` is a community's own room, one per community by a partial
+unique index. Only the server creates it.
 
 The unread count is **computed** against each participant's read marker, not stored. A
 per-person counter on the hottest table in the product is the number that drifts, and

@@ -9,9 +9,12 @@
 export const ConversationType = Object.freeze({
   DIRECT: 'direct',
   GROUP: 'group',
+  /** A community's one chat room. Only the server opens it; see `open-community-chat.js`. */
+  COMMUNITY: 'community',
 });
 
-export const CONVERSATION_TYPES = Object.values(ConversationType);
+/** What a client may ask to open. */
+export const CONVERSATION_TYPES = Object.freeze([ConversationType.DIRECT, ConversationType.GROUP]);
 
 export const MessageKind = Object.freeze({
   TEXT: 'text',

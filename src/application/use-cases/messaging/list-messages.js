@@ -16,6 +16,7 @@ export function makeListMessages({ conversationRepository, listEntityMedia }) {
 
     const rows = await conversationRepository.listMessages({
       conversationId,
+      viewerId: userId,
       limit: limit + 1,
       cursor,
     });

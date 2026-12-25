@@ -1,5 +1,6 @@
 /** The messaging group's composition root. */
 import { makeOpenConversation } from './open-conversation.js';
+import { makeOpenCommunityChat } from './open-community-chat.js';
 import { makeListConversations } from './list-conversations.js';
 import { makeGetConversation } from './get-conversation.js';
 import { makeSendMessage } from './send-message.js';
@@ -12,7 +13,8 @@ import { makeCountUnread } from './count-unread.js';
 export function makeMessagingUseCases({
   conversationRepository,
   userRepository,
-  blockRepository = null,
+  blockRepository,
+  communityRepository,
   transaction,
   realtime,
   media,
@@ -26,10 +28,12 @@ export function makeMessagingUseCases({
       blockRepository,
       transaction,
     }),
+    openCommunityChat: makeOpenCommunityChat({ conversationRepository, communityRepository }),
     listConversations: makeListConversations({ conversationRepository }),
     getConversation: makeGetConversation({ conversationRepository }),
     sendMessage: makeSendMessage({
       conversationRepository,
+      blockRepository,
       transaction,
       realtime,
       attachMedia: media.attachMedia,

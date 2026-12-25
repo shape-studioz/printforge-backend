@@ -70,7 +70,7 @@ export function toApiCommunityCard(row, { viewerId = null } = {}) {
     tech: community.tech,
     avatarUrl: community.avatarUrl,
     tags: [...community.tags],
-    counts: { members: community.memberCount, posts: community.postCount },
+    counts: { members: community.memberCount, posts: community.postCount, online: row.online_count ?? 0 },
     viewer: viewerBlock(row, { viewerId, community, membership }),
   };
 }
@@ -96,7 +96,7 @@ export function toApiCommunity(row, { viewerId = null } = {}) {
     bannerUrl: community.bannerUrl,
     createdBy: community.createdBy,
     createdAt: community.createdAt,
-    counts: { members: community.memberCount, posts: community.postCount },
+    counts: { members: community.memberCount, posts: community.postCount, online: row.online_count ?? 0 },
     viewer: viewerBlock(row, { viewerId, community, membership }),
   };
 }

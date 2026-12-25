@@ -102,8 +102,8 @@ value is idempotent, so a retry after a dropped response cannot turn it back off
 | Method | Path | Notes |
 |---|---|---|
 | GET | `/v1/posts` | `?type=question\|showcase&status=open\|solved&printerId=&symptomId=&materialId=&tag=&communityId=&authorId=&q=&sort=recent\|top&limit=&cursor=` — one endpoint behind Home, both Explore tabs and search |
-| POST | `/v1/posts` | `type, title, body?, printerId?, materialId?, symptomId?, communityId?, printContext{}, tags[], tried[], mediaIds[]`. Tags are normalised server-side (`"Bed Adhesion!"` → `bed-adhesion`) and de-duplicated |
-| GET | `/v1/posts/:postId` | post + author + catalog labels + media + `viewer{liked,saved,isAuthor}`; readable signed out |
+| POST | `/v1/posts` | `type, title, body?, printerId?, materialId?, symptomId?, communityId?, printContext{}, tags[], tried[], mediaIds[], visibility?`. `visibility` is `public` (default), `followers` or `private` (only the author); a private account narrows `public` to its followers. Tags are normalised server-side (`"Bed Adhesion!"` → `bed-adhesion`) and de-duplicated |
+| GET | `/v1/posts/:postId` | post + author + catalog labels + media + `viewer{liked,saved,isAuthor}`; readable signed out. **404** when the viewer may not see it, including through its answers, comments, likes and saves |
 | PATCH | `/v1/posts/:postId` | author only; past 15 minutes the response carries `editedAt` |
 | DELETE | `/v1/posts/:postId` | author, moderator or admin; soft delete, counters and media released |
 | PUT | `/v1/posts/:postId/like` | `{ liked }` → `{ postId, liked, likes }` |
@@ -144,11 +144,13 @@ value is idempotent, so a retry after a dropped response cannot turn it back off
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/v1/users/:id` | public profile + stats + `viewer.following` |
+| GET | `/v1/users/:id` | public profile + stats + `isPrivate` + `viewer{isSelf, following, requested, blocked, canView}`; 404 if they blocked you. `canView: false` hides location and machines |
 | GET | `/v1/users/:id/posts` | `?tab=posts\|answers\|prints` — `saved` is deliberately unreachable here |
-| PUT | `/v1/users/:id/follow` | `{ following }` → `{ userId, following, followers }`; both counters move once, however many times it is tapped |
-| GET | `/v1/users/:id/followers`, `/v1/users/:id/following` | cards with the viewer's own follow state |
-| PUT | `/v1/users/:id/block` | `{ blocked, reason? }` — a toggle like follow; blocking also unfollows in **both** directions |
+| PUT | `/v1/users/:id/follow` | `{ following }` → `{ userId, following, requested, followers }`; both counters move once, however many times it is tapped. A private account answers `requested: true`; `following: false` also withdraws a request |
+| GET | `/v1/me/follow-requests` | who is waiting to follow you, newest first |
+| PUT | `/v1/me/follow-requests/:id` | `{ accept }`, where `:id` is the person asking. A decline tells nobody. Setting `isPrivate: false` on `PATCH /v1/me` accepts everyone waiting |
+| GET | `/v1/users/:id/followers`, `/v1/users/:id/following` | cards with the viewer's own follow state; 403 `PROFILE_PRIVATE` when the account is private and you do not follow it |
+| PUT | `/v1/users/:id/block` | `{ blocked, reason? }` — a toggle like follow; blocking also unfollows in **both** directions, drops waiting requests, and stops direct messages (403 `USER_BLOCKED`) |
 
 ## 9. Communities — `/v1/communities` ✅ shipped
 
@@ -158,7 +160,7 @@ nobody can discover is a room nobody joins.
 | Method | Path | Notes |
 |---|---|---|
 | GET | `/v1/communities` | `?q=&tech=&printerId=&sort=popular\|recent&limit=&cursor=` — the directory, full-text over name and description |
-| POST | `/v1/communities` | `{ name, slug?, description, visibility, joinPolicy, tech?, printerId?, tags[], rules[] }`. The slug is derived from the name when omitted, and **never changes** afterwards |
+| POST | `/v1/communities` | `{ name, slug?, description, visibility, joinPolicy, tech?, printerId?, tags[], rules[] }`. The slug is derived from the name when omitted, and **never changes** afterwards. Every community carries `counts{members, posts, online}`; online is active members seen in the last two minutes |
 | GET | `/v1/communities/mine` | the rooms you are in, most recently joined first |
 | GET | `/v1/communities/:idOrSlug` | by id or by slug — a shared link carries the slug. Always readable, so the header can offer a join button |
 | PATCH | `/v1/communities/:communityId` | staff only; the slug is not in the patch |
@@ -208,6 +210,7 @@ that a conversation exists is itself information about who is talking to whom.
 |---|---|---|
 | GET | `/v1/conversations` | the inbox, most recent activity first, each row with `counts.unread`, the last message and the other participants |
 | POST | `/v1/conversations` | `{ type, participantIds[], title?, communityId?, printRequestId? }`. A direct conversation is **deduplicated** — messaging the same person twice returns the same thread, from either side |
+| PUT | `/v1/conversations/community/:communityId` | open the community's one chat room, joining it. Members only (403 `NOT_COMMUNITY_MEMBER`). Leaving, removal or a ban ends it. Room messages are not pushed, and people you blocked are hidden |
 | GET | `/v1/conversations/unread` | the badge: unread across every conversation |
 | GET | `/v1/conversations/:conversationId` | metadata + participants |
 | GET | `/v1/conversations/:conversationId/messages` | `?limit=&cursor=` — **newest first**: a chat opens at the bottom and scrolls up |

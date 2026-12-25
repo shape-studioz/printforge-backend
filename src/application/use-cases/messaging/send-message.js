@@ -13,16 +13,17 @@
  * swallowed: the message is saved, and a socket nobody is listening on must never turn
  * a successful send into an error.
  */
-import { NotFoundError } from '../../errors/index.js';
+import { ForbiddenError, NotFoundError } from '../../errors/index.js';
 import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { makeMessage } from '../../../domain/entities/message.entity.js';
 import { assertParticipant } from '../../../domain/entities/conversation.entity.js';
-import { RealtimeEvent } from '../../../domain/constants/conversation.js';
+import { ConversationType, RealtimeEvent } from '../../../domain/constants/conversation.js';
 import { NotificationType } from '../../../domain/constants/notification.js';
 import { conversationMapper } from '../../mappers/index.js';
 
 export function makeSendMessage({
   conversationRepository,
+  blockRepository,
   transaction,
   realtime,
   attachMedia,
@@ -42,6 +43,15 @@ export function makeSendMessage({
 
     const row = await conversationRepository.findById(conversationId, senderId);
     if (!row) throw new NotFoundError('Conversation');
+
+    // Checked on every send, not only when the thread was opened: a block has to stop a
+    // conversation that already exists.
+    if (row.type === ConversationType.DIRECT) {
+      const otherId = row.direct_key.split(':').find((id) => id !== senderId);
+      if (await blockRepository.isBlockedEitherWay({ userId: senderId, otherId })) {
+        throw new ForbiddenError('You cannot message that person.', 'USER_BLOCKED');
+      }
+    }
 
     if (clientMessageId) {
       const already = await conversationRepository.findMessageByClientId({
@@ -102,6 +112,10 @@ export function makeSendMessage({
       // A message is pushed but not written to the notification feed: the conversation
       // list is already that feed, and a second copy would mean clearing the same thing
       // twice. `muted` on the participant row is the person's own switch for this.
+      //
+      // A community room is not pushed at all: it can hold thousands, and a phone that
+      // buzzes for every line of a public chat is a phone with the app removed.
+      if (row.type === ConversationType.COMMUNITY) return payload;
       for (const person of participants) {
         if (person.id === senderId || person.left_at || person.muted) continue;
         await notify({

@@ -45,5 +45,6 @@ export const participationBody = z
   .refine((b) => b.muted !== undefined || b.leave !== undefined, 'Say what to change.');
 
 export const pageQuery = z.object({ limit, cursor });
+export const communityIdParam = z.object({ communityId: z.uuid() });
 export const conversationIdParam = z.object({ conversationId: z.uuid() });
 export const messageIdParam = z.object({ messageId: z.uuid() });

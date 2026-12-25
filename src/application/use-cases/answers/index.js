@@ -26,7 +26,7 @@ export function makeAnswerUseCases({
       listEntityMedia: media.listEntityMedia,
       notify,
     }),
-    listAnswers: makeListAnswers({ answerRepository }),
+    listAnswers: makeListAnswers({ answerRepository, postRepository }),
     updateAnswer: makeUpdateAnswer({ answerRepository, clock }),
     deleteAnswer: makeDeleteAnswer({
       answerRepository,
@@ -36,7 +36,7 @@ export function makeAnswerUseCases({
       transaction,
       removeEntityMedia: media.removeEntityMedia,
     }),
-    voteOnAnswer: makeVoteOnAnswer({ answerRepository, transaction }),
+    voteOnAnswer: makeVoteOnAnswer({ answerRepository, postRepository, transaction }),
     acceptAnswer: makeAcceptAnswer({
       answerRepository,
       postRepository,

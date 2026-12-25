@@ -11,7 +11,7 @@ import { assertCanLeave } from '../../../domain/entities/community.entity.js';
 import { MembershipStatus } from '../../../domain/constants/community.js';
 import { communityMapper } from '../../mappers/index.js';
 
-export function makeLeaveCommunity({ communityRepository, transaction }) {
+export function makeLeaveCommunity({ communityRepository, conversationRepository, transaction }) {
   return withDomainErrors(async function leaveCommunity({ communityId, userId }) {
     const row = await communityRepository.findById(communityId, userId);
     if (!row) throw new NotFoundError('Community');
@@ -25,6 +25,7 @@ export function makeLeaveCommunity({ communityRepository, transaction }) {
     assertCanLeave({ membership, ownerCount: await communityRepository.countOwners(communityId) });
 
     const counts = await transaction.run(async () => {
+      await conversationRepository.leaveCommunityRoom({ communityId, userId });
       const removed = await communityRepository.removeMember({ communityId, userId });
       if (!removed || membership.status !== MembershipStatus.ACTIVE) return null;
       return communityRepository.adjustCounters(communityId, { members: -1 });

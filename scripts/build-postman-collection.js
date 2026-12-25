@@ -168,6 +168,8 @@ folder('Me — profile & onboarding', 'Everything about the signed-in person. No
   req('GET', '/v1/me/stats'),
   req('GET', '/v1/me/saved', { query: { limit: 20, cursor: null } }),
   req('GET', '/v1/me/activity', { query: { filter: 'all', limit: 20, cursor: null } }),
+  req('GET', '/v1/me/follow-requests', { query: { limit: 20, cursor: null } }),
+  req('PUT', '/v1/me/follow-requests/{{userId}}', { body: { accept: true } }),
   req('GET', '/v1/me/blocks', { query: { limit: 20, cursor: null } }),
 ]);
 
@@ -324,6 +326,7 @@ folder('Conversations', 'Direct and group messaging. The socket namespace is /ws
     description: 'Opening a direct conversation twice returns the same one.',
     script: capture('conversationId'),
   }),
+  req('PUT', '/v1/conversations/community/{{communityId}}', { description: 'Members only.' }),
   req('GET', '/v1/conversations/unread', { description: 'One number for the tab badge.' }),
   req('GET', '/v1/conversations/{{conversationId}}'),
   req('GET', '/v1/conversations/{{conversationId}}/messages', { query: { limit: 50, cursor: null } }),

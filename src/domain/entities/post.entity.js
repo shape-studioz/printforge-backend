@@ -11,7 +11,7 @@
  *  - a moderator may delete anything; nobody else may delete someone else's post
  */
 import { DomainError, DomainValidationError } from '../errors.js';
-import { PostType, PostStatus, POST_TYPES, POST_STATUSES, SILENT_EDIT_WINDOW_MINUTES, MAX_TAGS_PER_POST, MAX_TRIED_ITEMS } from '../constants/post.js';
+import { PostType, PostStatus, PostVisibility, POST_VISIBILITIES, POST_TYPES, POST_STATUSES, SILENT_EDIT_WINDOW_MINUTES, MAX_TAGS_PER_POST, MAX_TRIED_ITEMS } from '../constants/post.js';
 import { UserRole } from '../constants/user.js';
 import { normaliseTags } from '../value-objects/tag.js';
 import { makePrintContext } from '../value-objects/print-context.js';
@@ -35,6 +35,7 @@ export function makePost({
   tags = [],
   tried = [],
   status = PostStatus.OPEN,
+  visibility = PostVisibility.PUBLIC,
   acceptedAnswerId = null,
   likeCount = 0,
   answerCount = 0,
@@ -51,6 +52,9 @@ export function makePost({
   if (!authorId) issues.push({ field: 'authorId', message: 'A post needs an author.' });
   if (!POST_TYPES.includes(type)) issues.push({ field: 'type', message: `Unknown post type "${type}".` });
   if (!POST_STATUSES.includes(status)) issues.push({ field: 'status', message: `Unknown status "${status}".` });
+  if (!POST_VISIBILITIES.includes(visibility)) {
+    issues.push({ field: 'visibility', message: `Unknown visibility "${visibility}".` });
+  }
 
   const titleValue = String(title ?? '').trim().replace(/\s+/g, ' ');
   if (titleValue.length < MIN_TITLE) {
@@ -116,6 +120,7 @@ export function makePost({
     tags: frozenTags,
     tried: frozenTried,
     status,
+    visibility,
     acceptedAnswerId,
     likeCount,
     answerCount,

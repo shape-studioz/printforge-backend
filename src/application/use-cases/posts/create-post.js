@@ -74,6 +74,7 @@ export function makeCreatePost({
         printContext: post.printContext,
         tags: [...post.tags],
         tried: [...post.tried],
+        visibility: post.visibility,
       });
 
       if (mediaIds.length) {

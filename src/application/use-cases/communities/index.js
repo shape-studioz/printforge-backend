@@ -13,6 +13,7 @@ import { makeListCommunityPosts } from './list-community-posts.js';
 
 export function makeCommunityUseCases({
   communityRepository,
+  conversationRepository,
   postRepository,
   userRepository,
   auditRepository,
@@ -26,11 +27,22 @@ export function makeCommunityUseCases({
     listCommunities: makeListCommunities({ communityRepository }),
     listMyCommunities: makeListMyCommunities({ communityRepository }),
     updateCommunity: makeUpdateCommunity({ communityRepository }),
-    deleteCommunity: makeDeleteCommunity({ communityRepository, auditRepository }),
+    deleteCommunity: makeDeleteCommunity({
+      communityRepository,
+      conversationRepository,
+      auditRepository,
+      transaction,
+    }),
     joinCommunity: makeJoinCommunity({ communityRepository, userRepository, transaction, notify }),
-    leaveCommunity: makeLeaveCommunity({ communityRepository, transaction }),
+    leaveCommunity: makeLeaveCommunity({ communityRepository, conversationRepository, transaction }),
     listMembers: makeListMembers({ communityRepository }),
-    setMembership: makeSetMembership({ communityRepository, auditRepository, transaction, notify }),
+    setMembership: makeSetMembership({
+      communityRepository,
+      conversationRepository,
+      auditRepository,
+      transaction,
+      notify,
+    }),
     listCommunityPosts: makeListCommunityPosts({ communityRepository, postRepository, publicUrl }),
   };
 }

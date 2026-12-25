@@ -11,7 +11,12 @@ import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { AuditAction } from '../../common/audit/audit-action.js';
 import { communityMapper } from '../../mappers/index.js';
 
-export function makeDeleteCommunity({ communityRepository, auditRepository }) {
+export function makeDeleteCommunity({
+  communityRepository,
+  conversationRepository,
+  auditRepository,
+  transaction,
+}) {
   return withDomainErrors(async function deleteCommunity({ communityId, user }, context = {}) {
     const row = await communityRepository.findById(communityId, user.id);
     if (!row) throw new NotFoundError('Community');
@@ -22,7 +27,10 @@ export function makeDeleteCommunity({ communityRepository, auditRepository }) {
       throw new ForbiddenError('Only the owner can close a community.', 'NOT_COMMUNITY_OWNER');
     }
 
-    const deleted = await communityRepository.softDelete(communityId);
+    const deleted = await transaction.run(async () => {
+      await conversationRepository.closeCommunityRoom(communityId);
+      return communityRepository.softDelete(communityId);
+    });
     if (!deleted) throw new NotFoundError('Community');
 
     await auditRepository.record({

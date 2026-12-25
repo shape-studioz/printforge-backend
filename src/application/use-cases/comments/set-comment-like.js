@@ -7,10 +7,10 @@
 import { NotFoundError } from '../../errors/index.js';
 import { withDomainErrors } from '../../errors/translate-domain-error.js';
 
-export function makeSetCommentLike({ commentRepository }) {
+export function makeSetCommentLike({ commentRepository, postRepository }) {
   return withDomainErrors(async function setCommentLike({ commentId, userId, liked }) {
     const row = await commentRepository.findById(commentId, userId);
-    if (!row) throw new NotFoundError('Comment');
+    if (!row || !(await postRepository.findById(row.post_id, userId))) throw new NotFoundError('Comment');
 
     const changed = liked
       ? await commentRepository.like({ commentId, userId })

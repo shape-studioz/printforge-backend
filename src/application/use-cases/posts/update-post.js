@@ -40,6 +40,7 @@ function toRowShape(fields) {
     printContext: 'print_context',
     tags: 'tags',
     tried: 'tried',
+    visibility: 'visibility',
   };
   const row = {};
   for (const [key, column] of Object.entries(map)) {

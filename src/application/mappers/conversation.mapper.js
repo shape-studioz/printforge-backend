@@ -57,6 +57,7 @@ export function toApiMessage(row, { viewerId = null, media = [] } = {}) {
 
 function titleFor(row, others) {
   if (row.type === ConversationType.GROUP) return row.title ?? null;
+  if (row.type === ConversationType.COMMUNITY) return row.community_name ?? null;
   return others?.[0]?.displayName ?? null;
 }
 

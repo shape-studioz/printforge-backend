@@ -18,6 +18,7 @@ import { makeBumpStats } from './bump-stats.js';
 
 export function makeProfileUseCases({
   userRepository,
+  followRepository,
   catalogRepository,
   sessionRepository,
   auditRepository,
@@ -30,7 +31,14 @@ export function makeProfileUseCases({
   return {
     getMyProfile: makeGetMyProfile({ userRepository }),
     getPublicProfile: makeGetPublicProfile({ userRepository }),
-    updateProfile: makeUpdateProfile({ userRepository, auditRepository, mediaRepository, storage }),
+    updateProfile: makeUpdateProfile({
+      userRepository,
+      followRepository,
+      auditRepository,
+      mediaRepository,
+      storage,
+      transaction,
+    }),
     setOnboardingStep: makeSetOnboardingStep({ userRepository }),
     completeOnboarding: makeCompleteOnboarding({ userRepository }),
     deleteAccount: makeDeleteAccount({ userRepository, sessionRepository, auditRepository, transaction }),

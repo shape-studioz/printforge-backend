@@ -17,7 +17,7 @@ import { conversationMapper } from '../../mappers/index.js';
 export function makeOpenConversation({
   conversationRepository,
   userRepository,
-  blockRepository = null,
+  blockRepository,
   transaction,
 }) {
   return withDomainErrors(async function openConversation({
@@ -42,7 +42,7 @@ export function makeOpenConversation({
       const other = await userRepository.findById(userId);
       if (!other || other.deleted_at || other.status !== 'active') throw new NotFoundError('User');
 
-      if (blockRepository && (await blockRepository.isBlockedEitherWay({ a: createdBy, b: userId }))) {
+      if (await blockRepository.isBlockedEitherWay({ userId: createdBy, otherId: userId })) {
         throw new ForbiddenError('You cannot message that person.', 'USER_BLOCKED');
       }
     }

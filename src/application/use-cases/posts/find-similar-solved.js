@@ -15,6 +15,7 @@ export function makeFindSimilarSolved({ postRepository }) {
     materialId = null,
     title = null,
     limit = 3,
+    viewerId = null,
   }) {
     const rows = await postRepository.findSimilarSolved({
       symptomId,
@@ -22,6 +23,7 @@ export function makeFindSimilarSolved({ postRepository }) {
       materialId,
       text: title,
       limit,
+      viewerId,
     });
     return rows.map(postMapper.toApiSimilarSolved);
   });

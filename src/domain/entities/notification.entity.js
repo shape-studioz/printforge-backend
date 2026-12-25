@@ -106,6 +106,10 @@ export function describeNotification({ type, actorName, count = 1, subject = nul
       return { title: 'New like', body: `${who} liked your post${about}.` };
     case NotificationType.NEW_FOLLOWER:
       return { title: 'New follower', body: `${who} started following you.` };
+    case NotificationType.FOLLOW_REQUEST:
+      return { title: 'Follow request', body: `${who} asked to follow you.` };
+    case NotificationType.FOLLOW_ACCEPTED:
+      return { title: 'Request accepted', body: `${who} accepted your follow request.` };
     case NotificationType.MESSAGE_RECEIVED:
       return { title: actorName ?? 'New message', body: subject ? trim(subject) : 'Sent you a message.' };
     case NotificationType.OFFER_RECEIVED:

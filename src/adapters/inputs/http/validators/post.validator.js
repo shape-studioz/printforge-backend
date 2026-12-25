@@ -9,6 +9,7 @@ import { z } from 'zod';
 import {
   POST_TYPES,
   POST_STATUSES,
+  POST_VISIBILITIES,
   POST_SORTS,
   ANSWER_SORTS,
   ACTIVITY_FILTERS,
@@ -59,6 +60,7 @@ export const createPostBody = z.object({
   tags: z.array(z.string().trim().min(1).max(60)).max(MAX_TAGS_PER_POST).default([]),
   tried: z.array(z.string().trim().min(1).max(200)).max(MAX_TRIED_ITEMS).default([]),
   printContext: printContextSchema.nullish(),
+  visibility: z.enum(POST_VISIBILITIES).default('public'),
   mediaIds,
 });
 
@@ -72,6 +74,7 @@ export const updatePostBody = z
     tags: z.array(z.string().trim().min(1).max(60)).max(MAX_TAGS_PER_POST).optional(),
     tried: z.array(z.string().trim().min(1).max(200)).max(MAX_TRIED_ITEMS).optional(),
     printContext: printContextSchema.nullish(),
+    visibility: z.enum(POST_VISIBILITIES).optional(),
     mediaIds: z.array(z.uuid()).max(10).optional(),
   })
   .refine((body) => Object.keys(body).length > 0, 'Send at least one field to change.');
@@ -174,6 +177,7 @@ export const commentIdParam = z.object({ commentId: z.uuid() });
 
 /** Social. */
 export const followBody = z.object({ following: z.boolean() });
+export const followRequestBody = z.object({ accept: z.boolean() });
 export const userIdParam = z.object({ id: z.uuid() });
 export const peopleSearchQuery = z.object({
   q: z.string().trim().min(1).max(80),

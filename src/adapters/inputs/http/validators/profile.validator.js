@@ -24,6 +24,7 @@ export const updateProfileBody = z
     userType: z.enum(USER_TYPES).optional(),
     experience: z.enum(EXPERIENCE_LEVELS).optional(),
     photoMediaId: z.uuid().nullish(),
+    isPrivate: z.boolean().optional(),
   })
   // An empty PATCH is almost always a client bug — a mapper that sent nothing — and
   // answering 200 hides it.

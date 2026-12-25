@@ -16,7 +16,13 @@ import { AuditAction } from '../../common/audit/audit-action.js';
 import { NotificationType } from '../../../domain/constants/notification.js';
 import { communityMapper } from '../../mappers/index.js';
 
-export function makeSetMembership({ communityRepository, auditRepository, transaction, notify }) {
+export function makeSetMembership({
+  communityRepository,
+  conversationRepository,
+  auditRepository,
+  transaction,
+  notify,
+}) {
   return withDomainErrors(async function setMembership(
     { communityId, actor, userId, role = null, status = null, remove = false },
     context = {},
@@ -54,6 +60,8 @@ export function makeSetMembership({ communityRepository, auditRepository, transa
         : await communityRepository.setMembership({ communityId, userId, role, status });
 
       if (remove) await communityRepository.removeMember({ communityId, userId });
+
+      if (!willBeActive) await conversationRepository.leaveCommunityRoom({ communityId, userId });
 
       if (wasActive !== willBeActive) {
         await communityRepository.adjustCounters(communityId, { members: willBeActive ? 1 : -1 });

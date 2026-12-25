@@ -40,6 +40,14 @@ export const Gender = Object.freeze({
   PREFER_NOT_TO_SAY: 'prefer_not_to_say',
 });
 
+/**
+ * How recently someone must have used the app to count as online, and how often their
+ * `last_seen_at` is written. The gap between the two keeps an active person from
+ * flickering offline between writes.
+ */
+export const ONLINE_WINDOW_SECONDS = 120;
+export const LAST_SEEN_WRITE_SECONDS = 30;
+
 export const USER_ROLES = Object.values(UserRole);
 export const USER_STATUSES = Object.values(UserStatus);
 export const USER_TYPES = Object.values(UserType);

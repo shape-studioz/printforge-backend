@@ -7,6 +7,7 @@
  * moment two devices vote together.
  */
 import { query, queryOne, queryMany } from '../pool.js';
+import { postVisibleTo, notBlocked } from './visibility.js';
 
 const ANSWER_SELECT = `
   a.id, a.post_id, a.author_id, a.body, a.vote_count,
@@ -68,7 +69,7 @@ export function makeAnswerDb({ one = queryOne, many = queryMany, run = query } =
      */
     async listForPost({ postId, sort = 'accepted-first', viewerId = null, limit = 51, cursor = null }) {
       const values = [postId, viewerId];
-      const where = ['a.post_id = $1', 'a.deleted_at IS NULL'];
+      const where = ['a.post_id = $1', 'a.deleted_at IS NULL', notBlocked('$2::UUID', 'a.author_id')];
 
       const orderBy = {
         'accepted-first': '(p.accepted_answer_id = a.id) DESC, a.vote_count DESC, a.created_at ASC, a.id ASC',
@@ -98,9 +99,20 @@ export function makeAnswerDb({ one = queryOne, many = queryMany, run = query } =
       );
     },
 
-    async listByAuthor({ authorId, limit = 21, cursor = null }) {
-      const values = [authorId];
-      const where = ['a.author_id = $1', 'a.deleted_at IS NULL', 'p.deleted_at IS NULL'];
+    /**
+     * Someone's answers, on the posts this viewer can see. A private account's answers are
+     * for its followers, the same as its posts.
+     */
+    async listByAuthor({ authorId, viewerId = null, limit = 21, cursor = null }) {
+      const values = [authorId, viewerId];
+      const where = [
+        'a.author_id = $1', 'a.deleted_at IS NULL', 'p.deleted_at IS NULL',
+        `(NOT au.is_private OR au.id = $2::UUID OR EXISTS (
+            SELECT 1 FROM public.follows af WHERE af.follower_id = $2::UUID AND af.followee_id = au.id))`,
+        notBlocked('$2::UUID', 'a.author_id'),
+        notBlocked('$2::UUID', 'p.author_id'),
+        postVisibleTo('$2::UUID'),
+      ];
 
       if (cursor) {
         values.push(cursor.createdAt, cursor.id);
@@ -115,6 +127,8 @@ export function makeAnswerDb({ one = queryOne, many = queryMany, run = query } =
                 p.title AS post_title, p.type AS post_type, p.status AS post_status
            FROM public.answers a
            JOIN public.posts p ON p.id = a.post_id
+           JOIN public.users u ON u.id = p.author_id
+           JOIN public.users au ON au.id = a.author_id
           WHERE ${where.join(' AND ')}
           ORDER BY a.created_at DESC, a.id DESC
           LIMIT $${values.length}`,

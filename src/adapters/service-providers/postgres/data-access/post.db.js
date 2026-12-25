@@ -13,12 +13,13 @@
  *    and a printer model, and N+1 on a feed is how a list screen takes two seconds.
  */
 import { query, queryOne, queryMany } from '../pool.js';
+import { postVisibleTo, notBlocked, isStaff } from './visibility.js';
 
 /** Everything a post card or a post screen needs, including the labels it renders. */
 const POST_SELECT = `
   p.id, p.author_id, p.community_id, p.type, p.title, p.body,
   p.printer_id, p.symptom_id, p.material_id, p.print_context, p.tags, p.tried,
-  p.status, p.accepted_answer_id,
+  p.status, p.visibility, p.accepted_answer_id,
   p.like_count, p.answer_count, p.comment_count, p.save_count, p.view_count,
   p.created_at, p.updated_at, p.edited_at,
   u.display_name  AS author_display_name,
@@ -95,16 +96,14 @@ export function makePostDb({ one = queryOne, many = queryMany, run = query } = {
       where.push(`p.search_tsv @@ websearch_to_tsquery('english', $${values.length})`);
     }
 
-    // Blocked people disappear in both directions. Phase 11 fills the table; the clause
-    // is here from the start so every listing gets it for free rather than one by one.
+    // Blocked people disappear in both directions, and a post is listed only for the
+    // people it was published for. Both live here so no listing can forget them.
     if (filter.viewerId) {
       values.push(filter.viewerId);
       const viewer = `$${values.length}::UUID`;
-      where.push(`NOT EXISTS (
-        SELECT 1 FROM public.user_blocks b
-         WHERE (b.blocker_id = ${viewer} AND b.blocked_id = p.author_id)
-            OR (b.blocker_id = p.author_id AND b.blocked_id = ${viewer})
-      )`);
+      where.push(notBlocked(viewer, 'p.author_id'), postVisibleTo(viewer));
+    } else {
+      where.push(postVisibleTo());
     }
 
     return where;
@@ -127,31 +126,43 @@ export function makePostDb({ one = queryOne, many = queryMany, run = query } = {
   return {
     async create({
       authorId, communityId, type, title, body, printerId, symptomId, materialId,
-      printContext, tags, tried,
+      printContext, tags, tried, visibility = 'public',
     }) {
       return one(
         `INSERT INTO public.posts
            (author_id, community_id, type, title, body, printer_id, symptom_id, material_id,
-            print_context, tags, tried)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::JSONB, $10::TEXT[], $11::TEXT[])
+            print_context, tags, tried, visibility)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::JSONB, $10::TEXT[], $11::TEXT[], $12)
          RETURNING id`,
         [
           authorId, communityId ?? null, type, title, body,
           printerId ?? null, symptomId ?? null, materialId ?? null,
-          JSON.stringify(printContext ?? {}), tags ?? [], tried ?? [],
+          JSON.stringify(printContext ?? {}), tags ?? [], tried ?? [], visibility,
         ],
       );
     },
 
-    /** One post, with its labels and the viewer's state. */
+    /**
+     * One post, with its labels and the viewer's state.
+     *
+     * A post this viewer may not see comes back as null, exactly like one that does not
+     * exist. Liking, saving, answering and commenting all start here, so none of them
+     * can reach a hidden post either.
+     */
     async findById(id, viewerId = null) {
       const values = [id];
       const viewer = viewerJoins(viewerId, values);
+      let readable = postVisibleTo();
+      if (viewerId) {
+        values.push(viewerId);
+        const param = `$${values.length}::UUID`;
+        readable = `((${postVisibleTo(param)} AND ${notBlocked(param, 'p.author_id')}) OR ${isStaff(param)})`;
+      }
       return one(
         `SELECT ${POST_SELECT}, ${viewer.select}
          ${POST_JOINS}
          ${viewer.joins}
-         WHERE p.id = $1 AND p.deleted_at IS NULL`,
+         WHERE p.id = $1 AND p.deleted_at IS NULL AND ${readable}`,
         values,
       );
     },
@@ -168,6 +179,7 @@ export function makePostDb({ one = queryOne, many = queryMany, run = query } = {
         tags: 'tags',
         tried: 'tried',
         communityId: 'community_id',
+        visibility: 'visibility',
       };
 
       const sets = [];
@@ -521,7 +533,9 @@ export function makePostDb({ one = queryOne, many = queryMany, run = query } = {
      * person the existing answer before they post is the cheapest possible way to
      * answer a question — and the only one that costs nobody any time.
      */
-    async findSimilarSolved({ symptomId = null, printerId = null, materialId = null, text = null, limit = 3 }) {
+    async findSimilarSolved({
+      symptomId = null, printerId = null, materialId = null, text = null, limit = 3, viewerId = null,
+    }) {
       const values = [];
 
       const symptomParam = (() => {
@@ -550,6 +564,13 @@ export function makePostDb({ one = queryOne, many = queryMany, run = query } = {
               ELSE 0 END)
       )`;
 
+      let readable = postVisibleTo();
+      if (viewerId) {
+        values.push(viewerId);
+        const param = `$${values.length}::UUID`;
+        readable = `${postVisibleTo(param)} AND ${notBlocked(param, 'p.author_id')}`;
+      }
+
       values.push(limit);
 
       return many(
@@ -560,10 +581,12 @@ export function makePostDb({ one = queryOne, many = queryMany, run = query } = {
                 acc.id    AS fix_answer_id,
                 ${score}  AS match_score
            FROM public.posts p
+           JOIN public.users u ON u.id = p.author_id
            LEFT JOIN public.symptoms sym ON sym.id = p.symptom_id
            JOIN public.answers acc ON acc.id = p.accepted_answer_id AND acc.deleted_at IS NULL
           WHERE p.deleted_at IS NULL
             AND p.status = 'solved'
+            AND ${readable}
             AND ${score} > 0
           ORDER BY match_score DESC, p.like_count DESC, p.created_at DESC
           LIMIT $${values.length}`,
@@ -581,8 +604,11 @@ export function makePostDb({ one = queryOne, many = queryMany, run = query } = {
     async listTrendingTags({ days = 14, limit = 20 } = {}) {
       return many(
         `SELECT tag, COUNT(*)::INTEGER AS post_count
-           FROM public.posts p, UNNEST(p.tags) AS tag
+           FROM public.posts p
+           JOIN public.users u ON u.id = p.author_id
+          CROSS JOIN UNNEST(p.tags) AS tag
           WHERE p.deleted_at IS NULL
+            AND ${postVisibleTo()}
             AND p.created_at > now() - make_interval(days => $1)
           GROUP BY tag
           ORDER BY post_count DESC, tag ASC

@@ -16,7 +16,7 @@ import { query, queryOne, queryMany } from '../pool.js';
  */
 export const USER_COLUMNS = `
   id, email, display_name, username, bio, photo_url, photo_media_id, mobile, location,
-  gender, user_type, experience_level, role, status, email_verified_at,
+  gender, user_type, experience_level, is_private, role, status, email_verified_at,
   onboarding_step, onboarding_completed_at, last_seen_at, created_at, updated_at,
   (password_hash IS NOT NULL) AS has_password,
   (google_sub IS NOT NULL)    AS has_google_identity
@@ -82,6 +82,7 @@ export function makeUserDb({ one = queryOne, many = queryMany, run = query } = {
                 u.role,
                 u.status,
                 u.onboarding_completed_at,
+                u.last_seen_at,
                 s.id            AS session_id,
                 s.revoked_at    AS session_revoked_at,
                 s.expires_at    AS session_expires_at
@@ -268,14 +269,16 @@ export function makeUserDb({ one = queryOne, many = queryMany, run = query } = {
       values.push(limit);
 
       return many(
-        `SELECT u.id, u.display_name, u.username, u.photo_url, u.bio, u.user_type, u.experience_level,
+        `SELECT u.id, u.display_name, u.username, u.photo_url, u.bio, u.user_type, u.experience_level, u.is_private,
                 COALESCE(s.followers, 0) AS stat_followers,
                 (COALESCE(s.questions, 0) + COALESCE(s.showcases, 0)) AS stat_posts,
                 ${prefix} AS prefix_match,
-                (vf.follower_id IS NOT NULL) AS viewer_following
+                (vf.follower_id IS NOT NULL) AS viewer_following,
+                (vr.requester_id IS NOT NULL) AS viewer_requested
            FROM public.users u
            LEFT JOIN public.user_stats s ON s.user_id = u.id
            LEFT JOIN public.follows vf ON vf.follower_id = $2::UUID AND vf.followee_id = u.id
+           LEFT JOIN public.follow_requests vr ON vr.requester_id = $2::UUID AND vr.target_id = u.id
           WHERE ${where.join(' AND ')}
           ORDER BY ${prefix} DESC, ${followers} DESC, u.id DESC
           LIMIT $${values.length}`,
@@ -286,7 +289,7 @@ export function makeUserDb({ one = queryOne, many = queryMany, run = query } = {
     async findPublicProfileById(userId, viewerId = null) {
       return one(
         `SELECT u.id, u.display_name, u.username, u.bio, u.photo_url, u.location,
-                u.user_type, u.experience_level, u.created_at,
+                u.user_type, u.experience_level, u.is_private, u.created_at,
                 COALESCE(s.questions, 0) AS stat_questions,
                 COALESCE(s.answers, 0)   AS stat_answers,
                 COALESCE(s.showcases, 0) AS stat_showcases,
@@ -295,7 +298,15 @@ export function makeUserDb({ one = queryOne, many = queryMany, run = query } = {
                 COALESCE(s.followers, 0) AS stat_followers,
                 COALESCE(s.following, 0) AS stat_following,
                 COALESCE(p.printers, '[]'::JSONB) AS printers,
-                $2::UUID IS NOT NULL AND $2 = u.id AS is_self
+                $2::UUID IS NOT NULL AND $2 = u.id AS is_self,
+                EXISTS (SELECT 1 FROM public.follows f
+                         WHERE f.follower_id = $2::UUID AND f.followee_id = u.id) AS viewer_following,
+                EXISTS (SELECT 1 FROM public.follow_requests fr
+                         WHERE fr.requester_id = $2::UUID AND fr.target_id = u.id) AS viewer_requested,
+                EXISTS (SELECT 1 FROM public.user_blocks b
+                         WHERE b.blocker_id = $2::UUID AND b.blocked_id = u.id) AS viewer_blocked,
+                EXISTS (SELECT 1 FROM public.user_blocks b
+                         WHERE b.blocker_id = u.id AND b.blocked_id = $2::UUID) AS blocked_viewer
            FROM public.users u
            LEFT JOIN public.user_stats s ON s.user_id = u.id
            LEFT JOIN LATERAL (
@@ -333,6 +344,7 @@ export function makeUserDb({ one = queryOne, many = queryMany, run = query } = {
         experience: 'experience_level',
         photoUrl: 'photo_url',
         photoMediaId: 'photo_media_id',
+        isPrivate: 'is_private',
       };
 
       const sets = [];

@@ -1,9 +1,12 @@
 /** Conversations, participants and messages, as SQL. */
 import { query, queryOne, queryMany } from '../pool.js';
+import { notBlocked } from './visibility.js';
 
 const CONVERSATION_SELECT = `
   c.id, c.type, c.title, c.direct_key, c.community_id, c.print_request_id, c.created_by,
-  c.last_message_at, c.last_message_id, c.message_count, c.created_at, c.updated_at, c.deleted_at
+  c.last_message_at, c.last_message_id, c.message_count, c.created_at, c.updated_at, c.deleted_at,
+  (SELECT cm.name FROM public.communities cm
+    WHERE cm.id = c.community_id AND c.type = 'community') AS community_name
 `;
 
 const MESSAGE_SELECT = `
@@ -67,6 +70,44 @@ export function makeConversationDb({ one = queryOne, many = queryMany, run = que
         `SELECT ${CONVERSATION_SELECT} FROM public.conversations c
           WHERE c.direct_key = $1 AND c.deleted_at IS NULL`,
         [directKey],
+      );
+    },
+
+    async findCommunityRoom(communityId) {
+      return one(
+        `SELECT ${CONVERSATION_SELECT} FROM public.conversations c
+          WHERE c.community_id = $1 AND c.type = 'community' AND c.deleted_at IS NULL`,
+        [communityId],
+      );
+    },
+
+    /** Safe to race: the unique index lets one insert win, and the caller reads it back. */
+    async createCommunityRoom({ communityId, createdBy }) {
+      await run(
+        `INSERT INTO public.conversations (type, community_id, created_by)
+         VALUES ('community', $1, $2)
+         ON CONFLICT (community_id) WHERE type = 'community' DO NOTHING`,
+        [communityId, createdBy],
+      );
+    },
+
+    /** The room goes when the community does; its messages stay for any open report. */
+    async closeCommunityRoom(communityId) {
+      await run(
+        `UPDATE public.conversations SET deleted_at = now(), updated_at = now()
+          WHERE community_id = $1 AND type = 'community' AND deleted_at IS NULL`,
+        [communityId],
+      );
+    },
+
+    /** Leaving, being removed or being banned from a community ends its chat too. */
+    async leaveCommunityRoom({ communityId, userId }) {
+      await run(
+        `UPDATE public.conversation_participants p SET left_at = now()
+           FROM public.conversations c
+          WHERE c.id = p.conversation_id AND c.type = 'community' AND c.community_id = $1
+            AND p.user_id = $2 AND p.left_at IS NULL`,
+        [communityId, userId],
       );
     },
 
@@ -239,9 +280,14 @@ export function makeConversationDb({ one = queryOne, many = queryMany, run = que
     },
 
     /** History, newest first — a chat opens at the bottom and scrolls up. */
-    async listMessages({ conversationId, limit = 51, cursor = null }) {
-      const values = [conversationId];
-      const where = ['m.conversation_id = $1'];
+    async listMessages({ conversationId, viewerId = null, limit = 51, cursor = null }) {
+      const values = [conversationId, viewerId];
+      const where = [
+        'm.conversation_id = $1',
+        // In a shared room, someone you blocked goes quiet. A direct thread keeps its
+        // history: it is the evidence a person may still need for a report.
+        `(c.type <> 'community' OR ${notBlocked('$2::UUID', 'm.sender_id')})`,
+      ];
       if (cursor) {
         values.push(cursor.createdAt, cursor.id);
         const n = values.length;
@@ -251,6 +297,7 @@ export function makeConversationDb({ one = queryOne, many = queryMany, run = que
 
       return many(
         `SELECT ${MESSAGE_SELECT} ${MESSAGE_JOINS}
+           JOIN public.conversations c ON c.id = m.conversation_id
           WHERE ${where.join(' AND ')}
           ORDER BY m.created_at DESC, m.id DESC
           LIMIT $${values.length}`,

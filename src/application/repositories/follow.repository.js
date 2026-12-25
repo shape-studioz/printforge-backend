@@ -16,4 +16,10 @@ export const FollowRepositoryPort = definePort('FollowRepository', [
   'listFollowing',
   'listFollowingIds',
   'getViewerFollowState',
+
+  // Asking to follow a private account
+  'createRequest',
+  'deleteRequest',
+  'listRequests',
+  'acceptAllRequests',
 ]);

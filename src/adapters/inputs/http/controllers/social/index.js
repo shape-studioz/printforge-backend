@@ -19,6 +19,27 @@ export function makeSocialControllers({ useCases }) {
         ),
       ),
 
+    listFollowRequests: async (httpRequest) =>
+      paged(
+        await useCases.listFollowRequests({
+          userId: httpRequest.user.id,
+          limit: httpRequest.query.limit,
+          cursor: decodeCursor(httpRequest.query.cursor),
+        }),
+      ),
+
+    answerFollowRequest: async (httpRequest) =>
+      ok(
+        await useCases.answerFollowRequest(
+          {
+            userId: httpRequest.user.id,
+            requesterId: httpRequest.params.id,
+            accept: httpRequest.body.accept,
+          },
+          httpRequest.context,
+        ),
+      ),
+
     listFollowers: async (httpRequest) =>
       paged(
         await useCases.listFollowers({

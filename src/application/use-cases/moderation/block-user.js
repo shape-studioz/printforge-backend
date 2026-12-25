@@ -19,6 +19,14 @@ export function makeBlockUser({
   auditRepository,
   transaction,
 }) {
+  /** Ends a follow or a waiting request in one direction, and moves the counters with it. */
+  async function sever(followerId, followeeId) {
+    await followRepository.deleteRequest({ requesterId: followerId, targetId: followeeId });
+    if (!(await followRepository.unfollow({ followerId, followeeId }))) return;
+    await userRepository.bumpStats(followerId, { following: -1 });
+    await userRepository.bumpStats(followeeId, { followers: -1 });
+  }
+
   return withDomainErrors(async function blockUser({ user, targetUserId, reason = null }, context = {}) {
     assertBlockable({ blockerId: user.id, blockedId: targetUserId });
 
@@ -27,8 +35,8 @@ export function makeBlockUser({
 
     await transaction.run(async () => {
       await blockRepository.block({ blockerId: user.id, blockedId: targetUserId, reason });
-      await followRepository.unfollow({ followerId: user.id, followeeId: targetUserId });
-      await followRepository.unfollow({ followerId: targetUserId, followeeId: user.id });
+      await sever(user.id, targetUserId);
+      await sever(targetUserId, user.id);
     });
 
     await auditRepository.record({

@@ -12,6 +12,10 @@ export const ConversationRepositoryPort = definePort('ConversationRepository', [
   'findById',
   'findByDirectKey',
   'findByPrintRequest',
+  'findCommunityRoom',
+  'createCommunityRoom',
+  'leaveCommunityRoom',
+  'closeCommunityRoom',
   'listForUser',
   'softDelete',
 

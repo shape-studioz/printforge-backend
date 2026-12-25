@@ -9,6 +9,14 @@ export function makeConversationControllers({ useCases }) {
     open: async (httpRequest) =>
       created(await useCases.openConversation({ ...httpRequest.body, createdBy: httpRequest.user.id })),
 
+    openCommunity: async (httpRequest) =>
+      ok(
+        await useCases.openCommunityChat({
+          communityId: httpRequest.params.communityId,
+          userId: httpRequest.user.id,
+        }),
+      ),
+
     list: async (httpRequest) =>
       paged(
         await useCases.listConversations({

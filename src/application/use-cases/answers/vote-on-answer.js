@@ -12,14 +12,14 @@ import { NotFoundError, ForbiddenError, BadRequestError } from '../../errors/ind
 import { withDomainErrors } from '../../errors/translate-domain-error.js';
 import { VOTE_VALUES } from '../../../domain/constants/post.js';
 
-export function makeVoteOnAnswer({ answerRepository, transaction }) {
+export function makeVoteOnAnswer({ answerRepository, postRepository, transaction }) {
   return withDomainErrors(async function voteOnAnswer({ answerId, userId, value }) {
     if (!VOTE_VALUES.includes(value)) {
       throw new BadRequestError('A vote is 1, -1 or 0 to withdraw.', 'VOTE_VALUE_INVALID');
     }
 
     const row = await answerRepository.findById(answerId, userId);
-    if (!row) throw new NotFoundError('Answer');
+    if (!row || !(await postRepository.findById(row.post_id, userId))) throw new NotFoundError('Answer');
     if (row.author_id === userId) {
       throw new ForbiddenError('You cannot vote on your own answer.', 'CANNOT_VOTE_OWN_ANSWER');
     }

@@ -15,7 +15,7 @@
  * is infrastructure and the ports belong to the application — the arrow points inward.
  */
 import { UnauthorizedError, ForbiddenError } from '../../../application/errors/index.js';
-import { UserStatus } from '../../../domain/constants/user.js';
+import { LAST_SEEN_WRITE_SECONDS, UserStatus } from '../../../domain/constants/user.js';
 
 function bearerToken(req) {
   const header = req.get('authorization');
@@ -26,6 +26,17 @@ function bearerToken(req) {
 }
 
 export function makeAuthenticationMiddleware({ userRepository, tokenService, clock }) {
+  /**
+   * Keeps `last_seen_at` fresh, which is what "online" is counted from. Written at most
+   * once per interval, so a busy screen is not a write per request, and never allowed to
+   * fail the request it rode in on.
+   */
+  async function noteSeen(row) {
+    const seenAt = row.last_seen_at ? new Date(row.last_seen_at).getTime() : 0;
+    if (clock.now().getTime() - seenAt < LAST_SEEN_WRITE_SECONDS * 1000) return;
+    await userRepository.touchLastSeen(row.id).catch(() => {});
+  }
+
   async function loadPrincipal(token) {
     const payload = tokenService.verifyAccessToken(token);
     const row = await userRepository.findPrincipal({ userId: payload.sub, sessionId: payload.sid });
@@ -41,6 +52,8 @@ export function makeAuthenticationMiddleware({ userRepository, tokenService, clo
     if (row.status === UserStatus.DELETED) {
       throw new UnauthorizedError('This account was deleted.', 'ACCOUNT_DELETED');
     }
+
+    await noteSeen(row);
 
     return {
       id: row.id,

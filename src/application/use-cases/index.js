@@ -80,7 +80,9 @@ export function makeUseCases({
   // handoff from the board to the thread.
   const messaging = makeMessagingUseCases({
     conversationRepository,
+    communityRepository,
     userRepository,
+    blockRepository,
     transaction,
     realtime,
     media,
@@ -103,6 +105,7 @@ export function makeUseCases({
     }),
     profile: makeProfileUseCases({
       userRepository,
+      followRepository,
       catalogRepository,
       sessionRepository,
       auditRepository,
@@ -144,6 +147,7 @@ export function makeUseCases({
     }),
     communities: makeCommunityUseCases({
       communityRepository,
+      conversationRepository,
       postRepository,
       userRepository,
       auditRepository,
@@ -187,6 +191,7 @@ export function makeUseCases({
     social: makeSocialUseCases({
       followRepository,
       userRepository,
+      blockRepository,
       postRepository,
       answerRepository,
       auditRepository,

@@ -2,7 +2,7 @@
   "info": {
     "name": "Printforge API (local)",
     "_postman_id": "2f0a51d6-0f1a-4f8e-9f3a-printforge0001",
-    "description": "# Printforge backend — every endpoint, pointed at localhost.\n\n141 requests across 17 folders, generated from the live route table by\n`npm run postman`.\n\n## Getting started\n\n1. Start the stack: `docker compose up -d` then `npm run migrate` and `npm run dev`.\n2. Run **Auth → POST /v1/auth/register**. The access and refresh tokens, and your user id,\n   are saved into collection variables by a test script — every other request picks them up.\n3. Ids captured the same way as you go: `postId`, `answerId`, `communityId`, `requestId`,\n   `conversationId`, `spoolId`, `logId`, `reportId`.\n\nEvery request sends `Authorization: Bearer {{accessToken}}` unless it is marked no-auth,\nwhich is how the public reads (catalog, profiles, posts) are marked here too.\n\nDisabled query parameters are the optional ones — tick them on in Postman as needed.\n\n## What is not here\n\nThe Socket.IO namespace at `ws://localhost:4000/ws`, which Postman cannot drive, and the\nGCS signed-URL PUT, which goes straight to Google rather than through this API.",
+    "description": "# Printforge backend — every endpoint, pointed at localhost.\n\n144 requests across 17 folders, generated from the live route table by\n`npm run postman`.\n\n## Getting started\n\n1. Start the stack: `docker compose up -d` then `npm run migrate` and `npm run dev`.\n2. Run **Auth → POST /v1/auth/register**. The access and refresh tokens, and your user id,\n   are saved into collection variables by a test script — every other request picks them up.\n3. Ids captured the same way as you go: `postId`, `answerId`, `communityId`, `requestId`,\n   `conversationId`, `spoolId`, `logId`, `reportId`.\n\nEvery request sends `Authorization: Bearer {{accessToken}}` unless it is marked no-auth,\nwhich is how the public reads (catalog, profiles, posts) are marked here too.\n\nDisabled query parameters are the optional ones — tick them on in Postman as needed.\n\n## What is not here\n\nThe Socket.IO namespace at `ws://localhost:4000/ws`, which Postman cannot drive, and the\nGCS signed-URL PUT, which goes straight to Google rather than through this API.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -1181,6 +1181,73 @@
               ]
             },
             "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "GET /v1/me/follow-requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/me/follow-requests?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "me",
+                "follow-requests"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": false
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /v1/me/follow-requests/{{userId}}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/me/follow-requests/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "me",
+                "follow-requests",
+                "{{userId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accept\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
           },
           "response": []
         },
@@ -3408,6 +3475,27 @@
               }
             }
           ]
+        },
+        {
+          "name": "PUT /v1/conversations/community/{{communityId}}",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/conversations/community/{{communityId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "conversations",
+                "community",
+                "{{communityId}}"
+              ]
+            },
+            "description": "Members only."
+          },
+          "response": []
         },
         {
           "name": "GET /v1/conversations/unread",

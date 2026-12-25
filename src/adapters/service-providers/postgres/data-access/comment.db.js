@@ -1,5 +1,6 @@
 /** Comments and comment likes, as SQL. */
 import { query, queryOne, queryMany } from '../pool.js';
+import { notBlocked } from './visibility.js';
 
 const COMMENT_SELECT = `
   c.id, c.post_id, c.answer_id, c.parent_comment_id, c.author_id, c.body,
@@ -55,7 +56,7 @@ export function makeCommentDb({ one = queryOne, many = queryMany, run = query } 
      */
     async listForPost({ postId, answerId = null, viewerId = null, limit = 51, cursor = null }) {
       const values = [postId, viewerId];
-      const where = ['c.post_id = $1', 'c.deleted_at IS NULL'];
+      const where = ['c.post_id = $1', 'c.deleted_at IS NULL', notBlocked('$2::UUID', 'c.author_id')];
 
       if (answerId) {
         values.push(answerId);

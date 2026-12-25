@@ -119,6 +119,7 @@ export function toApiOwnProfile(row) {
     gender: row.gender,
     userType: row.user_type,
     experience: row.experience_level,
+    isPrivate: Boolean(row.is_private),
     emailVerified: Boolean(row.email_verified_at),
     onboarding: { step: row.onboarding_step, completed: Boolean(row.onboarding_completed_at) },
     stats: toApiStats(row),
@@ -129,8 +130,13 @@ export function toApiOwnProfile(row) {
   };
 }
 
-/** What anyone else sees. No email, no mobile, no onboarding state. */
-export function toApiPublicProfile(row, { following = false } = {}) {
+/**
+ * What anyone else sees. No email, no mobile, no onboarding state.
+ *
+ * `canView` is false for a private account the viewer does not follow. They still get the
+ * name, photo, bio and counts, which is what it takes to decide whether to ask to follow.
+ */
+export function toApiPublicProfile(row, { canView = true } = {}) {
   if (!row) return null;
   return {
     id: row.id,
@@ -138,13 +144,20 @@ export function toApiPublicProfile(row, { following = false } = {}) {
     username: row.username,
     bio: row.bio ?? '',
     photoUrl: row.photo_url,
-    location: row.location ?? '',
+    location: canView ? (row.location ?? '') : '',
     userType: row.user_type,
     experience: row.experience_level,
+    isPrivate: Boolean(row.is_private),
     stats: toApiStats(row),
-    printers: row.printers ?? [],
+    printers: canView ? (row.printers ?? []) : [],
     joinedAt: row.created_at,
-    viewer: { isSelf: Boolean(row.is_self), following },
+    viewer: {
+      isSelf: Boolean(row.is_self),
+      following: Boolean(row.viewer_following),
+      requested: Boolean(row.viewer_requested),
+      blocked: Boolean(row.viewer_blocked),
+      canView,
+    },
   };
 }
 
@@ -218,9 +231,11 @@ export function toApiUserCard(row, { viewerId = null } = {}) {
     bio: row.bio ?? '',
     userType: row.user_type ?? null,
     experience: row.experience_level ?? null,
+    isPrivate: Boolean(row.is_private),
     stats: { followers: row.stat_followers ?? 0, posts: row.stat_posts ?? 0 },
     viewer: {
       following: Boolean(row.viewer_following),
+      requested: Boolean(row.viewer_requested),
       isSelf: Boolean(viewerId) && row.id === viewerId,
     },
   };

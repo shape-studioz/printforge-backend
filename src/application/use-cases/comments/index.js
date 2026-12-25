@@ -22,9 +22,9 @@ export function makeCommentUseCases({
       transaction,
       notify,
     }),
-    listComments: makeListComments({ commentRepository }),
+    listComments: makeListComments({ commentRepository, postRepository }),
     updateComment: makeUpdateComment({ commentRepository, clock }),
     deleteComment: makeDeleteComment({ commentRepository, postRepository, auditRepository, transaction }),
-    setCommentLike: makeSetCommentLike({ commentRepository }),
+    setCommentLike: makeSetCommentLike({ commentRepository, postRepository }),
   };
 }

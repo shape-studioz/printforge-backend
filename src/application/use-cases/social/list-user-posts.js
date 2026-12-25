@@ -19,7 +19,7 @@ export function makeListUserPosts({ postRepository, answerRepository, publicUrl 
     cursor = null,
   }) {
     if (tab === 'answers') {
-      const rows = await answerRepository.listByAuthor({ authorId: userId, limit: limit + 1, cursor });
+      const rows = await answerRepository.listByAuthor({ authorId: userId, viewerId, limit: limit + 1, cursor });
       const { items, nextCursor } = buildPage(rows, limit, (row) => ({ createdAt: row.created_at, id: row.id }));
       return { items: items.map(answerMapper.toApiAnswerWithPost), nextCursor };
     }

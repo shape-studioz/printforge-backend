@@ -1,10 +1,16 @@
 /** Communities, as SQL. */
 import { query, queryOne, queryMany } from '../pool.js';
+import { ONLINE_WINDOW_SECONDS } from '../../../../domain/constants/user.js';
 
 const COMMUNITY_SELECT = `
   c.id, c.slug, c.name, c.description, c.visibility, c.join_policy, c.tech, c.printer_id,
   c.tags, c.rules, c.avatar_url, c.banner_url, c.created_by, c.member_count, c.post_count,
   c.created_at, c.updated_at, c.deleted_at,
+  (SELECT COUNT(*)::INTEGER
+     FROM public.community_members om
+     JOIN public.users ou ON ou.id = om.user_id
+    WHERE om.community_id = c.id AND om.status = 'active' AND ou.status = 'active'
+      AND ou.last_seen_at > now() - make_interval(secs => ${ONLINE_WINDOW_SECONDS})) AS online_count,
   pm.brand AS printer_brand, pm.model AS printer_model
 `;
 
@@ -274,15 +280,17 @@ export function makeCommunityDb({ one = queryOne, many = queryMany, run = query 
       values.push(limit);
 
       return many(
-        `SELECT u.id, u.display_name, u.username, u.photo_url, u.bio, u.user_type, u.experience_level,
+        `SELECT u.id, u.display_name, u.username, u.photo_url, u.bio, u.user_type, u.experience_level, u.is_private,
                 COALESCE(s.followers, 0) AS stat_followers,
                 (COALESCE(s.questions, 0) + COALESCE(s.showcases, 0)) AS stat_posts,
                 m.role, m.status, m.created_at,
-                (vf.follower_id IS NOT NULL) AS viewer_following
+                (vf.follower_id IS NOT NULL) AS viewer_following,
+                (vr.requester_id IS NOT NULL) AS viewer_requested
            FROM public.community_members m
            JOIN public.users u ON u.id = m.user_id
            LEFT JOIN public.user_stats s ON s.user_id = u.id
            LEFT JOIN public.follows vf ON vf.follower_id = $3::UUID AND vf.followee_id = u.id
+           LEFT JOIN public.follow_requests vr ON vr.requester_id = $3::UUID AND vr.target_id = u.id
           WHERE ${where.join(' AND ')}
           ORDER BY
             CASE m.role WHEN 'owner' THEN 0 WHEN 'moderator' THEN 1 ELSE 2 END,

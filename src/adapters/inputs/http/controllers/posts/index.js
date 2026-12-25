@@ -107,7 +107,8 @@ export function makePostControllers({ useCases }) {
      * question is posted is the single best thing this API can do for a new user — and
      * it keeps the same question off the front page for the fortieth time.
      */
-    similar: async (httpRequest) => ok(await useCases.findSimilarSolved(httpRequest.query)),
+    similar: async (httpRequest) => 
+      ok(await useCases.findSimilarSolved({ ...httpRequest.query, viewerId: viewer(httpRequest) })),
 
     trendingTags: async (httpRequest) =>
       ok(await useCases.listTrendingTags({ days: httpRequest.query.days, limit: httpRequest.query.limit })),
